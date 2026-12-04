@@ -1,0 +1,462 @@
+{
+  "task_id": "R30-T002",
+  "timestamp_utc": "2026-12-03T19:02:38.015381+00:00",
+  "overall_passed": true,
+  "tool_versions": {
+    "python3_version": "3.15.2",
+    "python3_executable": "/opt/homebrew/opt/python@3.15/bin/python3.15",
+    "pytest_version_output": "pytest 9.2.0",
+    "pytest_command_prefix": [
+      "/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest"
+    ],
+    "pytest_python_shebang": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3"
+  },
+  "baseline_contract": {
+    "target_file": "src/functions/test_function_keyword_arguments.py",
+    "target_symbol": "parrot(voltage, state='a stiff', action='voom', parrot_type='Norwegian Blue')",
+    "test_symbol": "test_function_keyword_arguments",
+    "public_inputs_and_defaults": "Required positional-or-keyword `voltage`; optional positional-or-keyword `state` ('a stiff'), `action` ('voom'), and `parrot_type` ('Norwegian Blue').",
+    "return_values": "Returns `str`: \"This parrot wouldn't <action> if you put <str(voltage)> volts through it. Lovely plumage, the <parrot_type>. It's <state>!\"",
+    "observable_mutation": "None. `parrot` uses immutable string defaults, performs no in-place argument mutation, and maintains no module or call-to-call state.",
+    "external_dependencies_and_io": "None inside `parrot`; uses only `str()` and `+` concatenation (module imports `pytest`)."
+  },
+  "boundary_table": [
+    {
+      "dimension": "Positional / Keyword Arity",
+      "valid_boundary": "Min 1 arg (parrot(0), parrot(1000), parrot(voltage=1000)); Max 4 args",
+      "valid_interior": "2 or 3 args (parrot(voltage=1000000, action='VOOOOOM'))",
+      "unsupported_boundary": "0 args (parrot()) or 5 positional args",
+      "expected": "Valid -> formatted str; 0 or 5 args -> TypeError",
+      "source_citation": "#L11-L16, #L37-L66, #L70-L73"
+    },
+    {
+      "dimension": "Keyword Names & Duplicate Binding",
+      "valid_boundary": "All 4 parameter names in any keyword order",
+      "valid_interior": "Partial keyword overrides (state/action/parrot_type)",
+      "unsupported_boundary": "Unknown keyword (actor='John Cleese') or duplicate (110, voltage=220)",
+      "expected": "Valid -> formatted str; Unknown or duplicate -> TypeError",
+      "source_citation": "#L47-L50, #L78-L97"
+    },
+    {
+      "dimension": "Positional-Before-Keyword Order",
+      "valid_boundary": "All positional arguments precede all keyword arguments",
+      "valid_interior": "1 positional + 1 keyword (parrot(1000, state='pushing up the daisies'))",
+      "unsupported_boundary": "Positional argument after keyword (parrot(voltage=5.0, 'dead'))",
+      "expected": "Valid -> formatted str; Misordered call -> SyntaxError",
+      "source_citation": "#L60-L66, #L75-L76, #L87-L88"
+    },
+    {
+      "dimension": "Smallest Supported Value Domain",
+      "valid_boundary": "voltage=0, voltage=1, and empty optional strings ''",
+      "valid_interior": "Anchors (1000, 1000000) & derived neighbors (1001, 1000001)",
+      "unsupported_boundary": "No artificial sign/float rejection imposed beyond source contract",
+      "expected": "Exact formatted str preserving str(voltage) and string concatenation",
+      "source_citation": "#L11-L23, #L32-L48, #L76"
+    }
+  ],
+  "pytest_run": {
+    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest -v --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmp8f_jr839/junit.xml src/functions/test_function_keyword_arguments.py",
+    "command_argv": [
+      "/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest",
+      "-v",
+      "--junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmp8f_jr839/junit.xml",
+      "src/functions/test_function_keyword_arguments.py"
+    ],
+    "cwd": "/Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python",
+    "external_io_mocking": "In-process contract checks patch builtins.open, builtins.input, and builtins.print to fail on any unexpected I/O call.",
+    "returncode": 0,
+    "test_count": 5,
+    "nonzero_test_count": true,
+    "target_test_executed": true,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "classname": "src.functions.test_function_keyword_arguments",
+        "name": "test_function_keyword_arguments",
+        "status": "passed",
+        "detail": null
+      },
+      {
+        "classname": "src.functions.test_function_keyword_arguments",
+        "name": "test_function_keyword_arguments_neighboring_and_interior",
+        "status": "passed",
+        "detail": null
+      },
+      {
+        "classname": "src.functions.test_function_keyword_arguments",
+        "name": "test_function_keyword_arguments_supported_boundaries",
+        "status": "passed",
+        "detail": null
+      },
+      {
+        "classname": "src.functions.test_function_keyword_arguments",
+        "name": "test_function_keyword_arguments_unsupported_boundaries",
+        "status": "passed",
+        "detail": null
+      },
+      {
+        "classname": "src.functions.test_function_keyword_arguments",
+        "name": "test_function_keyword_arguments_mutation_and_varargs_boundary",
+        "status": "passed",
+        "detail": null
+      }
+    ],
+    "passed": true,
+    "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3\ncachedir: .pytest_cache\nrootdir: /Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python\nplugins: asyncio-1.5.0, anyio-4.15.1\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 5 items\n\nsrc/functions/test_function_keyword_arguments.py::test_function_keyword_arguments PASSED [ 20%]\nsrc/functions/test_function_keyword_arguments.py::test_function_keyword_arguments_neighboring_and_interior PASSED [ 40%]\nsrc/functions/test_function_keyword_arguments.py::test_function_keyword_arguments_supported_boundaries PASSED [ 60%]\nsrc/functions/test_function_keyword_arguments.py::test_function_keyword_arguments_unsupported_boundaries PASSED [ 80%]\nsrc/functions/test_function_keyword_arguments.py::test_function_keyword_arguments_mutation_and_varargs_boundary PASSED [100%]\n\n- generated xml file: /var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmp8f_jr839/junit.xml -\n============================== 5 passed in 0.01s ===============================\n",
+    "stderr": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+  },
+  "contract_checks": [
+    {
+      "id": "anchor_pos_1000",
+      "category": "source_anchor",
+      "description": "1 positional arg anchor",
+      "inputs": "parrot(1000)",
+      "expected": "This parrot wouldn't voom if you put 1000 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!",
+      "expected_repr": "\"This parrot wouldn't voom if you put 1000 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!\"",
+      "expected_type": "str",
+      "actual": "This parrot wouldn't voom if you put 1000 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!",
+      "actual_repr": "\"This parrot wouldn't voom if you put 1000 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!\"",
+      "actual_type": "str",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "anchor_kw_1000",
+      "category": "source_anchor",
+      "description": "1 keyword arg anchor",
+      "inputs": "parrot(voltage=1000)",
+      "expected": "This parrot wouldn't voom if you put 1000 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!",
+      "expected_repr": "\"This parrot wouldn't voom if you put 1000 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!\"",
+      "expected_type": "str",
+      "actual": "This parrot wouldn't voom if you put 1000 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!",
+      "actual_repr": "\"This parrot wouldn't voom if you put 1000 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!\"",
+      "actual_type": "str",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "anchor_kw_1000000_vooooom",
+      "category": "source_anchor",
+      "description": "2 keyword args anchor",
+      "inputs": "parrot(voltage=1000000, action='VOOOOOM')",
+      "expected": "This parrot wouldn't VOOOOOM if you put 1000000 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!",
+      "expected_repr": "\"This parrot wouldn't VOOOOOM if you put 1000000 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!\"",
+      "expected_type": "str",
+      "actual": "This parrot wouldn't VOOOOOM if you put 1000000 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!",
+      "actual_repr": "\"This parrot wouldn't VOOOOOM if you put 1000000 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!\"",
+      "actual_type": "str",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "neighbor_pos_1001",
+      "category": "derived_neighbor",
+      "description": "Derived neighbor voltage=1001 pos",
+      "inputs": "parrot(1001)",
+      "expected": "This parrot wouldn't voom if you put 1001 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!",
+      "expected_repr": "\"This parrot wouldn't voom if you put 1001 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!\"",
+      "expected_type": "str",
+      "actual": "This parrot wouldn't voom if you put 1001 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!",
+      "actual_repr": "\"This parrot wouldn't voom if you put 1001 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!\"",
+      "actual_type": "str",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "neighbor_kw_1001",
+      "category": "derived_neighbor",
+      "description": "Derived neighbor voltage=1001 kw",
+      "inputs": "parrot(voltage=1001)",
+      "expected": "This parrot wouldn't voom if you put 1001 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!",
+      "expected_repr": "\"This parrot wouldn't voom if you put 1001 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!\"",
+      "expected_type": "str",
+      "actual": "This parrot wouldn't voom if you put 1001 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!",
+      "actual_repr": "\"This parrot wouldn't voom if you put 1001 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!\"",
+      "actual_type": "str",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "neighbor_kw_1000_vooooom",
+      "category": "derived_neighbor",
+      "description": "Anchor voltage=1000 + action=VOOOOOM",
+      "inputs": "parrot(voltage=1000, action='VOOOOOM')",
+      "expected": "This parrot wouldn't VOOOOOM if you put 1000 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!",
+      "expected_repr": "\"This parrot wouldn't VOOOOOM if you put 1000 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!\"",
+      "expected_type": "str",
+      "actual": "This parrot wouldn't VOOOOOM if you put 1000 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!",
+      "actual_repr": "\"This parrot wouldn't VOOOOOM if you put 1000 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!\"",
+      "actual_type": "str",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "neighbor_kw_1000001_vooooom",
+      "category": "derived_neighbor",
+      "description": "Neighbor voltage=1000001 + VOOOOOM",
+      "inputs": "parrot(voltage=1000001, action='VOOOOOM')",
+      "expected": "This parrot wouldn't VOOOOOM if you put 1000001 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!",
+      "expected_repr": "\"This parrot wouldn't VOOOOOM if you put 1000001 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!\"",
+      "expected_type": "str",
+      "actual": "This parrot wouldn't VOOOOOM if you put 1000001 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!",
+      "actual_repr": "\"This parrot wouldn't VOOOOOM if you put 1000001 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!\"",
+      "actual_type": "str",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "interior_3_args_parrot_type",
+      "category": "valid_interior",
+      "description": "3 args overriding parrot_type",
+      "inputs": "parrot(1000, action='chirp', parrot_type='Macaw')",
+      "expected": "This parrot wouldn't chirp if you put 1000 volts through it. Lovely plumage, the Macaw. It's a stiff!",
+      "expected_repr": "\"This parrot wouldn't chirp if you put 1000 volts through it. Lovely plumage, the Macaw. It's a stiff!\"",
+      "expected_type": "str",
+      "actual": "This parrot wouldn't chirp if you put 1000 volts through it. Lovely plumage, the Macaw. It's a stiff!",
+      "actual_repr": "\"This parrot wouldn't chirp if you put 1000 volts through it. Lovely plumage, the Macaw. It's a stiff!\"",
+      "actual_type": "str",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "boundary_min_arity_0_pos",
+      "category": "valid_boundary",
+      "description": "Min arity 1 with voltage=0 positional",
+      "inputs": "parrot(0)",
+      "expected": "This parrot wouldn't voom if you put 0 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!",
+      "expected_repr": "\"This parrot wouldn't voom if you put 0 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!\"",
+      "expected_type": "str",
+      "actual": "This parrot wouldn't voom if you put 0 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!",
+      "actual_repr": "\"This parrot wouldn't voom if you put 0 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!\"",
+      "actual_type": "str",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "boundary_min_arity_0_kw",
+      "category": "valid_boundary",
+      "description": "Min arity 1 with voltage=0 keyword",
+      "inputs": "parrot(voltage=0)",
+      "expected": "This parrot wouldn't voom if you put 0 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!",
+      "expected_repr": "\"This parrot wouldn't voom if you put 0 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!\"",
+      "expected_type": "str",
+      "actual": "This parrot wouldn't voom if you put 0 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!",
+      "actual_repr": "\"This parrot wouldn't voom if you put 0 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!\"",
+      "actual_type": "str",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "boundary_unit_voltage",
+      "category": "valid_boundary",
+      "description": "Unit voltage=1 boundary",
+      "inputs": "parrot(1)",
+      "expected": "This parrot wouldn't voom if you put 1 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!",
+      "expected_repr": "\"This parrot wouldn't voom if you put 1 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!\"",
+      "expected_type": "str",
+      "actual": "This parrot wouldn't voom if you put 1 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!",
+      "actual_repr": "\"This parrot wouldn't voom if you put 1 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!\"",
+      "actual_type": "str",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "boundary_empty_optional_strs",
+      "category": "valid_boundary",
+      "description": "Empty string optional arguments",
+      "inputs": "parrot(0, state='', action='', parrot_type='')",
+      "expected": "This parrot wouldn't  if you put 0 volts through it. Lovely plumage, the . It's !",
+      "expected_repr": "\"This parrot wouldn't  if you put 0 volts through it. Lovely plumage, the . It's !\"",
+      "expected_type": "str",
+      "actual": "This parrot wouldn't  if you put 0 volts through it. Lovely plumage, the . It's !",
+      "actual_repr": "\"This parrot wouldn't  if you put 0 volts through it. Lovely plumage, the . It's !\"",
+      "actual_type": "str",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "boundary_max_arity_4_pos",
+      "category": "valid_boundary",
+      "description": "Max arity 4 all positional",
+      "inputs": "parrot(1000, 'resting', 'fly', 'Macaw')",
+      "expected": "This parrot wouldn't fly if you put 1000 volts through it. Lovely plumage, the Macaw. It's resting!",
+      "expected_repr": "\"This parrot wouldn't fly if you put 1000 volts through it. Lovely plumage, the Macaw. It's resting!\"",
+      "expected_type": "str",
+      "actual": "This parrot wouldn't fly if you put 1000 volts through it. Lovely plumage, the Macaw. It's resting!",
+      "actual_repr": "\"This parrot wouldn't fly if you put 1000 volts through it. Lovely plumage, the Macaw. It's resting!\"",
+      "actual_type": "str",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "boundary_max_arity_4_mixed",
+      "category": "valid_boundary",
+      "description": "Max arity 4 mixed pos + kw",
+      "inputs": "parrot(1000, 'resting', action='fly', parrot_type='Macaw')",
+      "expected": "This parrot wouldn't fly if you put 1000 volts through it. Lovely plumage, the Macaw. It's resting!",
+      "expected_repr": "\"This parrot wouldn't fly if you put 1000 volts through it. Lovely plumage, the Macaw. It's resting!\"",
+      "expected_type": "str",
+      "actual": "This parrot wouldn't fly if you put 1000 volts through it. Lovely plumage, the Macaw. It's resting!",
+      "actual_repr": "\"This parrot wouldn't fly if you put 1000 volts through it. Lovely plumage, the Macaw. It's resting!\"",
+      "actual_type": "str",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "boundary_max_arity_4_kw_order",
+      "category": "valid_boundary",
+      "description": "Max arity 4 reordered keywords",
+      "inputs": "parrot(parrot_type='Macaw', action='fly', state='resting', voltage=1000)",
+      "expected": "This parrot wouldn't fly if you put 1000 volts through it. Lovely plumage, the Macaw. It's resting!",
+      "expected_repr": "\"This parrot wouldn't fly if you put 1000 volts through it. Lovely plumage, the Macaw. It's resting!\"",
+      "expected_type": "str",
+      "actual": "This parrot wouldn't fly if you put 1000 volts through it. Lovely plumage, the Macaw. It's resting!",
+      "actual_repr": "\"This parrot wouldn't fly if you put 1000 volts through it. Lovely plumage, the Macaw. It's resting!\"",
+      "actual_type": "str",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "unsupported_0_args",
+      "category": "unsupported_boundary",
+      "description": "Missing required voltage",
+      "inputs": "parrot()",
+      "expected": "TypeError('voltage')",
+      "expected_repr": "\"TypeError('voltage')\"",
+      "expected_type": "TypeError",
+      "actual": "TypeError: parrot() missing 1 required positional argument: 'voltage'",
+      "actual_repr": "\"TypeError: parrot() missing 1 required positional argument: 'voltage'\"",
+      "actual_type": "TypeError",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "unsupported_5_pos_args",
+      "category": "unsupported_boundary",
+      "description": "Excess positional arguments",
+      "inputs": "parrot(1000, 'a stiff', 'voom', 'Norwegian Blue', 'extra')",
+      "expected": "TypeError('positional arguments')",
+      "expected_repr": "\"TypeError('positional arguments')\"",
+      "expected_type": "TypeError",
+      "actual": "TypeError: parrot() takes from 1 to 4 positional arguments but 5 were given",
+      "actual_repr": "'TypeError: parrot() takes from 1 to 4 positional arguments but 5 were given'",
+      "actual_type": "TypeError",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "unsupported_duplicate_voltage",
+      "category": "unsupported_boundary",
+      "description": "Duplicate voltage binding",
+      "inputs": "parrot(110, voltage=220)",
+      "expected": "TypeError('multiple values')",
+      "expected_repr": "\"TypeError('multiple values')\"",
+      "expected_type": "TypeError",
+      "actual": "TypeError: parrot() got multiple values for argument 'voltage'",
+      "actual_repr": "\"TypeError: parrot() got multiple values for argument 'voltage'\"",
+      "actual_type": "TypeError",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "unsupported_duplicate_state",
+      "category": "unsupported_boundary",
+      "description": "Duplicate optional binding",
+      "inputs": "parrot(1000, 'sleeping', state='awake')",
+      "expected": "TypeError('multiple values')",
+      "expected_repr": "\"TypeError('multiple values')\"",
+      "expected_type": "TypeError",
+      "actual": "TypeError: parrot() got multiple values for argument 'state'",
+      "actual_repr": "\"TypeError: parrot() got multiple values for argument 'state'\"",
+      "actual_type": "TypeError",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "unsupported_unknown_kw_only",
+      "category": "unsupported_boundary",
+      "description": "Unknown keyword only",
+      "inputs": "parrot(actor='John Cleese')",
+      "expected": "TypeError('unexpected keyword argument')",
+      "expected_repr": "\"TypeError('unexpected keyword argument')\"",
+      "expected_type": "TypeError",
+      "actual": "TypeError: parrot() got an unexpected keyword argument 'actor'. Did you mean 'action'?",
+      "actual_repr": "\"TypeError: parrot() got an unexpected keyword argument 'actor'. Did you mean 'action'?\"",
+      "actual_type": "TypeError",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "unsupported_unknown_kw_with_req",
+      "category": "unsupported_boundary",
+      "description": "Unknown kw with voltage",
+      "inputs": "parrot(1000, actor='John Cleese')",
+      "expected": "TypeError('unexpected keyword argument')",
+      "expected_repr": "\"TypeError('unexpected keyword argument')\"",
+      "expected_type": "TypeError",
+      "actual": "TypeError: parrot() got an unexpected keyword argument 'actor'. Did you mean 'action'?",
+      "actual_repr": "\"TypeError: parrot() got an unexpected keyword argument 'actor'. Did you mean 'action'?\"",
+      "actual_type": "TypeError",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "unsupported_pos_after_kw",
+      "category": "unsupported_boundary",
+      "description": "Positional after keyword syntax",
+      "inputs": "compile(\"parrot(voltage=5.0, 'dead')\", '<string>', 'eval')",
+      "expected": "SyntaxError('positional argument follows keyword argument')",
+      "expected_repr": "\"SyntaxError('positional argument follows keyword argument')\"",
+      "expected_type": "SyntaxError",
+      "actual": "SyntaxError: positional argument follows keyword argument (<string>, line 1)",
+      "actual_repr": "'SyntaxError: positional argument follows keyword argument (<string>, line 1)'",
+      "actual_type": "SyntaxError",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "mutation_isolation",
+      "category": "mutation_check",
+      "description": "Verify immutable defaults and caller bindings remain unchanged",
+      "inputs": "defaults -> parrot(voltage=1000, action='VOOOOOM') -> bindings & defaults",
+      "expected": [
+        [
+          "a stiff",
+          "voom",
+          "Norwegian Blue"
+        ],
+        "This parrot wouldn't VOOOOOM if you put 1000 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!",
+        1000,
+        "VOOOOOM",
+        [
+          "a stiff",
+          "voom",
+          "Norwegian Blue"
+        ]
+      ],
+      "expected_repr": "[['a stiff', 'voom', 'Norwegian Blue'], \"This parrot wouldn't VOOOOOM if you put 1000 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!\", 1000, 'VOOOOOM', ['a stiff', 'voom', 'Norwegian Blue']]",
+      "expected_type": "list",
+      "actual": [
+        [
+          "a stiff",
+          "voom",
+          "Norwegian Blue"
+        ],
+        "This parrot wouldn't VOOOOOM if you put 1000 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!",
+        1000,
+        "VOOOOOM",
+        [
+          "a stiff",
+          "voom",
+          "Norwegian Blue"
+        ]
+      ],
+      "actual_repr": "[['a stiff', 'voom', 'Norwegian Blue'], \"This parrot wouldn't VOOOOOM if you put 1000 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!\", 1000, 'VOOOOOM', ['a stiff', 'voom', 'Norwegian Blue']]",
+      "actual_type": "list",
+      "passed": true,
+      "error": null
+    }
+  ]
+}
