@@ -1,0 +1,354 @@
+{
+  "task_id": "R30-T001",
+  "timestamp_utc": "2026-12-02T06:06:22.946135+00:00",
+  "overall_passed": true,
+  "tool_versions": {
+    "python3_version": "3.15.2",
+    "python3_executable": "/opt/homebrew/opt/python@3.15/bin/python3.15",
+    "pytest_version_output": "pytest 9.2.0",
+    "pytest_command_prefix": [
+      "/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest"
+    ],
+    "pytest_python_shebang": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3"
+  },
+  "baseline_contract": {
+    "target_file": "src/functions/test_function_default_arguments.py",
+    "target_symbol": "power_of(number, power=2)",
+    "test_symbol": "test_default_function_arguments",
+    "public_inputs_and_defaults": "Required positional-or-keyword `number`; optional positional-or-keyword `power` with immutable integer default `2`.",
+    "return_values": "Returns `number ** power` (`int` for integer base and non-negative integer exponent; `float` for float operands or negative integer exponent; `0 ** 0 == 1`).",
+    "observable_mutation": "None. `power_of` is pure, uses an immutable default `(2,)`, performs no in-place argument mutation, and maintains no module or call-to-call state.",
+    "external_dependencies_and_io": "None. Uses only Python's built-in `**` exponentiation operator and `assert` statements; no external libraries, file I/O, network access, or environment reads."
+  },
+  "pytest_run": {
+    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest -v --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpe7azm8_g/junit.xml src/functions/test_function_default_arguments.py",
+    "command_argv": [
+      "/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest",
+      "-v",
+      "--junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpe7azm8_g/junit.xml",
+      "src/functions/test_function_default_arguments.py"
+    ],
+    "cwd": "/Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python",
+    "external_io_mocking": "Not applicable (target module performs no external I/O).",
+    "returncode": 0,
+    "test_count": 5,
+    "nonzero_test_count": true,
+    "target_test_executed": true,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "classname": "src.functions.test_function_default_arguments",
+        "name": "test_default_function_arguments",
+        "status": "passed",
+        "detail": null
+      },
+      {
+        "classname": "src.functions.test_function_default_arguments",
+        "name": "test_default_function_arguments_neighboring_and_ordinary_inputs",
+        "status": "passed",
+        "detail": null
+      },
+      {
+        "classname": "src.functions.test_function_default_arguments",
+        "name": "test_default_function_arguments_smallest_supported_inputs",
+        "status": "passed",
+        "detail": null
+      },
+      {
+        "classname": "src.functions.test_function_default_arguments",
+        "name": "test_default_function_arguments_repeated_value_and_domain_boundary",
+        "status": "passed",
+        "detail": null
+      },
+      {
+        "classname": "src.functions.test_function_default_arguments",
+        "name": "test_default_function_arguments_no_observable_mutation",
+        "status": "passed",
+        "detail": null
+      }
+    ],
+    "passed": true,
+    "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3\ncachedir: .pytest_cache\nrootdir: /Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python\nplugins: asyncio-1.5.0, anyio-4.15.1\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 5 items\n\nsrc/functions/test_function_default_arguments.py::test_default_function_arguments PASSED [ 20%]\nsrc/functions/test_function_default_arguments.py::test_default_function_arguments_neighboring_and_ordinary_inputs PASSED [ 40%]\nsrc/functions/test_function_default_arguments.py::test_default_function_arguments_smallest_supported_inputs PASSED [ 60%]\nsrc/functions/test_function_default_arguments.py::test_default_function_arguments_repeated_value_and_domain_boundary PASSED [ 80%]\nsrc/functions/test_function_default_arguments.py::test_default_function_arguments_no_observable_mutation PASSED [100%]\n\n- generated xml file: /var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpe7azm8_g/junit.xml -\n============================== 5 passed in 0.01s ===============================\n",
+    "stderr": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+  },
+  "contract_checks": [
+    {
+      "id": "anchor_default",
+      "category": "source_anchor",
+      "description": "Omitted default power=2",
+      "inputs": "power_of(3)",
+      "expected": 9,
+      "expected_repr": "9",
+      "expected_type": "int",
+      "actual": 9,
+      "actual_repr": "9",
+      "actual_type": "int",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "anchor_explicit_default",
+      "category": "source_anchor",
+      "description": "Explicit default power=2",
+      "inputs": "power_of(3, 2)",
+      "expected": 9,
+      "expected_repr": "9",
+      "expected_type": "int",
+      "actual": 9,
+      "actual_repr": "9",
+      "actual_type": "int",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "anchor_explicit_override",
+      "category": "source_anchor",
+      "description": "Explicit override power=3",
+      "inputs": "power_of(3, 3)",
+      "expected": 27,
+      "expected_repr": "27",
+      "expected_type": "int",
+      "actual": 27,
+      "actual_repr": "27",
+      "actual_type": "int",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "neighbor_base",
+      "category": "derived_neighbor",
+      "description": "Derived neighbor base=4 default",
+      "inputs": "power_of(4)",
+      "expected": 16,
+      "expected_repr": "16",
+      "expected_type": "int",
+      "actual": 16,
+      "actual_repr": "16",
+      "actual_type": "int",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "neighbor_exponent",
+      "category": "derived_neighbor",
+      "description": "Derived neighbor power=4",
+      "inputs": "power_of(3, 4)",
+      "expected": 81,
+      "expected_repr": "81",
+      "expected_type": "int",
+      "actual": 81,
+      "actual_repr": "81",
+      "actual_type": "int",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "ordinary_default",
+      "category": "ordinary",
+      "description": "Ordinary base with default",
+      "inputs": "power_of(5)",
+      "expected": 25,
+      "expected_repr": "25",
+      "expected_type": "int",
+      "actual": 25,
+      "actual_repr": "25",
+      "actual_type": "int",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "ordinary_positional",
+      "category": "ordinary",
+      "description": "Ordinary positional override",
+      "inputs": "power_of(2, 5)",
+      "expected": 32,
+      "expected_repr": "32",
+      "expected_type": "int",
+      "actual": 32,
+      "actual_repr": "32",
+      "actual_type": "int",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "ordinary_keyword",
+      "category": "ordinary",
+      "description": "Ordinary keyword arguments",
+      "inputs": "power_of(number=5, power=3)",
+      "expected": 125,
+      "expected_repr": "125",
+      "expected_type": "int",
+      "actual": 125,
+      "actual_repr": "125",
+      "actual_type": "int",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "smallest_zero_default",
+      "category": "smallest_supported",
+      "description": "Zero base with default",
+      "inputs": "power_of(0)",
+      "expected": 0,
+      "expected_repr": "0",
+      "expected_type": "int",
+      "actual": 0,
+      "actual_repr": "0",
+      "actual_type": "int",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "smallest_zero_zero",
+      "category": "smallest_supported",
+      "description": "Zero base and zero power",
+      "inputs": "power_of(0, 0)",
+      "expected": 1,
+      "expected_repr": "1",
+      "expected_type": "int",
+      "actual": 1,
+      "actual_repr": "1",
+      "actual_type": "int",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "smallest_one_zero",
+      "category": "smallest_supported",
+      "description": "Unit base and zero power",
+      "inputs": "power_of(1, 0)",
+      "expected": 1,
+      "expected_repr": "1",
+      "expected_type": "int",
+      "actual": 1,
+      "actual_repr": "1",
+      "actual_type": "int",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "smallest_zero_one",
+      "category": "smallest_supported",
+      "description": "Zero base and unit power",
+      "inputs": "power_of(0, 1)",
+      "expected": 0,
+      "expected_repr": "0",
+      "expected_type": "int",
+      "actual": 0,
+      "actual_repr": "0",
+      "actual_type": "int",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "boundary_repeated_2_2",
+      "category": "repeated_value_boundary",
+      "description": "Repeated operands (2, 2)",
+      "inputs": "power_of(2, 2)",
+      "expected": 4,
+      "expected_repr": "4",
+      "expected_type": "int",
+      "actual": 4,
+      "actual_repr": "4",
+      "actual_type": "int",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "boundary_default_2",
+      "category": "repeated_value_boundary",
+      "description": "Default equivalence for base=2",
+      "inputs": "power_of(2)",
+      "expected": 4,
+      "expected_repr": "4",
+      "expected_type": "int",
+      "actual": 4,
+      "actual_repr": "4",
+      "actual_type": "int",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "boundary_repeated_1_1",
+      "category": "repeated_value_boundary",
+      "description": "Repeated identity operands (1, 1)",
+      "inputs": "power_of(1, 1)",
+      "expected": 1,
+      "expected_repr": "1",
+      "expected_type": "int",
+      "actual": 1,
+      "actual_repr": "1",
+      "actual_type": "int",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "boundary_negative_even",
+      "category": "repeated_value_boundary",
+      "description": "Negative base with even default",
+      "inputs": "power_of(-2)",
+      "expected": 4,
+      "expected_repr": "4",
+      "expected_type": "int",
+      "actual": 4,
+      "actual_repr": "4",
+      "actual_type": "int",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "boundary_negative_odd",
+      "category": "repeated_value_boundary",
+      "description": "Negative base with odd exponent",
+      "inputs": "power_of(-2, 3)",
+      "expected": -8,
+      "expected_repr": "-8",
+      "expected_type": "int",
+      "actual": -8,
+      "actual_repr": "-8",
+      "actual_type": "int",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "mutation_isolation",
+      "category": "mutation_check",
+      "description": "Verify immutable default, caller bindings, and interleaved repeated calls",
+      "inputs": "defaults -> power_of(3), power_of(3,4), power_of(3) -> bindings & defaults",
+      "expected": [
+        [
+          2
+        ],
+        9,
+        81,
+        9,
+        3,
+        4,
+        [
+          2
+        ]
+      ],
+      "expected_repr": "[[2], 9, 81, 9, 3, 4, [2]]",
+      "expected_type": "list",
+      "actual": [
+        [
+          2
+        ],
+        9,
+        81,
+        9,
+        3,
+        4,
+        [
+          2
+        ]
+      ],
+      "actual_repr": "[[2], 9, 81, 9, 3, 4, [2]]",
+      "actual_type": "list",
+      "passed": true,
+      "error": null
+    }
+  ]
+}
