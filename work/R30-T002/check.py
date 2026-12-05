@@ -6,6 +6,7 @@ writes structured evidence to work/R30-T002/, and exits non-zero if any check fa
 """
 
 from datetime import datetime, timezone
+import importlib.metadata
 import importlib.util
 import json
 from pathlib import Path
@@ -93,15 +94,56 @@ def resolve_pytest_command():
     raise RuntimeError("Neither `python3 -m pytest` nor `pytest` on PATH is available.")
 
 
+def extract_error_summary(text):
+    """Extract the final concise non-empty error line from command output."""
+    lines = [line.strip() for line in (text or "").splitlines() if line.strip()]
+    return lines[-1] if lines else ""
+
+
+def probe_package_versions(target_python):
+    """Inspect installed pytest and py package versions without importing pytest."""
+    if target_python == sys.executable:
+        versions = {}
+        for pkg in ("pytest", "py"):
+            try:
+                versions[pkg] = importlib.metadata.version(pkg)
+            except importlib.metadata.PackageNotFoundError:
+                versions[pkg] = None
+        return versions
+
+    script = (
+        "import importlib.metadata as m, json\n"
+        "pkgs = {}\n"
+        "for n in ('pytest', 'py'):\n"
+        "    try:\n"
+        "        pkgs[n] = m.version(n)\n"
+        "    except m.PackageNotFoundError:\n"
+        "        pkgs[n] = None\n"
+        "print(json.dumps(pkgs))\n"
+    )
+    proc = subprocess.run(
+        [target_python, "-c", script],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode == 0 and proc.stdout.strip():
+        try:
+            return json.loads(proc.stdout.strip())
+        except json.JSONDecodeError:
+            pass
+    return {"pytest": None, "py": None}
+
+
 def collect_tool_versions(pytest_base_cmd):
-    """Collect python3 and pytest version metadata."""
+    """Collect python3, pytest, and installed pytest/py metadata."""
     version_proc = subprocess.run(
         pytest_base_cmd + ["--version"],
         capture_output=True,
         text=True,
         check=False,
     )
-    raw_pytest_version = (version_proc.stdout or version_proc.stderr).strip()
+    combined_output = (version_proc.stdout or version_proc.stderr).strip()
     pytest_python = None
     if pytest_base_cmd[0] != sys.executable:
         candidate = Path(pytest_base_cmd[0])
@@ -110,13 +152,58 @@ def collect_tool_versions(pytest_base_cmd):
             if first_line.startswith("#!"):
                 pytest_python = first_line[2:].strip()
 
+    target_python = pytest_python or sys.executable
+    pkg_versions = probe_package_versions(target_python)
+    if version_proc.returncode == 0:
+        pytest_version_display = combined_output
+        pytest_version_error = None
+    else:
+        summary = extract_error_summary(combined_output) or f"exit code {version_proc.returncode}"
+        pytest_version_display = f"<import/startup failed: {summary}>"
+        pytest_version_error = combined_output
+
     return {
         "python3_version": platform.python_version(),
         "python3_executable": sys.executable,
-        "pytest_version_output": raw_pytest_version,
+        "pytest_version_output": pytest_version_display,
+        "pytest_version_error": pytest_version_error,
+        "installed_pytest_version": pkg_versions.get("pytest"),
+        "installed_py_version": pkg_versions.get("py"),
         "pytest_command_prefix": pytest_base_cmd,
         "pytest_python_shebang": pytest_python,
+        "pytest_target_python": target_python,
+        "compatibility_note": (
+            "Python 3.12+/3.14 requires modern pytest>=8.0 without legacy py==1.5.4 "
+            "(repository requirements.txt targets Python 3.6)."
+        ),
     }
+
+
+def diagnose_pytest_startup_error(returncode, stderr, stdout, tool_versions):
+    """Build an explicit diagnostic when pytest crashes before running any tests."""
+    if returncode == 0:
+        return None
+    combined = "\n".join(part for part in (stderr, stdout) if part).strip()
+    summary = extract_error_summary(combined) or f"exit code {returncode}"
+    inst_pytest = tool_versions.get("installed_pytest_version") or "unknown"
+    inst_py = tool_versions.get("installed_py_version") or "not installed"
+    py_ver = tool_versions.get("python3_version")
+    legacy_markers = (
+        "No module named 'imp'",
+        "__spec__",
+        "apipkg",
+        inst_pytest.startswith("3."),
+        inst_py.startswith("1.5"),
+    )
+    if any(marker is True or (isinstance(marker, str) and marker in combined)
+           for marker in legacy_markers):
+        return (
+            f"Pytest crashed on import before collecting tests ({summary}). "
+            f"Detected pytest={inst_pytest}, py={inst_py} on Python {py_ver}. "
+            "Legacy pins in requirements.txt (pytest==3.7.2, py==1.5.4 for Python 3.6) fail "
+            "on Python 3.12+/3.14; install modern pytest>=8.0 without py==1.5.4."
+        )
+    return f"Pytest exited with code {returncode} before collecting any tests ({summary})."
 
 
 def parse_junit_summary(junit_path):
@@ -157,7 +244,7 @@ def parse_junit_summary(junit_path):
     return totals
 
 
-def run_scoped_pytest(pytest_base_cmd, repo_root):
+def run_scoped_pytest(pytest_base_cmd, repo_root, tool_versions):
     """Run pytest targeting only src/functions/test_function_keyword_arguments.py."""
     with tempfile.TemporaryDirectory() as tmpdir:
         junit_path = Path(tmpdir) / "junit.xml"
@@ -172,6 +259,11 @@ def run_scoped_pytest(pytest_base_cmd, repo_root):
         summary = parse_junit_summary(junit_path)
 
     nonzero_count = summary["tests"] > 0
+    startup_error = None
+    if proc.returncode != 0 and not nonzero_count:
+        startup_error = diagnose_pytest_startup_error(
+            proc.returncode, proc.stderr, proc.stdout, tool_versions
+        )
     target_test_executed = any(
         case["name"] == "test_function_keyword_arguments" and case["status"] == "passed"
         for case in summary["cases"]
@@ -198,6 +290,7 @@ def run_scoped_pytest(pytest_base_cmd, repo_root):
         "failures": summary["failures"],
         "errors": summary["errors"],
         "skipped": summary["skipped"],
+        "startup_error": startup_error,
         "cases": summary["cases"],
         "passed": passed,
         "stdout": proc.stdout,
@@ -464,14 +557,26 @@ def format_markdown_report(evidence):
         "## Tool Versions & Command",
         "",
         f"- **`python3`:** `{tools['python3_version']}` (`{tools['python3_executable']}`)",
-        f"- **`pytest`:** `{tools['pytest_version_output']}`",
+        f"- **`pytest`:** `{tools['pytest_version_output']}` "
+        f"(installed: `pytest=={tools.get('installed_pytest_version') or 'missing'}`, "
+        f"`py=={tools.get('installed_py_version') or 'none'}`)",
         f"- **Command Executed:** `{pytest_res['command']}`",
         f"- **Exit Code:** `{pytest_res['returncode']}`",
         f"- **Tests Executed:** `{pytest_res['test_count']}` "
         f"(failures={pytest_res['failures']}, errors={pytest_res['errors']}, "
         f"skipped={pytest_res['skipped']})",
         f"- **External I/O Mocking:** {pytest_res['external_io_mocking']}",
+        f"- **Compatibility Note:** {tools.get('compatibility_note', '')}",
         "",
+    ]
+    if pytest_res.get("startup_error"):
+        lines.extend([
+            "## Pytest Startup / Import Diagnostic",
+            "",
+            f"- **Diagnostic:** {pytest_res['startup_error']}",
+            "",
+        ])
+    lines.extend([
         "## Baseline Contract",
         "",
         f"- **Public Inputs & Defaults:** "
@@ -486,7 +591,7 @@ def format_markdown_report(evidence):
         "| Dimension | Valid Boundary | Valid Interior | Unsupported Boundary | "
         "Expected | Citation |",
         "| --- | --- | --- | --- | --- | --- |",
-    ]
+    ])
     for row in evidence["boundary_table"]:
         lines.append(
             f"| {row['dimension']} | `{row['valid_boundary']}` | `{row['valid_interior']}` | "
@@ -555,11 +660,17 @@ def main():
 
     pytest_base_cmd = resolve_pytest_command()
     tool_versions = collect_tool_versions(pytest_base_cmd)
-    pytest_run = run_scoped_pytest(pytest_base_cmd, repo_root)
+    pytest_run = run_scoped_pytest(pytest_base_cmd, repo_root, tool_versions)
 
     try:
         contract_checks = execute_contract_checks(repo_root, tool_versions)
     except Exception as exc:  # pylint: disable=broad-except
+        error_msg = f"{type(exc).__name__}: {exc}"
+        if pytest_run.get("startup_error"):
+            error_msg = (
+                f"Target module imports pytest, which crashed on import ({error_msg}). "
+                f"{pytest_run['startup_error']}"
+            )
         contract_checks = [{
             "id": "module_load",
             "category": "setup",
@@ -572,7 +683,7 @@ def main():
             "actual_repr": "<exception>",
             "actual_type": type(exc).__name__,
             "passed": False,
-            "error": f"{type(exc).__name__}: {exc}",
+            "error": error_msg,
         }]
 
     all_cases_passed = all(item["passed"] for item in contract_checks)
@@ -596,6 +707,9 @@ def main():
     print(f"[{TASK_ID}] Pytest: returncode={pytest_run['returncode']}, "
           f"tests={pytest_run['test_count']}, failures={pytest_run['failures']}, "
           f"errors={pytest_run['errors']}")
+    if pytest_run.get("startup_error"):
+        print(f"[{TASK_ID}] Pytest Startup Error: {pytest_run['startup_error']}",
+              file=sys.stderr)
     for item in contract_checks:
         tag = "PASS" if item["passed"] else "FAIL"
         print(f"  [{tag}] {item['category']} | {item['inputs']} -> "
@@ -614,4 +728,3 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
-

@@ -308,4 +308,3 @@ def test_function_keyword_arguments_mutation_and_varargs_boundary():
         ('second',),
         {'extra': 'kw'},
     )
-

@@ -1,17 +1,18 @@
 # Verification Report: R30-T002
 
-- **Timestamp (UTC):** 2026-12-03T19:02:38.015381+00:00
+- **Timestamp (UTC):** 2026-12-05T13:37:55.605171+00:00
 - **Overall Verdict:** PASS
 - **Target File:** `src/functions/test_function_keyword_arguments.py`
 
 ## Tool Versions & Command
 
 - **`python3`:** `3.15.2` (`/opt/homebrew/opt/python@3.15/bin/python3.15`)
-- **`pytest`:** `pytest 9.2.0`
-- **Command Executed:** `/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest -v --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmp8f_jr839/junit.xml src/functions/test_function_keyword_arguments.py`
+- **`pytest`:** `pytest 9.2.0` (installed: `pytest==9.2.0`, `py==none`)
+- **Command Executed:** `/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest -v --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmp6_5ipjyp/junit.xml src/functions/test_function_keyword_arguments.py`
 - **Exit Code:** `0`
 - **Tests Executed:** `5` (failures=0, errors=0, skipped=0)
 - **External I/O Mocking:** In-process contract checks patch builtins.open, builtins.input, and builtins.print to fail on any unexpected I/O call.
+- **Compatibility Note:** Python 3.12+/3.14 requires modern pytest>=8.0 without legacy py==1.5.4 (repository requirements.txt targets Python 3.6).
 
 ## Baseline Contract
 

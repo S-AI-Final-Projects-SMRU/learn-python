@@ -1,15 +1,20 @@
 {
   "task_id": "R30-T002",
-  "timestamp_utc": "2026-12-03T19:02:38.015381+00:00",
+  "timestamp_utc": "2026-12-05T13:37:55.605171+00:00",
   "overall_passed": true,
   "tool_versions": {
     "python3_version": "3.15.2",
     "python3_executable": "/opt/homebrew/opt/python@3.15/bin/python3.15",
     "pytest_version_output": "pytest 9.2.0",
+    "pytest_version_error": null,
+    "installed_pytest_version": "9.2.0",
+    "installed_py_version": null,
     "pytest_command_prefix": [
       "/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest"
     ],
-    "pytest_python_shebang": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3"
+    "pytest_python_shebang": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+    "pytest_target_python": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+    "compatibility_note": "Python 3.12+/3.14 requires modern pytest>=8.0 without legacy py==1.5.4 (repository requirements.txt targets Python 3.6)."
   },
   "baseline_contract": {
     "target_file": "src/functions/test_function_keyword_arguments.py",
@@ -55,11 +60,11 @@
     }
   ],
   "pytest_run": {
-    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest -v --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmp8f_jr839/junit.xml src/functions/test_function_keyword_arguments.py",
+    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest -v --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmp6_5ipjyp/junit.xml src/functions/test_function_keyword_arguments.py",
     "command_argv": [
       "/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest",
       "-v",
-      "--junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmp8f_jr839/junit.xml",
+      "--junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmp6_5ipjyp/junit.xml",
       "src/functions/test_function_keyword_arguments.py"
     ],
     "cwd": "/Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python",
@@ -71,6 +76,7 @@
     "failures": 0,
     "errors": 0,
     "skipped": 0,
+    "startup_error": null,
     "cases": [
       {
         "classname": "src.functions.test_function_keyword_arguments",
@@ -104,7 +110,7 @@
       }
     ],
     "passed": true,
-    "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3\ncachedir: .pytest_cache\nrootdir: /Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python\nplugins: asyncio-1.5.0, anyio-4.15.1\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 5 items\n\nsrc/functions/test_function_keyword_arguments.py::test_function_keyword_arguments PASSED [ 20%]\nsrc/functions/test_function_keyword_arguments.py::test_function_keyword_arguments_neighboring_and_interior PASSED [ 40%]\nsrc/functions/test_function_keyword_arguments.py::test_function_keyword_arguments_supported_boundaries PASSED [ 60%]\nsrc/functions/test_function_keyword_arguments.py::test_function_keyword_arguments_unsupported_boundaries PASSED [ 80%]\nsrc/functions/test_function_keyword_arguments.py::test_function_keyword_arguments_mutation_and_varargs_boundary PASSED [100%]\n\n- generated xml file: /var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmp8f_jr839/junit.xml -\n============================== 5 passed in 0.01s ===============================\n",
+    "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3\ncachedir: .pytest_cache\nrootdir: /Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python\nplugins: asyncio-1.5.0, anyio-4.15.1\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 5 items\n\nsrc/functions/test_function_keyword_arguments.py::test_function_keyword_arguments PASSED [ 20%]\nsrc/functions/test_function_keyword_arguments.py::test_function_keyword_arguments_neighboring_and_interior PASSED [ 40%]\nsrc/functions/test_function_keyword_arguments.py::test_function_keyword_arguments_supported_boundaries PASSED [ 60%]\nsrc/functions/test_function_keyword_arguments.py::test_function_keyword_arguments_unsupported_boundaries PASSED [ 80%]\nsrc/functions/test_function_keyword_arguments.py::test_function_keyword_arguments_mutation_and_varargs_boundary PASSED [100%]\n\n- generated xml file: /var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmp6_5ipjyp/junit.xml -\n============================== 5 passed in 0.01s ===============================\n",
     "stderr": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
   },
   "contract_checks": [
