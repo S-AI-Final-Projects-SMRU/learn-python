@@ -1,19 +1,25 @@
 # Verification Report: R30-T003
 
-- **Timestamp (UTC):** 2026-12-05T13:43:28.974311+00:00
+- **Timestamp (UTC):** 2026-12-06T09:42:54.363025+00:00
 - **Overall Verdict:** PASS
 - **Target File:** `src/operators/test_comparison.py`
 
 ## Tool Versions & Command
 
-- **`python3`:** `3.15.2` (`/opt/homebrew/opt/python@3.15/bin/python3.15`)
-- **`pytest`:** `pytest 9.2.0`
+- **Runner `python3`:** `3.14.7` (`/Library/Frameworks/Python.framework/Versions/3.14/bin/python3`)
+- **Pytest Python:** `3.14.7` (`/Library/Frameworks/Python.framework/Versions/3.14/bin/python3`, same_interpreter=True)
+- **`pytest`:** `pytest 9.2.0` (pkg=9.2.0, py_pkg=None, mode=`direct`)
 - **`flake8` local binary:** `not installed locally`
 - **`pylint` local binary:** `not installed locally`
-- **Command Executed:** `/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest -v --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpl6je873o/junit.xml src/operators/test_comparison.py`
+- **Command Executed:** `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m pytest -v -p no:cacheprovider --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmptd1fa0m_/junit.xml src/operators/test_comparison.py`
 - **Exit Code:** `0`
 - **Tests Executed:** `4` (failures=0, errors=0, skipped=0)
 - **External I/O Mocking:** In-process checks patch builtins.open, builtins.input, and builtins.print to raise AssertionError on any unexpected external I/O call.
+
+## Environment Reproducibility
+
+- **Status:** pytest imported cleanly without legacy py package conflicts.
+- **Clean Python 3.14 Venv Setup:** `requirements.txt` pins `pytest==3.7.2` and `py==1.5.4` (for Python 3.6). Running `pip install -r requirements.txt` followed by `pip install -U pytest` leaves `py==1.5.4` installed, which shadows `pytest`'s `py.py` shim and causes `AttributeError: __spec__` in `apipkg` (even with `-p no:cacheprovider`). `check.py` automatically detects this and falls back to `pytest`'s bundled `purelib/py.py` shim; `pip uninstall -y py` also restores direct CLI `pytest`.
 
 ## Baseline Contract
 
@@ -25,7 +31,7 @@
 
 ## Independent Reference Oracle
 
-- **Method:** Integer difference trichotomy on `diff = lhs - rhs` using `is_zero = not bool(diff)` and `is_negative = str(diff).startswith('-')`, without invoking `test_comparison_operators` or Python comparison operators.
+- **Method:** Integer difference trichotomy on `diff = lhs - rhs` using `is_zero = not bool(diff)` and `is_negative = str(diff).startswith('-')`, cross-checked against the 36-case reviewed explicit expected-result table.
 - **Representative Anchor & Neighbor Calculation:**
   - Anchor `5 > 3`: `diff = 5 - 3 = 2` (`is_zero=False`, `is_negative=False`, `is_positive=True`) -> `True`.
   - Neighbor `6 == 5` (`number = 5 + 1`): `diff = 6 - 5 = 1` (`is_zero=False`) -> `False`.
@@ -33,7 +39,7 @@
 
 ## Explicit Reference & Contract Checks
 
-Passed `41/41` explicit checks.
+Passed `40/40` explicit checks.
 
 | ID | Category | Inputs | Expected | Actual | Result |
 | --- | --- | --- | --- | --- | --- |
@@ -76,5 +82,4 @@ Passed `41/41` explicit checks.
 | `small_le_6_5` | `small_domain` | `6 <= 5` | `False` (`bool`) | `False` (`bool`) | PASS |
 | `small_le_0_0` | `small_domain` | `0 <= 0` | `True` (`bool`) | `True` (`bool`) | PASS |
 | `small_le_neg5_neg2` | `small_domain` | `-5 <= -2` | `True` (`bool`) | `True` (`bool`) | PASS |
-| `small_universe_cartesian_sweep` | `exhaustive_oracle_sweep` | `8x8x6 comparisons` | `384` (`int`) | `384` (`int`) | PASS |
 | `fresh_equivalent_inputs_repeatability` | `repeatability` | `int('5'), 2+3, int('1005') vs 1000+5` | `[[True, True, True, False, True], [True, True, True, False, True], True]` (`list`) | `[[True, True, True, False, True], [True, True, True, False, True], True]` (`list`) | PASS |

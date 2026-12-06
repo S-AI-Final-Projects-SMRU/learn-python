@@ -1,15 +1,20 @@
 {
   "task_id": "R30-T003",
-  "timestamp_utc": "2026-12-05T13:43:28.974311+00:00",
+  "timestamp_utc": "2026-12-06T09:42:54.363025+00:00",
   "overall_passed": true,
   "tool_versions": {
-    "python3_version": "3.15.2",
-    "python3_executable": "/opt/homebrew/opt/python@3.15/bin/python3.15",
+    "python3_version": "3.14.7",
+    "python3_executable": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+    "pytest_python_version": "3.14.7",
+    "pytest_python_executable": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+    "same_python_interpreter": true,
+    "pytest_bin_on_path": "/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest",
+    "pytest_pkg_version": "9.2.0",
+    "py_pkg_version": null,
+    "bundled_py_shim_exists": true,
+    "pytest_execution_mode": "direct",
     "pytest_version_output": "pytest 9.2.0",
-    "pytest_command_prefix": [
-      "/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest"
-    ],
-    "pytest_python_shebang": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+    "environment_note": "pytest imported cleanly without legacy py package conflicts.",
     "flake8_executable": null,
     "pylint_executable": null
   },
@@ -22,14 +27,19 @@
     "external_dependencies_and_io": "None. Zero imports in baseline; uses only built-in comparison operators and `assert`."
   },
   "pytest_run": {
-    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest -v --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpl6je873o/junit.xml src/operators/test_comparison.py",
+    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m pytest -v -p no:cacheprovider --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmptd1fa0m_/junit.xml src/operators/test_comparison.py",
     "command_argv": [
-      "/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest",
+      "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+      "-m",
+      "pytest",
       "-v",
-      "--junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpl6je873o/junit.xml",
+      "-p",
+      "no:cacheprovider",
+      "--junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmptd1fa0m_/junit.xml",
       "src/operators/test_comparison.py"
     ],
     "cwd": "/Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python",
+    "execution_mode": "direct",
     "external_io_mocking": "In-process checks patch builtins.open, builtins.input, and builtins.print to raise AssertionError on any unexpected external I/O call.",
     "returncode": 0,
     "test_count": 4,
@@ -65,7 +75,7 @@
       }
     ],
     "passed": true,
-    "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3\ncachedir: .pytest_cache\nrootdir: /Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python\nplugins: asyncio-1.5.0, anyio-4.15.1\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 4 items\n\nsrc/operators/test_comparison.py::test_comparison_operators PASSED       [ 25%]\nsrc/operators/test_comparison.py::test_comparison_operators_anchors_and_neighbors PASSED [ 50%]\nsrc/operators/test_comparison.py::test_comparison_operators_enumerated_small_domain PASSED [ 75%]\nsrc/operators/test_comparison.py::test_comparison_operators_repeated_runs_and_purity PASSED [100%]\n\n- generated xml file: /var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpl6je873o/junit.xml -\n============================== 4 passed in 0.01s ===============================\n",
+    "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3\nrootdir: /Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python\nplugins: asyncio-1.5.0, anyio-4.15.1\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 4 items\n\nsrc/operators/test_comparison.py::test_comparison_operators PASSED       [ 25%]\nsrc/operators/test_comparison.py::test_comparison_operators_anchors_and_neighbors PASSED [ 50%]\nsrc/operators/test_comparison.py::test_comparison_operators_enumerated_small_domain PASSED [ 75%]\nsrc/operators/test_comparison.py::test_comparison_operators_repeated_runs_and_purity PASSED [100%]\n\n- generated xml file: /var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmptd1fa0m_/junit.xml -\n============================== 4 passed in 0.01s ===============================\n",
     "stderr": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
   },
   "contract_checks": [
@@ -620,20 +630,6 @@
       "actual": true,
       "actual_repr": "True",
       "actual_type": "bool",
-      "passed": true,
-      "error": null
-    },
-    {
-      "id": "small_universe_cartesian_sweep",
-      "category": "exhaustive_oracle_sweep",
-      "description": "Cross-check all 64 pairs x 6 operators in (-2, -1, 0, 3, 4, 5, 6, 8)",
-      "inputs": "8x8x6 comparisons",
-      "expected": 384,
-      "expected_repr": "384",
-      "expected_type": "int",
-      "actual": 384,
-      "actual_repr": "384",
-      "actual_type": "int",
       "passed": true,
       "error": null
     },

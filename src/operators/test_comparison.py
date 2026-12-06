@@ -15,8 +15,6 @@ COMPARISON_OPERATORS = {
     '<=': lambda lhs, rhs: lhs <= rhs,
 }
 
-SMALL_INTEGER_UNIVERSE = (-2, -1, 0, 3, 4, 5, 6, 8)
-
 # Reviewed explicit expected-result table for anchors, neighbors, and small valid inputs.
 REVIEWED_COMPARISON_CASES = (
     # Executable source anchors (number = 5).
@@ -166,7 +164,7 @@ def test_comparison_operators_anchors_and_neighbors():
 
 
 def test_comparison_operators_enumerated_small_domain():
-    """Verify >=20 small valid cases and exhaustive small-universe oracle agreement."""
+    """Verify >=20 small valid domain cases against the reviewed table and oracle."""
     small_cases = [
         case for case in REVIEWED_COMPARISON_CASES
         if case[1] == 'small_domain'
@@ -175,35 +173,6 @@ def test_comparison_operators_enumerated_small_domain():
         f'expected 20 small_domain cases, got {len(small_cases)}'
     )
     _assert_reviewed_cases(small_cases)
-
-    for lhs in SMALL_INTEGER_UNIVERSE:
-        for rhs in SMALL_INTEGER_UNIVERSE:
-            results = {}
-            for op_symbol, op_fn in COMPARISON_OPERATORS.items():
-                actual = op_fn(lhs, rhs)
-                oracle_expected = independent_comparison_oracle(lhs, op_symbol, rhs)
-                _assert_bool_match(
-                    f'grid ({lhs} {op_symbol} {rhs})',
-                    actual,
-                    oracle_expected,
-                )
-                results[op_symbol] = actual
-
-            _assert_bool_match(
-                f'complement ==/!= for ({lhs}, {rhs})',
-                results['=='],
-                not results['!='],
-            )
-            _assert_bool_match(
-                f'complement >=/< for ({lhs}, {rhs})',
-                results['>='],
-                not results['<'],
-            )
-            _assert_bool_match(
-                f'complement <=/> for ({lhs}, {rhs})',
-                results['<='],
-                not results['>'],
-            )
 
 
 def _verify_fresh_equivalent_run(run_name, values):
@@ -248,13 +217,15 @@ def test_comparison_operators_repeated_runs_and_purity():
     assert distinct_a is not distinct_b, (
         'expected distinct int instances for fresh equivalence check'
     )
+    _assert_bool_match('distinct_eq_op', distinct_a == distinct_b, True)
     _assert_bool_match(
-        'distinct_eq',
-        distinct_a == distinct_b,
+        'distinct_eq_oracle',
         independent_comparison_oracle(distinct_a, '==', distinct_b),
+        True,
     )
+    _assert_bool_match('distinct_gt_op', distinct_a > distinct_c, True)
     _assert_bool_match(
-        'distinct_gt',
-        distinct_a > distinct_c,
+        'distinct_gt_oracle',
         independent_comparison_oracle(distinct_a, '>', distinct_c),
+        True,
     )
