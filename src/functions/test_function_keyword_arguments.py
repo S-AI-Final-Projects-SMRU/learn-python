@@ -44,7 +44,8 @@ def test_function_keyword_arguments():
       SyntaxError.
     - Smallest Domain (#L11-L48): voltage=0/1 and empty optional strings '' (valid); undefined
       numeric sign/float rejections are not imposed.
-    - Variadic (*arguments, **keywords) (#L99-L119): empty ()/{} boundary vs extra args/kwargs.
+    - Unpacking / Variadic (#L11-L23, #L99-L119): empty *()/**{} unpacking preserves defaults;
+      *arguments/**keywords capture is asserted directly inside test_function_keyword_arguments.
     """
 
     # The parrot function accepts one required argument (voltage) and three optional arguments
@@ -280,8 +281,8 @@ def test_function_keyword_arguments_unsupported_boundaries():
         compile("parrot(voltage=5.0, 'dead')", '<string>', 'eval')
 
 
-def test_function_keyword_arguments_mutation_and_varargs_boundary():
-    """Verify no mutation of defaults/bindings and check *args/**kwargs empty boundary."""
+def test_function_keyword_arguments_no_observable_mutation():
+    """Verify defaults, caller bindings, and empty */** unpacking stay isolated on parrot."""
 
     initial_defaults = parrot.__defaults__
     assert initial_defaults == ('a stiff', 'voom', 'Norwegian Blue')
@@ -297,14 +298,13 @@ def test_function_keyword_arguments_mutation_and_varargs_boundary():
     )
     assert voltage_val == 1000
     assert action_val == 'VOOOOOM'
-    assert parrot.__defaults__ == ('a stiff', 'voom', 'Norwegian Blue')
 
-    def capture_varargs(first_param, *arguments, **keywords):
-        return first_param, arguments, keywords
-
-    assert capture_varargs('only') == ('only', (), {})
-    assert capture_varargs('first', 'second', extra='kw') == (
-        'first',
-        ('second',),
-        {'extra': 'kw'},
+    empty_extra_args = ()
+    empty_extra_kwargs = {}
+    _assert_exact_str(
+        'empty_unpacking_preserves_defaults',
+        parrot(1000, *empty_extra_args, **empty_extra_kwargs),
+        "This parrot wouldn't voom if you put 1000 volts through it. "
+        "Lovely plumage, the Norwegian Blue. It's a stiff!",
     )
+    assert parrot.__defaults__ == ('a stiff', 'voom', 'Norwegian Blue')
