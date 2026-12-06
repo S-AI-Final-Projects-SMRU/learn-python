@@ -1,6 +1,6 @@
 # Verification Report: R30-T002
 
-- **Timestamp (UTC):** 2026-12-05T13:37:55.605171+00:00
+- **Timestamp (UTC):** 2026-12-06T09:57:10.499904+00:00
 - **Overall Verdict:** PASS
 - **Target File:** `src/functions/test_function_keyword_arguments.py`
 
@@ -8,11 +8,12 @@
 
 - **`python3`:** `3.15.2` (`/opt/homebrew/opt/python@3.15/bin/python3.15`)
 - **`pytest`:** `pytest 9.2.0` (installed: `pytest==9.2.0`, `py==none`)
-- **Command Executed:** `/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest -v --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmp6_5ipjyp/junit.xml src/functions/test_function_keyword_arguments.py`
+- **Command Executed:** `/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest -v --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpxw591lfu/junit.xml src/functions/test_function_keyword_arguments.py`
 - **Exit Code:** `0`
 - **Tests Executed:** `5` (failures=0, errors=0, skipped=0)
 - **External I/O Mocking:** In-process contract checks patch builtins.open, builtins.input, and builtins.print to fail on any unexpected I/O call.
-- **Compatibility Note:** Python 3.12+/3.14 requires modern pytest>=8.0 without legacy py==1.5.4 (repository requirements.txt targets Python 3.6).
+- **Contract Check Mode:** module_import
+- **Compatibility Note:** requirements.txt pins py==1.5.4 (and pytest==3.7.2) for Python 3.6; on Python 3.12+/3.14 run with pytest>=8.0 and uninstall legacy py (`pip uninstall -y py`).
 
 ## Baseline Contract
 
@@ -32,7 +33,7 @@
 
 ## Explicit Contract Checks
 
-Passed `23/23` explicit checks.
+Passed `24/24` explicit checks.
 
 | ID | Category | Inputs | Expected | Actual | Result |
 | --- | --- | --- | --- | --- | --- |
@@ -51,6 +52,7 @@ Passed `23/23` explicit checks.
 | `boundary_max_arity_4_pos` | `valid_boundary` | `parrot(1000, 'resting', 'fly', 'Macaw')` | `"This parrot wouldn't fly if you put 1000 volts through it. Lovely plumage, the Macaw. It's resting!"` (`str`) | `"This parrot wouldn't fly if you put 1000 volts through it. Lovely plumage, the Macaw. It's resting!"` (`str`) | PASS |
 | `boundary_max_arity_4_mixed` | `valid_boundary` | `parrot(1000, 'resting', action='fly', parrot_type='Macaw')` | `"This parrot wouldn't fly if you put 1000 volts through it. Lovely plumage, the Macaw. It's resting!"` (`str`) | `"This parrot wouldn't fly if you put 1000 volts through it. Lovely plumage, the Macaw. It's resting!"` (`str`) | PASS |
 | `boundary_max_arity_4_kw_order` | `valid_boundary` | `parrot(parrot_type='Macaw', action='fly', state='resting', voltage=1000)` | `"This parrot wouldn't fly if you put 1000 volts through it. Lovely plumage, the Macaw. It's resting!"` (`str`) | `"This parrot wouldn't fly if you put 1000 volts through it. Lovely plumage, the Macaw. It's resting!"` (`str`) | PASS |
+| `boundary_empty_unpacking` | `valid_boundary` | `parrot(1000, *(), **{})` | `"This parrot wouldn't voom if you put 1000 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!"` (`str`) | `"This parrot wouldn't voom if you put 1000 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!"` (`str`) | PASS |
 | `unsupported_0_args` | `unsupported_boundary` | `parrot()` | `"TypeError('voltage')"` (`TypeError`) | `"TypeError: parrot() missing 1 required positional argument: 'voltage'"` (`TypeError`) | PASS |
 | `unsupported_5_pos_args` | `unsupported_boundary` | `parrot(1000, 'a stiff', 'voom', 'Norwegian Blue', 'extra')` | `"TypeError('positional arguments')"` (`TypeError`) | `'TypeError: parrot() takes from 1 to 4 positional arguments but 5 were given'` (`TypeError`) | PASS |
 | `unsupported_duplicate_voltage` | `unsupported_boundary` | `parrot(110, voltage=220)` | `"TypeError('multiple values')"` (`TypeError`) | `"TypeError: parrot() got multiple values for argument 'voltage'"` (`TypeError`) | PASS |

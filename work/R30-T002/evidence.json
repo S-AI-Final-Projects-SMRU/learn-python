@@ -1,7 +1,9 @@
 {
   "task_id": "R30-T002",
-  "timestamp_utc": "2026-12-05T13:37:55.605171+00:00",
+  "timestamp_utc": "2026-12-06T09:57:10.499904+00:00",
   "overall_passed": true,
+  "contract_check_mode": "module_import",
+  "module_import_error": null,
   "tool_versions": {
     "python3_version": "3.15.2",
     "python3_executable": "/opt/homebrew/opt/python@3.15/bin/python3.15",
@@ -14,7 +16,7 @@
     ],
     "pytest_python_shebang": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
     "pytest_target_python": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
-    "compatibility_note": "Python 3.12+/3.14 requires modern pytest>=8.0 without legacy py==1.5.4 (repository requirements.txt targets Python 3.6)."
+    "compatibility_note": "requirements.txt pins py==1.5.4 (and pytest==3.7.2) for Python 3.6; on Python 3.12+/3.14 run with pytest>=8.0 and uninstall legacy py (`pip uninstall -y py`)."
   },
   "baseline_contract": {
     "target_file": "src/functions/test_function_keyword_arguments.py",
@@ -60,11 +62,11 @@
     }
   ],
   "pytest_run": {
-    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest -v --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmp6_5ipjyp/junit.xml src/functions/test_function_keyword_arguments.py",
+    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest -v --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpxw591lfu/junit.xml src/functions/test_function_keyword_arguments.py",
     "command_argv": [
       "/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest",
       "-v",
-      "--junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmp6_5ipjyp/junit.xml",
+      "--junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpxw591lfu/junit.xml",
       "src/functions/test_function_keyword_arguments.py"
     ],
     "cwd": "/Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python",
@@ -104,13 +106,13 @@
       },
       {
         "classname": "src.functions.test_function_keyword_arguments",
-        "name": "test_function_keyword_arguments_mutation_and_varargs_boundary",
+        "name": "test_function_keyword_arguments_no_observable_mutation",
         "status": "passed",
         "detail": null
       }
     ],
     "passed": true,
-    "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3\ncachedir: .pytest_cache\nrootdir: /Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python\nplugins: asyncio-1.5.0, anyio-4.15.1\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 5 items\n\nsrc/functions/test_function_keyword_arguments.py::test_function_keyword_arguments PASSED [ 20%]\nsrc/functions/test_function_keyword_arguments.py::test_function_keyword_arguments_neighboring_and_interior PASSED [ 40%]\nsrc/functions/test_function_keyword_arguments.py::test_function_keyword_arguments_supported_boundaries PASSED [ 60%]\nsrc/functions/test_function_keyword_arguments.py::test_function_keyword_arguments_unsupported_boundaries PASSED [ 80%]\nsrc/functions/test_function_keyword_arguments.py::test_function_keyword_arguments_mutation_and_varargs_boundary PASSED [100%]\n\n- generated xml file: /var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmp6_5ipjyp/junit.xml -\n============================== 5 passed in 0.01s ===============================\n",
+    "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3\ncachedir: .pytest_cache\nrootdir: /Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python\nplugins: asyncio-1.5.0, anyio-4.15.1\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 5 items\n\nsrc/functions/test_function_keyword_arguments.py::test_function_keyword_arguments PASSED [ 20%]\nsrc/functions/test_function_keyword_arguments.py::test_function_keyword_arguments_neighboring_and_interior PASSED [ 40%]\nsrc/functions/test_function_keyword_arguments.py::test_function_keyword_arguments_supported_boundaries PASSED [ 60%]\nsrc/functions/test_function_keyword_arguments.py::test_function_keyword_arguments_unsupported_boundaries PASSED [ 80%]\nsrc/functions/test_function_keyword_arguments.py::test_function_keyword_arguments_no_observable_mutation PASSED [100%]\n\n- generated xml file: /var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpxw591lfu/junit.xml -\n============================== 5 passed in 0.01s ===============================\n",
     "stderr": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
   },
   "contract_checks": [
@@ -320,6 +322,20 @@
       "expected_type": "str",
       "actual": "This parrot wouldn't fly if you put 1000 volts through it. Lovely plumage, the Macaw. It's resting!",
       "actual_repr": "\"This parrot wouldn't fly if you put 1000 volts through it. Lovely plumage, the Macaw. It's resting!\"",
+      "actual_type": "str",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "boundary_empty_unpacking",
+      "category": "valid_boundary",
+      "description": "Empty *() and **{} unpacking on parrot",
+      "inputs": "parrot(1000, *(), **{})",
+      "expected": "This parrot wouldn't voom if you put 1000 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!",
+      "expected_repr": "\"This parrot wouldn't voom if you put 1000 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!\"",
+      "expected_type": "str",
+      "actual": "This parrot wouldn't voom if you put 1000 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!",
+      "actual_repr": "\"This parrot wouldn't voom if you put 1000 volts through it. Lovely plumage, the Norwegian Blue. It's a stiff!\"",
       "actual_type": "str",
       "passed": true,
       "error": null

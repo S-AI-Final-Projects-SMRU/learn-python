@@ -5,6 +5,7 @@ verifies explicit expected-vs-actual boundary and contract cases with external I
 writes structured evidence to work/R30-T002/, and exits non-zero if any check fails.
 """
 
+import ast
 from datetime import datetime, timezone
 import importlib.metadata
 import importlib.util
@@ -173,8 +174,8 @@ def collect_tool_versions(pytest_base_cmd):
         "pytest_python_shebang": pytest_python,
         "pytest_target_python": target_python,
         "compatibility_note": (
-            "Python 3.12+/3.14 requires modern pytest>=8.0 without legacy py==1.5.4 "
-            "(repository requirements.txt targets Python 3.6)."
+            "requirements.txt pins py==1.5.4 (and pytest==3.7.2) for Python 3.6; on Python "
+            "3.12+/3.14 run with pytest>=8.0 and uninstall legacy py (`pip uninstall -y py`)."
         ),
     }
 
@@ -188,20 +189,26 @@ def diagnose_pytest_startup_error(returncode, stderr, stdout, tool_versions):
     inst_pytest = tool_versions.get("installed_pytest_version") or "unknown"
     inst_py = tool_versions.get("installed_py_version") or "not installed"
     py_ver = tool_versions.get("python3_version")
-    legacy_markers = (
-        "No module named 'imp'",
-        "__spec__",
-        "apipkg",
-        inst_pytest.startswith("3."),
-        inst_py.startswith("1.5"),
+    py_conflict = (
+        "__spec__" in combined
+        or "apipkg" in combined
+        or inst_py.startswith("1.5")
     )
-    if any(marker is True or (isinstance(marker, str) and marker in combined)
-           for marker in legacy_markers):
+    legacy_pytest = (
+        "No module named 'imp'" in combined
+        or inst_pytest.startswith("3.")
+    )
+    if legacy_pytest:
         return (
-            f"Pytest crashed on import before collecting tests ({summary}). "
-            f"Detected pytest={inst_pytest}, py={inst_py} on Python {py_ver}. "
-            "Legacy pins in requirements.txt (pytest==3.7.2, py==1.5.4 for Python 3.6) fail "
-            "on Python 3.12+/3.14; install modern pytest>=8.0 without py==1.5.4."
+            f"Pinned-dependency conflict: pytest=={inst_pytest} and py=={inst_py} from "
+            f"requirements.txt target Python 3.6 and crash on Python {py_ver} ({summary}). "
+            "Run `pip install -U pytest && pip uninstall -y py` before running the check."
+        )
+    if py_conflict:
+        return (
+            f"Pinned-dependency conflict: requirements.txt pins legacy py=={inst_py}, which "
+            f"breaks modern pytest (pytest={inst_pytest}) on Python {py_ver} ({summary}). "
+            "Run `pip uninstall -y py` before executing the check."
         )
     return f"Pytest exited with code {returncode} before collecting any tests ({summary})."
 
@@ -307,6 +314,24 @@ def load_target_module(repo_root):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def load_parrot_without_pytest(repo_root):
+    """Extract and compile only `def parrot(...)` via AST without importing pytest."""
+    target_path = repo_root / TARGET_TEST_RELPATH
+    source = target_path.read_text(encoding="utf-8")
+    tree = ast.parse(source, filename=str(target_path))
+    parrot_nodes = [
+        node for node in tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "parrot"
+    ]
+    if len(parrot_nodes) != 1:
+        raise RuntimeError(f"Expected 1 top-level parrot function in {target_path}")
+    isolated_ast = ast.Module(body=parrot_nodes, type_ignores=[])
+    ast.fix_missing_locations(isolated_ast)
+    namespace = {"__name__": "isolated_parrot_module"}
+    exec(compile(isolated_ast, str(target_path), "exec"), namespace)  # pylint: disable=exec-used
+    return namespace["parrot"]
 
 
 def invoke_with_mocked_io(fn):
@@ -483,6 +508,9 @@ def run_explicit_contract_checks(parrot):
         ("boundary_max_arity_4_kw_order", "valid_boundary", "Max arity 4 reordered keywords",
          "parrot(parrot_type='Macaw', action='fly', state='resting', voltage=1000)", msg_full_4,
          lambda: parrot(parrot_type="Macaw", action="fly", state="resting", voltage=1000)),
+        ("boundary_empty_unpacking", "valid_boundary", "Empty *() and **{} unpacking on parrot",
+         "parrot(1000, *(), **{})", msg_1000,
+         lambda: parrot(1000, *(), **{})),
     ]
     results = [evaluate_value_case(*spec) for spec in value_specs]
 
@@ -566,6 +594,7 @@ def format_markdown_report(evidence):
         f"(failures={pytest_res['failures']}, errors={pytest_res['errors']}, "
         f"skipped={pytest_res['skipped']})",
         f"- **External I/O Mocking:** {pytest_res['external_io_mocking']}",
+        f"- **Contract Check Mode:** {evidence.get('contract_check_mode', 'module_import')}",
         f"- **Compatibility Note:** {tools.get('compatibility_note', '')}",
         "",
     ]
@@ -628,6 +657,20 @@ def write_evidence(work_dir, evidence):
     return json_path, md_path
 
 
+def run_contract_checks_with_fallback(repo_root):
+    """Load parrot via module import, or via AST isolation if pytest import fails."""
+    try:
+        target_module = load_target_module(repo_root)
+        return run_explicit_contract_checks(target_module.parrot), "module_import", None
+    except Exception as exc:  # pylint: disable=broad-except
+        parrot_fn = load_parrot_without_pytest(repo_root)
+        return (
+            run_explicit_contract_checks(parrot_fn),
+            "ast_isolated_without_pytest",
+            f"{type(exc).__name__}: {exc}",
+        )
+
+
 def execute_contract_checks(repo_root, tool_versions):
     """Run explicit contract checks in-process or via the pytest interpreter when needed."""
     pytest_python = tool_versions.get("pytest_python_shebang")
@@ -642,10 +685,10 @@ def execute_contract_checks(repo_root, tool_versions):
         if proc.returncode != 0:
             detail = (proc.stderr or proc.stdout).strip()
             raise RuntimeError(f"Contract check subprocess failed: {detail}")
-        return json.loads(proc.stdout)
+        payload = json.loads(proc.stdout)
+        return payload["checks"], payload["mode"], payload["import_error"]
 
-    target_module = load_target_module(repo_root)
-    return run_explicit_contract_checks(target_module.parrot)
+    return run_contract_checks_with_fallback(repo_root)
 
 
 def main():
@@ -654,16 +697,20 @@ def main():
     repo_root = work_dir.parents[1]
 
     if "--contract-only" in sys.argv[1:]:
-        target_module = load_target_module(repo_root)
-        print(json.dumps(run_explicit_contract_checks(target_module.parrot)))
+        checks, mode, import_error = run_contract_checks_with_fallback(repo_root)
+        print(json.dumps({"checks": checks, "mode": mode, "import_error": import_error}))
         return 0
 
     pytest_base_cmd = resolve_pytest_command()
     tool_versions = collect_tool_versions(pytest_base_cmd)
     pytest_run = run_scoped_pytest(pytest_base_cmd, repo_root, tool_versions)
 
+    contract_check_mode = "error"
+    module_import_error = None
     try:
-        contract_checks = execute_contract_checks(repo_root, tool_versions)
+        contract_checks, contract_check_mode, module_import_error = execute_contract_checks(
+            repo_root, tool_versions
+        )
     except Exception as exc:  # pylint: disable=broad-except
         error_msg = f"{type(exc).__name__}: {exc}"
         if pytest_run.get("startup_error"):
@@ -693,6 +740,8 @@ def main():
         "task_id": TASK_ID,
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "overall_passed": overall_passed,
+        "contract_check_mode": contract_check_mode,
+        "module_import_error": module_import_error,
         "tool_versions": tool_versions,
         "baseline_contract": BASELINE_CONTRACT,
         "boundary_table": BOUNDARY_TABLE,
@@ -707,6 +756,9 @@ def main():
     print(f"[{TASK_ID}] Pytest: returncode={pytest_run['returncode']}, "
           f"tests={pytest_run['test_count']}, failures={pytest_run['failures']}, "
           f"errors={pytest_run['errors']}")
+    print(f"[{TASK_ID}] Contract checks mode: {contract_check_mode}")
+    if module_import_error:
+        print(f"[{TASK_ID}] Module import fallback reason: {module_import_error}")
     if pytest_run.get("startup_error"):
         print(f"[{TASK_ID}] Pytest Startup Error: {pytest_run['startup_error']}",
               file=sys.stderr)
