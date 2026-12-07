@@ -1,0 +1,4593 @@
+{
+  "task_id": "R30-T004",
+  "timestamp_utc": "2026-12-06T10:38:20.276061+00:00",
+  "overall_passed": true,
+  "tool_versions": {
+    "python3_version": "3.15.2",
+    "python3_executable": "/opt/homebrew/opt/python@3.15/bin/python3.15",
+    "pytest_version_output": "pytest 9.2.0",
+    "pytest_command_prefix": [
+      "/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest"
+    ],
+    "pytest_python_shebang": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+    "pytest_python_shebang_version": "Python 3.14.7",
+    "purelib_py_shim_used": false,
+    "purelib_py_shim_path": null
+  },
+  "baseline_contract": {
+    "target_file": "src/getting_started/test_variables.py",
+    "target_symbols": "test_variables(), evaluate_variable_bindings(integer_value, string_value, initial_dynamic_value, rebound_dynamic_value)",
+    "public_inputs_and_defaults": "test_variables() takes zero parameters (); evaluate_variable_bindings takes 4 required positional-or-keyword parameters: exact int integer_value, str string_value, exact int initial_dynamic_value, and str rebound_dynamic_value (booleans rejected).",
+    "return_values": "test_variables() returns None after asserting anchor bindings and dynamic int->str rebinding. evaluate_variable_bindings(...) returns a 9-key summary dict recording bound values, exact type names, and type_changed=True.",
+    "observable_mutation": "Local-only rebinding inside function scope. No module globals or cross-call state are mutated; repeated calls and distinct equivalent object inputs yield identical results.",
+    "external_dependencies_and_io": "None. Uses only Python built-in bindings/types and stdlib random.Random(seed) for deterministic property generation; zero file I/O, input(), print(), or network access."
+  },
+  "pytest_run": {
+    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest -v -p no:cacheprovider --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpq6t2ylpy/junit.xml src/getting_started/test_variables.py",
+    "command_argv": [
+      "/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest",
+      "-v",
+      "-p",
+      "no:cacheprovider",
+      "--junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpq6t2ylpy/junit.xml",
+      "src/getting_started/test_variables.py"
+    ],
+    "cwd": "/Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python",
+    "external_io_mocking": "In-process builtins.open, builtins.input, and builtins.print patched to raise AssertionError during module import and contract execution.",
+    "returncode": 0,
+    "test_count": 4,
+    "nonzero_test_count": true,
+    "minimum_test_count_met": true,
+    "anchor_test_executed": true,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "classname": "src.getting_started.test_variables",
+        "name": "test_variables",
+        "status": "passed",
+        "detail": null
+      },
+      {
+        "classname": "src.getting_started.test_variables",
+        "name": "test_variables_anchors_neighbor_and_small_case",
+        "status": "passed",
+        "detail": null
+      },
+      {
+        "classname": "src.getting_started.test_variables",
+        "name": "test_variables_property_bounded_fixed_seed",
+        "status": "passed",
+        "detail": null
+      },
+      {
+        "classname": "src.getting_started.test_variables",
+        "name": "test_variables_repeated_runs_and_no_mutation",
+        "status": "passed",
+        "detail": null
+      }
+    ],
+    "passed": true,
+    "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3\nrootdir: /Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python\nplugins: asyncio-1.5.0, anyio-4.15.1\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 4 items\n\nsrc/getting_started/test_variables.py::test_variables PASSED             [ 25%]\nsrc/getting_started/test_variables.py::test_variables_anchors_neighbor_and_small_case PASSED [ 50%]\nsrc/getting_started/test_variables.py::test_variables_property_bounded_fixed_seed PASSED [ 75%]\nsrc/getting_started/test_variables.py::test_variables_repeated_runs_and_no_mutation PASSED [100%]\n\n- generated xml file: /var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpq6t2ylpy/junit.xml -\n============================== 4 passed in 0.01s ===============================\n",
+    "stderr": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+  },
+  "contract_checks": [
+    {
+      "id": "flake8_line_length",
+      "category": "static_style",
+      "description": "All lines in src/getting_started/test_variables.py <= .flake8 max-line-length (100)",
+      "inputs": "src/getting_started/test_variables.py (469 lines, max=95)",
+      "expected": {
+        "max_allowed_limit": 100,
+        "offending_lines": []
+      },
+      "expected_repr": "{'max_allowed_limit': 100, 'offending_lines': []}",
+      "expected_type": "dict",
+      "actual": {
+        "max_allowed_limit": 100,
+        "offending_lines": []
+      },
+      "actual_repr": "{'max_allowed_limit': 100, 'offending_lines': []}",
+      "actual_type": "dict",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "ast_anchor_contract",
+      "category": "static_ast",
+      "description": "Verify test_variables() 0-arg signature and anchor assignments/assertions via AST",
+      "inputs": "ast.parse(src/getting_started/test_variables.py)",
+      "expected": {
+        "verified": true
+      },
+      "expected_repr": "{'verified': True}",
+      "expected_type": "dict",
+      "actual": {
+        "verified": true
+      },
+      "actual_repr": "{'verified': True}",
+      "actual_type": "dict",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "isolated_import_and_io_guard",
+      "category": "isolation",
+      "description": "Import only target file via spec_from_file_location with open/input/print patched",
+      "inputs": "spec_from_file_location(src/getting_started/test_variables.py)",
+      "expected": {
+        "new_src_modules": [],
+        "io_calls_blocked": true
+      },
+      "expected_repr": "{'new_src_modules': [], 'io_calls_blocked': True}",
+      "expected_type": "dict",
+      "actual": {
+        "new_src_modules": [],
+        "io_calls_blocked": true
+      },
+      "actual_repr": "{'new_src_modules': [], 'io_calls_blocked': True}",
+      "actual_type": "dict",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "reviewed_cases_catalog",
+      "category": "contract_catalog",
+      "description": "Verify REVIEWED_VARIABLE_CASES tuple covers all 5 required cases exactly",
+      "inputs": "REVIEWED_VARIABLE_CASES",
+      "expected": [
+        [
+          "anchor_source",
+          "source_anchor",
+          [
+            5,
+            "John",
+            4,
+            "Sally"
+          ]
+        ],
+        [
+          "neighbor_step_all",
+          "derived_neighbor",
+          [
+            6,
+            "Jane",
+            5,
+            "Sam"
+          ]
+        ],
+        [
+          "neighbor_step_int",
+          "derived_neighbor",
+          [
+            6,
+            "John",
+            4,
+            "Sally"
+          ]
+        ],
+        [
+          "small_readable",
+          "small_domain",
+          [
+            1,
+            "Ada",
+            2,
+            "Bob"
+          ]
+        ],
+        [
+          "small_boundary_empty",
+          "small_domain",
+          [
+            0,
+            "",
+            0,
+            ""
+          ]
+        ]
+      ],
+      "expected_repr": "[('anchor_source', 'source_anchor', (5, 'John', 4, 'Sally')), ('neighbor_step_all', 'derived_neighbor', (6, 'Jane', 5, 'Sam')), ('neighbor_step_int', 'derived_neighbor', (6, 'John', 4, 'Sally')), ('small_readable', 'small_domain', (1, 'Ada', 2, 'Bob')), ('small_boundary_empty', 'small_domain', (0, '', 0, ''))]",
+      "expected_type": "list",
+      "actual": [
+        [
+          "anchor_source",
+          "source_anchor",
+          [
+            5,
+            "John",
+            4,
+            "Sally"
+          ]
+        ],
+        [
+          "neighbor_step_all",
+          "derived_neighbor",
+          [
+            6,
+            "Jane",
+            5,
+            "Sam"
+          ]
+        ],
+        [
+          "neighbor_step_int",
+          "derived_neighbor",
+          [
+            6,
+            "John",
+            4,
+            "Sally"
+          ]
+        ],
+        [
+          "small_readable",
+          "small_domain",
+          [
+            1,
+            "Ada",
+            2,
+            "Bob"
+          ]
+        ],
+        [
+          "small_boundary_empty",
+          "small_domain",
+          [
+            0,
+            "",
+            0,
+            ""
+          ]
+        ]
+      ],
+      "actual_repr": "[('anchor_source', 'source_anchor', (5, 'John', 4, 'Sally')), ('neighbor_step_all', 'derived_neighbor', (6, 'Jane', 5, 'Sam')), ('neighbor_step_int', 'derived_neighbor', (6, 'John', 4, 'Sally')), ('small_readable', 'small_domain', (1, 'Ada', 2, 'Bob')), ('small_boundary_empty', 'small_domain', (0, '', 0, ''))]",
+      "actual_type": "list",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "anchor_source",
+      "category": "source_anchor",
+      "description": "Reviewed case anchor_source",
+      "inputs": "evaluate_variable_bindings(5, 'John', 4, 'Sally')",
+      "expected": {
+        "integer_variable": 5,
+        "integer_type": "int",
+        "string_variable": "John",
+        "string_type": "str",
+        "initial_dynamic_value": 4,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Sally",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "expected_repr": "{'integer_variable': 5, 'integer_type': 'int', 'string_variable': 'John', 'string_type': 'str', 'initial_dynamic_value': 4, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally', 'rebound_type': 'str', 'type_changed': True}",
+      "expected_type": "dict",
+      "actual": {
+        "integer_variable": 5,
+        "integer_type": "int",
+        "string_variable": "John",
+        "string_type": "str",
+        "initial_dynamic_value": 4,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Sally",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual_repr": "{'integer_variable': 5, 'integer_type': 'int', 'string_variable': 'John', 'string_type': 'str', 'initial_dynamic_value': 4, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally', 'rebound_type': 'str', 'type_changed': True}",
+      "actual_type": "dict",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "neighbor_step_all",
+      "category": "derived_neighbor",
+      "description": "Reviewed case neighbor_step_all",
+      "inputs": "evaluate_variable_bindings(6, 'Jane', 5, 'Sam')",
+      "expected": {
+        "integer_variable": 6,
+        "integer_type": "int",
+        "string_variable": "Jane",
+        "string_type": "str",
+        "initial_dynamic_value": 5,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Sam",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "expected_repr": "{'integer_variable': 6, 'integer_type': 'int', 'string_variable': 'Jane', 'string_type': 'str', 'initial_dynamic_value': 5, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sam', 'rebound_type': 'str', 'type_changed': True}",
+      "expected_type": "dict",
+      "actual": {
+        "integer_variable": 6,
+        "integer_type": "int",
+        "string_variable": "Jane",
+        "string_type": "str",
+        "initial_dynamic_value": 5,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Sam",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual_repr": "{'integer_variable': 6, 'integer_type': 'int', 'string_variable': 'Jane', 'string_type': 'str', 'initial_dynamic_value': 5, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sam', 'rebound_type': 'str', 'type_changed': True}",
+      "actual_type": "dict",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "neighbor_step_int",
+      "category": "derived_neighbor",
+      "description": "Reviewed case neighbor_step_int",
+      "inputs": "evaluate_variable_bindings(6, 'John', 4, 'Sally')",
+      "expected": {
+        "integer_variable": 6,
+        "integer_type": "int",
+        "string_variable": "John",
+        "string_type": "str",
+        "initial_dynamic_value": 4,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Sally",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "expected_repr": "{'integer_variable': 6, 'integer_type': 'int', 'string_variable': 'John', 'string_type': 'str', 'initial_dynamic_value': 4, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally', 'rebound_type': 'str', 'type_changed': True}",
+      "expected_type": "dict",
+      "actual": {
+        "integer_variable": 6,
+        "integer_type": "int",
+        "string_variable": "John",
+        "string_type": "str",
+        "initial_dynamic_value": 4,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Sally",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual_repr": "{'integer_variable': 6, 'integer_type': 'int', 'string_variable': 'John', 'string_type': 'str', 'initial_dynamic_value': 4, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally', 'rebound_type': 'str', 'type_changed': True}",
+      "actual_type": "dict",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "small_readable",
+      "category": "small_domain",
+      "description": "Reviewed case small_readable",
+      "inputs": "evaluate_variable_bindings(1, 'Ada', 2, 'Bob')",
+      "expected": {
+        "integer_variable": 1,
+        "integer_type": "int",
+        "string_variable": "Ada",
+        "string_type": "str",
+        "initial_dynamic_value": 2,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Bob",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "expected_repr": "{'integer_variable': 1, 'integer_type': 'int', 'string_variable': 'Ada', 'string_type': 'str', 'initial_dynamic_value': 2, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Bob', 'rebound_type': 'str', 'type_changed': True}",
+      "expected_type": "dict",
+      "actual": {
+        "integer_variable": 1,
+        "integer_type": "int",
+        "string_variable": "Ada",
+        "string_type": "str",
+        "initial_dynamic_value": 2,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Bob",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual_repr": "{'integer_variable': 1, 'integer_type': 'int', 'string_variable': 'Ada', 'string_type': 'str', 'initial_dynamic_value': 2, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Bob', 'rebound_type': 'str', 'type_changed': True}",
+      "actual_type": "dict",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "small_boundary_empty",
+      "category": "small_domain",
+      "description": "Reviewed case small_boundary_empty",
+      "inputs": "evaluate_variable_bindings(0, '', 0, '')",
+      "expected": {
+        "integer_variable": 0,
+        "integer_type": "int",
+        "string_variable": "",
+        "string_type": "str",
+        "initial_dynamic_value": 0,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "expected_repr": "{'integer_variable': 0, 'integer_type': 'int', 'string_variable': '', 'string_type': 'str', 'initial_dynamic_value': 0, 'initial_dynamic_type': 'int', 'variable_with_changed_type': '', 'rebound_type': 'str', 'type_changed': True}",
+      "expected_type": "dict",
+      "actual": {
+        "integer_variable": 0,
+        "integer_type": "int",
+        "string_variable": "",
+        "string_type": "str",
+        "initial_dynamic_value": 0,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual_repr": "{'integer_variable': 0, 'integer_type': 'int', 'string_variable': '', 'string_type': 'str', 'initial_dynamic_value': 0, 'initial_dynamic_type': 'int', 'variable_with_changed_type': '', 'rebound_type': 'str', 'type_changed': True}",
+      "actual_type": "dict",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "type_guard_bool_int_arg",
+      "category": "type_validation",
+      "description": "Reject bool passed for integer_value",
+      "inputs": "evaluate_variable_bindings(True, 'John', 4, 'Sally')",
+      "expected": "TypeError",
+      "expected_repr": "'TypeError'",
+      "expected_type": "str",
+      "actual": "TypeError",
+      "actual_repr": "'TypeError'",
+      "actual_type": "str",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "type_guard_bool_dyn_arg",
+      "category": "type_validation",
+      "description": "Reject bool passed for initial_dynamic_value",
+      "inputs": "evaluate_variable_bindings(5, 'John', False, 'Sally')",
+      "expected": "TypeError",
+      "expected_repr": "'TypeError'",
+      "expected_type": "str",
+      "actual": "TypeError",
+      "actual_repr": "'TypeError'",
+      "actual_type": "str",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "type_guard_int_for_str_arg",
+      "category": "type_validation",
+      "description": "Reject int passed for string_value",
+      "inputs": "evaluate_variable_bindings(5, 123, 4, 'Sally')",
+      "expected": "TypeError",
+      "expected_repr": "'TypeError'",
+      "expected_type": "str",
+      "actual": "TypeError",
+      "actual_repr": "'TypeError'",
+      "actual_type": "str",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "type_guard_int_for_rebound_arg",
+      "category": "type_validation",
+      "description": "Reject int passed for rebound_dynamic_value",
+      "inputs": "evaluate_variable_bindings(5, 'John', 4, 99)",
+      "expected": "TypeError",
+      "expected_repr": "'TypeError'",
+      "expected_type": "str",
+      "actual": "TypeError",
+      "actual_repr": "'TypeError'",
+      "actual_type": "str",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "repeated_test_variables_isolation",
+      "category": "repeatability_and_mutation",
+      "description": "Invoke test_variables() twice verifying None return and unchanged globals",
+      "inputs": "test_variables(); test_variables()",
+      "expected": {
+        "first_is_none": true,
+        "second_is_none": true,
+        "globals_unchanged": true
+      },
+      "expected_repr": "{'first_is_none': True, 'second_is_none': True, 'globals_unchanged': True}",
+      "expected_type": "dict",
+      "actual": {
+        "first_is_none": true,
+        "second_is_none": true,
+        "globals_unchanged": true
+      },
+      "actual_repr": "{'first_is_none': True, 'second_is_none': True, 'globals_unchanged': True}",
+      "actual_type": "dict",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "fresh_equivalent_anchor_inputs",
+      "category": "fresh_input_equivalence",
+      "description": "Compare fresh equivalent inputs against runner oracle and each other",
+      "inputs": "(5, 'John', 4, 'Sally') vs (5, 'John', 4, 'Sally')",
+      "expected": {
+        "integer_variable": 5,
+        "integer_type": "int",
+        "string_variable": "John",
+        "string_type": "str",
+        "initial_dynamic_value": 4,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Sally",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "expected_repr": "{'integer_variable': 5, 'integer_type': 'int', 'string_variable': 'John', 'string_type': 'str', 'initial_dynamic_value': 4, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally', 'rebound_type': 'str', 'type_changed': True}",
+      "expected_type": "dict",
+      "actual": {
+        "integer_variable": 5,
+        "integer_type": "int",
+        "string_variable": "John",
+        "string_type": "str",
+        "initial_dynamic_value": 4,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Sally",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual_repr": "{'integer_variable': 5, 'integer_type': 'int', 'string_variable': 'John', 'string_type': 'str', 'initial_dynamic_value': 4, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally', 'rebound_type': 'str', 'type_changed': True}",
+      "actual_type": "dict",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "fresh_equivalent_mid_inputs",
+      "category": "fresh_input_equivalence",
+      "description": "Compare fresh equivalent inputs against runner oracle and each other",
+      "inputs": "(1005, 'John', 1004, 'Sally') vs (1005, 'John', 1004, 'Sally')",
+      "expected": {
+        "integer_variable": 1005,
+        "integer_type": "int",
+        "string_variable": "John",
+        "string_type": "str",
+        "initial_dynamic_value": 1004,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Sally",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "expected_repr": "{'integer_variable': 1005, 'integer_type': 'int', 'string_variable': 'John', 'string_type': 'str', 'initial_dynamic_value': 1004, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally', 'rebound_type': 'str', 'type_changed': True}",
+      "expected_type": "dict",
+      "actual": {
+        "integer_variable": 1005,
+        "integer_type": "int",
+        "string_variable": "John",
+        "string_type": "str",
+        "initial_dynamic_value": 1004,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Sally",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual_repr": "{'integer_variable': 1005, 'integer_type': 'int', 'string_variable': 'John', 'string_type': 'str', 'initial_dynamic_value': 1004, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally', 'rebound_type': 'str', 'type_changed': True}",
+      "actual_type": "dict",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "fresh_equivalent_large_non_interned_inputs",
+      "category": "fresh_input_equivalence",
+      "description": "Compare fresh equivalent inputs against runner oracle and each other",
+      "inputs": "(100005, 'John 4', 100004, 'Sally 4') vs (100005, 'John 4', 100004, 'Sally 4')",
+      "expected": {
+        "integer_variable": 100005,
+        "integer_type": "int",
+        "string_variable": "John 4",
+        "string_type": "str",
+        "initial_dynamic_value": 100004,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Sally 4",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "expected_repr": "{'integer_variable': 100005, 'integer_type': 'int', 'string_variable': 'John 4', 'string_type': 'str', 'initial_dynamic_value': 100004, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally 4', 'rebound_type': 'str', 'type_changed': True}",
+      "expected_type": "dict",
+      "actual": {
+        "integer_variable": 100005,
+        "integer_type": "int",
+        "string_variable": "John 4",
+        "string_type": "str",
+        "initial_dynamic_value": 100004,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Sally 4",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual_repr": "{'integer_variable': 100005, 'integer_type': 'int', 'string_variable': 'John 4', 'string_type': 'str', 'initial_dynamic_value': 100004, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally 4', 'rebound_type': 'str', 'type_changed': True}",
+      "actual_type": "dict",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "property_bounded_120_cases",
+      "category": "property_testing",
+      "description": "Verify FIXED_SEED=3004, count=120, domain bounds, determinism, and oracle match",
+      "inputs": "generate_bounded_variable_cases(seed=3004, count=120)",
+      "expected": {
+        "fixed_seed": 3004,
+        "property_case_count": 120,
+        "generated_len": 120,
+        "deterministic": true,
+        "passed_count": 120,
+        "domain_violations": 0,
+        "oracle_mismatches": 0
+      },
+      "expected_repr": "{'fixed_seed': 3004, 'property_case_count': 120, 'generated_len': 120, 'deterministic': True, 'passed_count': 120, 'domain_violations': 0, 'oracle_mismatches': 0}",
+      "expected_type": "dict",
+      "actual": {
+        "fixed_seed": 3004,
+        "property_case_count": 120,
+        "generated_len": 120,
+        "deterministic": true,
+        "passed_count": 120,
+        "domain_violations": 0,
+        "oracle_mismatches": 0
+      },
+      "actual_repr": "{'fixed_seed': 3004, 'property_case_count': 120, 'generated_len': 120, 'deterministic': True, 'passed_count': 120, 'domain_violations': 0, 'oracle_mismatches': 0}",
+      "actual_type": "dict",
+      "passed": true,
+      "error": null
+    }
+  ],
+  "property_cases": [
+    {
+      "index": 0,
+      "inputs": {
+        "integer_value": 26,
+        "string_value": "AkdjeTfqZ_pRbSe",
+        "initial_dynamic_value": 91,
+        "rebound_dynamic_value": "URmJwVRs"
+      },
+      "expected": {
+        "integer_variable": 26,
+        "integer_type": "int",
+        "string_variable": "AkdjeTfqZ_pRbSe",
+        "string_type": "str",
+        "initial_dynamic_value": 91,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "URmJwVRs",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 26,
+        "integer_type": "int",
+        "string_variable": "AkdjeTfqZ_pRbSe",
+        "string_type": "str",
+        "initial_dynamic_value": 91,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "URmJwVRs",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 1,
+      "inputs": {
+        "integer_value": 78,
+        "string_value": "8",
+        "initial_dynamic_value": 90,
+        "rebound_dynamic_value": ""
+      },
+      "expected": {
+        "integer_variable": 78,
+        "integer_type": "int",
+        "string_variable": "8",
+        "string_type": "str",
+        "initial_dynamic_value": 90,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 78,
+        "integer_type": "int",
+        "string_variable": "8",
+        "string_type": "str",
+        "initial_dynamic_value": 90,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 2,
+      "inputs": {
+        "integer_value": 99,
+        "string_value": "K7",
+        "initial_dynamic_value": -76,
+        "rebound_dynamic_value": "XSy"
+      },
+      "expected": {
+        "integer_variable": 99,
+        "integer_type": "int",
+        "string_variable": "K7",
+        "string_type": "str",
+        "initial_dynamic_value": -76,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "XSy",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 99,
+        "integer_type": "int",
+        "string_variable": "K7",
+        "string_type": "str",
+        "initial_dynamic_value": -76,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "XSy",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 3,
+      "inputs": {
+        "integer_value": -5,
+        "string_value": "w4KIkhl2M9Zj5Khk",
+        "initial_dynamic_value": 50,
+        "rebound_dynamic_value": "H"
+      },
+      "expected": {
+        "integer_variable": -5,
+        "integer_type": "int",
+        "string_variable": "w4KIkhl2M9Zj5Khk",
+        "string_type": "str",
+        "initial_dynamic_value": 50,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "H",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -5,
+        "integer_type": "int",
+        "string_variable": "w4KIkhl2M9Zj5Khk",
+        "string_type": "str",
+        "initial_dynamic_value": 50,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "H",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 4,
+      "inputs": {
+        "integer_value": -43,
+        "string_value": "8L1m6V71W",
+        "initial_dynamic_value": 65,
+        "rebound_dynamic_value": "FRpVZ90dgG"
+      },
+      "expected": {
+        "integer_variable": -43,
+        "integer_type": "int",
+        "string_variable": "8L1m6V71W",
+        "string_type": "str",
+        "initial_dynamic_value": 65,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "FRpVZ90dgG",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -43,
+        "integer_type": "int",
+        "string_variable": "8L1m6V71W",
+        "string_type": "str",
+        "initial_dynamic_value": 65,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "FRpVZ90dgG",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 5,
+      "inputs": {
+        "integer_value": -82,
+        "string_value": "UB",
+        "initial_dynamic_value": 10,
+        "rebound_dynamic_value": "H39kYJ"
+      },
+      "expected": {
+        "integer_variable": -82,
+        "integer_type": "int",
+        "string_variable": "UB",
+        "string_type": "str",
+        "initial_dynamic_value": 10,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "H39kYJ",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -82,
+        "integer_type": "int",
+        "string_variable": "UB",
+        "string_type": "str",
+        "initial_dynamic_value": 10,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "H39kYJ",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 6,
+      "inputs": {
+        "integer_value": 39,
+        "string_value": "TERM",
+        "initial_dynamic_value": -49,
+        "rebound_dynamic_value": "UxTJgEmBLpFVkvc"
+      },
+      "expected": {
+        "integer_variable": 39,
+        "integer_type": "int",
+        "string_variable": "TERM",
+        "string_type": "str",
+        "initial_dynamic_value": -49,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "UxTJgEmBLpFVkvc",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 39,
+        "integer_type": "int",
+        "string_variable": "TERM",
+        "string_type": "str",
+        "initial_dynamic_value": -49,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "UxTJgEmBLpFVkvc",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 7,
+      "inputs": {
+        "integer_value": 52,
+        "string_value": "zeS6LzXYUYppZJ",
+        "initial_dynamic_value": -43,
+        "rebound_dynamic_value": "uRCbZUCDeG7VXR"
+      },
+      "expected": {
+        "integer_variable": 52,
+        "integer_type": "int",
+        "string_variable": "zeS6LzXYUYppZJ",
+        "string_type": "str",
+        "initial_dynamic_value": -43,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "uRCbZUCDeG7VXR",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 52,
+        "integer_type": "int",
+        "string_variable": "zeS6LzXYUYppZJ",
+        "string_type": "str",
+        "initial_dynamic_value": -43,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "uRCbZUCDeG7VXR",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 8,
+      "inputs": {
+        "integer_value": 7,
+        "string_value": "6UMS4iGD",
+        "initial_dynamic_value": -30,
+        "rebound_dynamic_value": "Fo7NG"
+      },
+      "expected": {
+        "integer_variable": 7,
+        "integer_type": "int",
+        "string_variable": "6UMS4iGD",
+        "string_type": "str",
+        "initial_dynamic_value": -30,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Fo7NG",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 7,
+        "integer_type": "int",
+        "string_variable": "6UMS4iGD",
+        "string_type": "str",
+        "initial_dynamic_value": -30,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Fo7NG",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 9,
+      "inputs": {
+        "integer_value": -29,
+        "string_value": "y0LLO",
+        "initial_dynamic_value": 61,
+        "rebound_dynamic_value": "Ttduz"
+      },
+      "expected": {
+        "integer_variable": -29,
+        "integer_type": "int",
+        "string_variable": "y0LLO",
+        "string_type": "str",
+        "initial_dynamic_value": 61,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Ttduz",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -29,
+        "integer_type": "int",
+        "string_variable": "y0LLO",
+        "string_type": "str",
+        "initial_dynamic_value": 61,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Ttduz",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 10,
+      "inputs": {
+        "integer_value": -49,
+        "string_value": "gsGo0Y2sZ",
+        "initial_dynamic_value": -77,
+        "rebound_dynamic_value": "L2SHWf1"
+      },
+      "expected": {
+        "integer_variable": -49,
+        "integer_type": "int",
+        "string_variable": "gsGo0Y2sZ",
+        "string_type": "str",
+        "initial_dynamic_value": -77,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "L2SHWf1",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -49,
+        "integer_type": "int",
+        "string_variable": "gsGo0Y2sZ",
+        "string_type": "str",
+        "initial_dynamic_value": -77,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "L2SHWf1",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 11,
+      "inputs": {
+        "integer_value": -22,
+        "string_value": "kmPDH951Ha",
+        "initial_dynamic_value": 90,
+        "rebound_dynamic_value": "dtdchY4x"
+      },
+      "expected": {
+        "integer_variable": -22,
+        "integer_type": "int",
+        "string_variable": "kmPDH951Ha",
+        "string_type": "str",
+        "initial_dynamic_value": 90,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "dtdchY4x",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -22,
+        "integer_type": "int",
+        "string_variable": "kmPDH951Ha",
+        "string_type": "str",
+        "initial_dynamic_value": 90,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "dtdchY4x",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 12,
+      "inputs": {
+        "integer_value": 69,
+        "string_value": "iedT",
+        "initial_dynamic_value": -80,
+        "rebound_dynamic_value": "L oo6D7EzihVEe"
+      },
+      "expected": {
+        "integer_variable": 69,
+        "integer_type": "int",
+        "string_variable": "iedT",
+        "string_type": "str",
+        "initial_dynamic_value": -80,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "L oo6D7EzihVEe",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 69,
+        "integer_type": "int",
+        "string_variable": "iedT",
+        "string_type": "str",
+        "initial_dynamic_value": -80,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "L oo6D7EzihVEe",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 13,
+      "inputs": {
+        "integer_value": 57,
+        "string_value": "JXul",
+        "initial_dynamic_value": 51,
+        "rebound_dynamic_value": "kGaLo4Pl"
+      },
+      "expected": {
+        "integer_variable": 57,
+        "integer_type": "int",
+        "string_variable": "JXul",
+        "string_type": "str",
+        "initial_dynamic_value": 51,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "kGaLo4Pl",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 57,
+        "integer_type": "int",
+        "string_variable": "JXul",
+        "string_type": "str",
+        "initial_dynamic_value": 51,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "kGaLo4Pl",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 14,
+      "inputs": {
+        "integer_value": 64,
+        "string_value": "w1aEqhojqd_",
+        "initial_dynamic_value": 75,
+        "rebound_dynamic_value": "PVXyqAUiX95c"
+      },
+      "expected": {
+        "integer_variable": 64,
+        "integer_type": "int",
+        "string_variable": "w1aEqhojqd_",
+        "string_type": "str",
+        "initial_dynamic_value": 75,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "PVXyqAUiX95c",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 64,
+        "integer_type": "int",
+        "string_variable": "w1aEqhojqd_",
+        "string_type": "str",
+        "initial_dynamic_value": 75,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "PVXyqAUiX95c",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 15,
+      "inputs": {
+        "integer_value": 27,
+        "string_value": "QhjzeGWphRfYpAG",
+        "initial_dynamic_value": -33,
+        "rebound_dynamic_value": "I_jS5C7SoZPj"
+      },
+      "expected": {
+        "integer_variable": 27,
+        "integer_type": "int",
+        "string_variable": "QhjzeGWphRfYpAG",
+        "string_type": "str",
+        "initial_dynamic_value": -33,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "I_jS5C7SoZPj",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 27,
+        "integer_type": "int",
+        "string_variable": "QhjzeGWphRfYpAG",
+        "string_type": "str",
+        "initial_dynamic_value": -33,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "I_jS5C7SoZPj",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 16,
+      "inputs": {
+        "integer_value": -20,
+        "string_value": "gnONN",
+        "initial_dynamic_value": -53,
+        "rebound_dynamic_value": "DvLeeUCj6e0W  Oj"
+      },
+      "expected": {
+        "integer_variable": -20,
+        "integer_type": "int",
+        "string_variable": "gnONN",
+        "string_type": "str",
+        "initial_dynamic_value": -53,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "DvLeeUCj6e0W  Oj",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -20,
+        "integer_type": "int",
+        "string_variable": "gnONN",
+        "string_type": "str",
+        "initial_dynamic_value": -53,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "DvLeeUCj6e0W  Oj",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 17,
+      "inputs": {
+        "integer_value": -52,
+        "string_value": " 8pmsgos lpOZJxK",
+        "initial_dynamic_value": 36,
+        "rebound_dynamic_value": "b"
+      },
+      "expected": {
+        "integer_variable": -52,
+        "integer_type": "int",
+        "string_variable": " 8pmsgos lpOZJxK",
+        "string_type": "str",
+        "initial_dynamic_value": 36,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "b",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -52,
+        "integer_type": "int",
+        "string_variable": " 8pmsgos lpOZJxK",
+        "string_type": "str",
+        "initial_dynamic_value": 36,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "b",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 18,
+      "inputs": {
+        "integer_value": -54,
+        "string_value": "u60qoLeRTHu02",
+        "initial_dynamic_value": 65,
+        "rebound_dynamic_value": "YjgBagU"
+      },
+      "expected": {
+        "integer_variable": -54,
+        "integer_type": "int",
+        "string_variable": "u60qoLeRTHu02",
+        "string_type": "str",
+        "initial_dynamic_value": 65,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "YjgBagU",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -54,
+        "integer_type": "int",
+        "string_variable": "u60qoLeRTHu02",
+        "string_type": "str",
+        "initial_dynamic_value": 65,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "YjgBagU",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 19,
+      "inputs": {
+        "integer_value": -60,
+        "string_value": "MbbU2qMamk",
+        "initial_dynamic_value": 54,
+        "rebound_dynamic_value": "r2mneHCZCttLwi"
+      },
+      "expected": {
+        "integer_variable": -60,
+        "integer_type": "int",
+        "string_variable": "MbbU2qMamk",
+        "string_type": "str",
+        "initial_dynamic_value": 54,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "r2mneHCZCttLwi",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -60,
+        "integer_type": "int",
+        "string_variable": "MbbU2qMamk",
+        "string_type": "str",
+        "initial_dynamic_value": 54,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "r2mneHCZCttLwi",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 20,
+      "inputs": {
+        "integer_value": -25,
+        "string_value": "dZweIsqLOWAUM",
+        "initial_dynamic_value": -95,
+        "rebound_dynamic_value": "Q2FhizLUUX2v"
+      },
+      "expected": {
+        "integer_variable": -25,
+        "integer_type": "int",
+        "string_variable": "dZweIsqLOWAUM",
+        "string_type": "str",
+        "initial_dynamic_value": -95,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Q2FhizLUUX2v",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -25,
+        "integer_type": "int",
+        "string_variable": "dZweIsqLOWAUM",
+        "string_type": "str",
+        "initial_dynamic_value": -95,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Q2FhizLUUX2v",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 21,
+      "inputs": {
+        "integer_value": 55,
+        "string_value": "nbRoXyibEkgO",
+        "initial_dynamic_value": 55,
+        "rebound_dynamic_value": "c4Wq"
+      },
+      "expected": {
+        "integer_variable": 55,
+        "integer_type": "int",
+        "string_variable": "nbRoXyibEkgO",
+        "string_type": "str",
+        "initial_dynamic_value": 55,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "c4Wq",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 55,
+        "integer_type": "int",
+        "string_variable": "nbRoXyibEkgO",
+        "string_type": "str",
+        "initial_dynamic_value": 55,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "c4Wq",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 22,
+      "inputs": {
+        "integer_value": 87,
+        "string_value": "hFWetv6o2q",
+        "initial_dynamic_value": -77,
+        "rebound_dynamic_value": "XpNR"
+      },
+      "expected": {
+        "integer_variable": 87,
+        "integer_type": "int",
+        "string_variable": "hFWetv6o2q",
+        "string_type": "str",
+        "initial_dynamic_value": -77,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "XpNR",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 87,
+        "integer_type": "int",
+        "string_variable": "hFWetv6o2q",
+        "string_type": "str",
+        "initial_dynamic_value": -77,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "XpNR",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 23,
+      "inputs": {
+        "integer_value": -57,
+        "string_value": "sbaDt59E_dR BJ",
+        "initial_dynamic_value": 30,
+        "rebound_dynamic_value": "JZ"
+      },
+      "expected": {
+        "integer_variable": -57,
+        "integer_type": "int",
+        "string_variable": "sbaDt59E_dR BJ",
+        "string_type": "str",
+        "initial_dynamic_value": 30,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "JZ",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -57,
+        "integer_type": "int",
+        "string_variable": "sbaDt59E_dR BJ",
+        "string_type": "str",
+        "initial_dynamic_value": 30,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "JZ",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 24,
+      "inputs": {
+        "integer_value": -40,
+        "string_value": "fA",
+        "initial_dynamic_value": -46,
+        "rebound_dynamic_value": "lPqAtmD4cIRD4O"
+      },
+      "expected": {
+        "integer_variable": -40,
+        "integer_type": "int",
+        "string_variable": "fA",
+        "string_type": "str",
+        "initial_dynamic_value": -46,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "lPqAtmD4cIRD4O",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -40,
+        "integer_type": "int",
+        "string_variable": "fA",
+        "string_type": "str",
+        "initial_dynamic_value": -46,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "lPqAtmD4cIRD4O",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 25,
+      "inputs": {
+        "integer_value": -5,
+        "string_value": "3FPgEeEuS",
+        "initial_dynamic_value": 97,
+        "rebound_dynamic_value": "9R"
+      },
+      "expected": {
+        "integer_variable": -5,
+        "integer_type": "int",
+        "string_variable": "3FPgEeEuS",
+        "string_type": "str",
+        "initial_dynamic_value": 97,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "9R",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -5,
+        "integer_type": "int",
+        "string_variable": "3FPgEeEuS",
+        "string_type": "str",
+        "initial_dynamic_value": 97,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "9R",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 26,
+      "inputs": {
+        "integer_value": 10,
+        "string_value": "puD",
+        "initial_dynamic_value": 99,
+        "rebound_dynamic_value": "d9fzql5"
+      },
+      "expected": {
+        "integer_variable": 10,
+        "integer_type": "int",
+        "string_variable": "puD",
+        "string_type": "str",
+        "initial_dynamic_value": 99,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "d9fzql5",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 10,
+        "integer_type": "int",
+        "string_variable": "puD",
+        "string_type": "str",
+        "initial_dynamic_value": 99,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "d9fzql5",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 27,
+      "inputs": {
+        "integer_value": -59,
+        "string_value": " ",
+        "initial_dynamic_value": -69,
+        "rebound_dynamic_value": "e6kpgWkt2"
+      },
+      "expected": {
+        "integer_variable": -59,
+        "integer_type": "int",
+        "string_variable": " ",
+        "string_type": "str",
+        "initial_dynamic_value": -69,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "e6kpgWkt2",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -59,
+        "integer_type": "int",
+        "string_variable": " ",
+        "string_type": "str",
+        "initial_dynamic_value": -69,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "e6kpgWkt2",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 28,
+      "inputs": {
+        "integer_value": -53,
+        "string_value": "tIzb7GsXe9d",
+        "initial_dynamic_value": 22,
+        "rebound_dynamic_value": "K0"
+      },
+      "expected": {
+        "integer_variable": -53,
+        "integer_type": "int",
+        "string_variable": "tIzb7GsXe9d",
+        "string_type": "str",
+        "initial_dynamic_value": 22,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "K0",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -53,
+        "integer_type": "int",
+        "string_variable": "tIzb7GsXe9d",
+        "string_type": "str",
+        "initial_dynamic_value": 22,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "K0",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 29,
+      "inputs": {
+        "integer_value": 53,
+        "string_value": "tbeA_d751",
+        "initial_dynamic_value": 21,
+        "rebound_dynamic_value": "5jwsWV"
+      },
+      "expected": {
+        "integer_variable": 53,
+        "integer_type": "int",
+        "string_variable": "tbeA_d751",
+        "string_type": "str",
+        "initial_dynamic_value": 21,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "5jwsWV",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 53,
+        "integer_type": "int",
+        "string_variable": "tbeA_d751",
+        "string_type": "str",
+        "initial_dynamic_value": 21,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "5jwsWV",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 30,
+      "inputs": {
+        "integer_value": -85,
+        "string_value": "V",
+        "initial_dynamic_value": 84,
+        "rebound_dynamic_value": "8EcMiiebPtOE"
+      },
+      "expected": {
+        "integer_variable": -85,
+        "integer_type": "int",
+        "string_variable": "V",
+        "string_type": "str",
+        "initial_dynamic_value": 84,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "8EcMiiebPtOE",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -85,
+        "integer_type": "int",
+        "string_variable": "V",
+        "string_type": "str",
+        "initial_dynamic_value": 84,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "8EcMiiebPtOE",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 31,
+      "inputs": {
+        "integer_value": -23,
+        "string_value": "W",
+        "initial_dynamic_value": -10,
+        "rebound_dynamic_value": "v0"
+      },
+      "expected": {
+        "integer_variable": -23,
+        "integer_type": "int",
+        "string_variable": "W",
+        "string_type": "str",
+        "initial_dynamic_value": -10,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "v0",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -23,
+        "integer_type": "int",
+        "string_variable": "W",
+        "string_type": "str",
+        "initial_dynamic_value": -10,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "v0",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 32,
+      "inputs": {
+        "integer_value": -2,
+        "string_value": "1JCrO_XcAp_opYS",
+        "initial_dynamic_value": -5,
+        "rebound_dynamic_value": "xM"
+      },
+      "expected": {
+        "integer_variable": -2,
+        "integer_type": "int",
+        "string_variable": "1JCrO_XcAp_opYS",
+        "string_type": "str",
+        "initial_dynamic_value": -5,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "xM",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -2,
+        "integer_type": "int",
+        "string_variable": "1JCrO_XcAp_opYS",
+        "string_type": "str",
+        "initial_dynamic_value": -5,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "xM",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 33,
+      "inputs": {
+        "integer_value": -62,
+        "string_value": "NXd2i8wyPR0Y0",
+        "initial_dynamic_value": -22,
+        "rebound_dynamic_value": ""
+      },
+      "expected": {
+        "integer_variable": -62,
+        "integer_type": "int",
+        "string_variable": "NXd2i8wyPR0Y0",
+        "string_type": "str",
+        "initial_dynamic_value": -22,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -62,
+        "integer_type": "int",
+        "string_variable": "NXd2i8wyPR0Y0",
+        "string_type": "str",
+        "initial_dynamic_value": -22,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 34,
+      "inputs": {
+        "integer_value": 93,
+        "string_value": "cFREE93",
+        "initial_dynamic_value": -16,
+        "rebound_dynamic_value": "MiQAM1TYEtQZ7l"
+      },
+      "expected": {
+        "integer_variable": 93,
+        "integer_type": "int",
+        "string_variable": "cFREE93",
+        "string_type": "str",
+        "initial_dynamic_value": -16,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "MiQAM1TYEtQZ7l",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 93,
+        "integer_type": "int",
+        "string_variable": "cFREE93",
+        "string_type": "str",
+        "initial_dynamic_value": -16,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "MiQAM1TYEtQZ7l",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 35,
+      "inputs": {
+        "integer_value": -42,
+        "string_value": "dE",
+        "initial_dynamic_value": -8,
+        "rebound_dynamic_value": "j9ec8O"
+      },
+      "expected": {
+        "integer_variable": -42,
+        "integer_type": "int",
+        "string_variable": "dE",
+        "string_type": "str",
+        "initial_dynamic_value": -8,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "j9ec8O",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -42,
+        "integer_type": "int",
+        "string_variable": "dE",
+        "string_type": "str",
+        "initial_dynamic_value": -8,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "j9ec8O",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 36,
+      "inputs": {
+        "integer_value": 59,
+        "string_value": "JTnfpg",
+        "initial_dynamic_value": -46,
+        "rebound_dynamic_value": "p1VmQli"
+      },
+      "expected": {
+        "integer_variable": 59,
+        "integer_type": "int",
+        "string_variable": "JTnfpg",
+        "string_type": "str",
+        "initial_dynamic_value": -46,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "p1VmQli",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 59,
+        "integer_type": "int",
+        "string_variable": "JTnfpg",
+        "string_type": "str",
+        "initial_dynamic_value": -46,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "p1VmQli",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 37,
+      "inputs": {
+        "integer_value": 85,
+        "string_value": "x7Vn6G4Zge0UJ",
+        "initial_dynamic_value": -81,
+        "rebound_dynamic_value": "xD7RUX9t"
+      },
+      "expected": {
+        "integer_variable": 85,
+        "integer_type": "int",
+        "string_variable": "x7Vn6G4Zge0UJ",
+        "string_type": "str",
+        "initial_dynamic_value": -81,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "xD7RUX9t",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 85,
+        "integer_type": "int",
+        "string_variable": "x7Vn6G4Zge0UJ",
+        "string_type": "str",
+        "initial_dynamic_value": -81,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "xD7RUX9t",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 38,
+      "inputs": {
+        "integer_value": 56,
+        "string_value": "Yl",
+        "initial_dynamic_value": -6,
+        "rebound_dynamic_value": "9A84Jy yzeHvW6"
+      },
+      "expected": {
+        "integer_variable": 56,
+        "integer_type": "int",
+        "string_variable": "Yl",
+        "string_type": "str",
+        "initial_dynamic_value": -6,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "9A84Jy yzeHvW6",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 56,
+        "integer_type": "int",
+        "string_variable": "Yl",
+        "string_type": "str",
+        "initial_dynamic_value": -6,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "9A84Jy yzeHvW6",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 39,
+      "inputs": {
+        "integer_value": -49,
+        "string_value": "pZI0owNunk3F8hgk",
+        "initial_dynamic_value": -91,
+        "rebound_dynamic_value": "AFkgpfW2z"
+      },
+      "expected": {
+        "integer_variable": -49,
+        "integer_type": "int",
+        "string_variable": "pZI0owNunk3F8hgk",
+        "string_type": "str",
+        "initial_dynamic_value": -91,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "AFkgpfW2z",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -49,
+        "integer_type": "int",
+        "string_variable": "pZI0owNunk3F8hgk",
+        "string_type": "str",
+        "initial_dynamic_value": -91,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "AFkgpfW2z",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 40,
+      "inputs": {
+        "integer_value": 91,
+        "string_value": "42kA0q",
+        "initial_dynamic_value": 35,
+        "rebound_dynamic_value": "Qo5S_Dz"
+      },
+      "expected": {
+        "integer_variable": 91,
+        "integer_type": "int",
+        "string_variable": "42kA0q",
+        "string_type": "str",
+        "initial_dynamic_value": 35,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Qo5S_Dz",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 91,
+        "integer_type": "int",
+        "string_variable": "42kA0q",
+        "string_type": "str",
+        "initial_dynamic_value": 35,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Qo5S_Dz",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 41,
+      "inputs": {
+        "integer_value": -3,
+        "string_value": "D3qaE0uvSPU",
+        "initial_dynamic_value": -88,
+        "rebound_dynamic_value": "g0XEHkltFkhdd"
+      },
+      "expected": {
+        "integer_variable": -3,
+        "integer_type": "int",
+        "string_variable": "D3qaE0uvSPU",
+        "string_type": "str",
+        "initial_dynamic_value": -88,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "g0XEHkltFkhdd",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -3,
+        "integer_type": "int",
+        "string_variable": "D3qaE0uvSPU",
+        "string_type": "str",
+        "initial_dynamic_value": -88,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "g0XEHkltFkhdd",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 42,
+      "inputs": {
+        "integer_value": 9,
+        "string_value": "",
+        "initial_dynamic_value": -37,
+        "rebound_dynamic_value": "ihZj85PDlPjWYX"
+      },
+      "expected": {
+        "integer_variable": 9,
+        "integer_type": "int",
+        "string_variable": "",
+        "string_type": "str",
+        "initial_dynamic_value": -37,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "ihZj85PDlPjWYX",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 9,
+        "integer_type": "int",
+        "string_variable": "",
+        "string_type": "str",
+        "initial_dynamic_value": -37,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "ihZj85PDlPjWYX",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 43,
+      "inputs": {
+        "integer_value": -41,
+        "string_value": "W6A",
+        "initial_dynamic_value": -87,
+        "rebound_dynamic_value": "I joY7kAxI"
+      },
+      "expected": {
+        "integer_variable": -41,
+        "integer_type": "int",
+        "string_variable": "W6A",
+        "string_type": "str",
+        "initial_dynamic_value": -87,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "I joY7kAxI",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -41,
+        "integer_type": "int",
+        "string_variable": "W6A",
+        "string_type": "str",
+        "initial_dynamic_value": -87,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "I joY7kAxI",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 44,
+      "inputs": {
+        "integer_value": -34,
+        "string_value": "",
+        "initial_dynamic_value": -97,
+        "rebound_dynamic_value": "1h3W6Blt_Jv"
+      },
+      "expected": {
+        "integer_variable": -34,
+        "integer_type": "int",
+        "string_variable": "",
+        "string_type": "str",
+        "initial_dynamic_value": -97,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "1h3W6Blt_Jv",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -34,
+        "integer_type": "int",
+        "string_variable": "",
+        "string_type": "str",
+        "initial_dynamic_value": -97,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "1h3W6Blt_Jv",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 45,
+      "inputs": {
+        "integer_value": -53,
+        "string_value": "0Yr1tL",
+        "initial_dynamic_value": -79,
+        "rebound_dynamic_value": ""
+      },
+      "expected": {
+        "integer_variable": -53,
+        "integer_type": "int",
+        "string_variable": "0Yr1tL",
+        "string_type": "str",
+        "initial_dynamic_value": -79,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -53,
+        "integer_type": "int",
+        "string_variable": "0Yr1tL",
+        "string_type": "str",
+        "initial_dynamic_value": -79,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 46,
+      "inputs": {
+        "integer_value": 11,
+        "string_value": "iINtas",
+        "initial_dynamic_value": 9,
+        "rebound_dynamic_value": "e7cx XbIwno9"
+      },
+      "expected": {
+        "integer_variable": 11,
+        "integer_type": "int",
+        "string_variable": "iINtas",
+        "string_type": "str",
+        "initial_dynamic_value": 9,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "e7cx XbIwno9",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 11,
+        "integer_type": "int",
+        "string_variable": "iINtas",
+        "string_type": "str",
+        "initial_dynamic_value": 9,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "e7cx XbIwno9",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 47,
+      "inputs": {
+        "integer_value": 53,
+        "string_value": "x qrx6nsXrXT",
+        "initial_dynamic_value": 71,
+        "rebound_dynamic_value": "H"
+      },
+      "expected": {
+        "integer_variable": 53,
+        "integer_type": "int",
+        "string_variable": "x qrx6nsXrXT",
+        "string_type": "str",
+        "initial_dynamic_value": 71,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "H",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 53,
+        "integer_type": "int",
+        "string_variable": "x qrx6nsXrXT",
+        "string_type": "str",
+        "initial_dynamic_value": 71,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "H",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 48,
+      "inputs": {
+        "integer_value": 26,
+        "string_value": "DG0",
+        "initial_dynamic_value": -11,
+        "rebound_dynamic_value": "vacA97ZsMoo3El1"
+      },
+      "expected": {
+        "integer_variable": 26,
+        "integer_type": "int",
+        "string_variable": "DG0",
+        "string_type": "str",
+        "initial_dynamic_value": -11,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "vacA97ZsMoo3El1",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 26,
+        "integer_type": "int",
+        "string_variable": "DG0",
+        "string_type": "str",
+        "initial_dynamic_value": -11,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "vacA97ZsMoo3El1",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 49,
+      "inputs": {
+        "integer_value": -34,
+        "string_value": "zMnh l gWx mL",
+        "initial_dynamic_value": 26,
+        "rebound_dynamic_value": "iy0Swgbd"
+      },
+      "expected": {
+        "integer_variable": -34,
+        "integer_type": "int",
+        "string_variable": "zMnh l gWx mL",
+        "string_type": "str",
+        "initial_dynamic_value": 26,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "iy0Swgbd",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -34,
+        "integer_type": "int",
+        "string_variable": "zMnh l gWx mL",
+        "string_type": "str",
+        "initial_dynamic_value": 26,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "iy0Swgbd",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 50,
+      "inputs": {
+        "integer_value": -28,
+        "string_value": "l5Me",
+        "initial_dynamic_value": -58,
+        "rebound_dynamic_value": "s"
+      },
+      "expected": {
+        "integer_variable": -28,
+        "integer_type": "int",
+        "string_variable": "l5Me",
+        "string_type": "str",
+        "initial_dynamic_value": -58,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "s",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -28,
+        "integer_type": "int",
+        "string_variable": "l5Me",
+        "string_type": "str",
+        "initial_dynamic_value": -58,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "s",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 51,
+      "inputs": {
+        "integer_value": 26,
+        "string_value": "TbO",
+        "initial_dynamic_value": -65,
+        "rebound_dynamic_value": "Ow vE9XgRUIHnL"
+      },
+      "expected": {
+        "integer_variable": 26,
+        "integer_type": "int",
+        "string_variable": "TbO",
+        "string_type": "str",
+        "initial_dynamic_value": -65,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Ow vE9XgRUIHnL",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 26,
+        "integer_type": "int",
+        "string_variable": "TbO",
+        "string_type": "str",
+        "initial_dynamic_value": -65,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Ow vE9XgRUIHnL",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 52,
+      "inputs": {
+        "integer_value": -19,
+        "string_value": "kFP",
+        "initial_dynamic_value": 63,
+        "rebound_dynamic_value": "3M15dXknO8vEEJ"
+      },
+      "expected": {
+        "integer_variable": -19,
+        "integer_type": "int",
+        "string_variable": "kFP",
+        "string_type": "str",
+        "initial_dynamic_value": 63,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "3M15dXknO8vEEJ",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -19,
+        "integer_type": "int",
+        "string_variable": "kFP",
+        "string_type": "str",
+        "initial_dynamic_value": 63,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "3M15dXknO8vEEJ",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 53,
+      "inputs": {
+        "integer_value": 19,
+        "string_value": "aQiqdd4W2ZhdCnS",
+        "initial_dynamic_value": -28,
+        "rebound_dynamic_value": "FJbJkNrt"
+      },
+      "expected": {
+        "integer_variable": 19,
+        "integer_type": "int",
+        "string_variable": "aQiqdd4W2ZhdCnS",
+        "string_type": "str",
+        "initial_dynamic_value": -28,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "FJbJkNrt",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 19,
+        "integer_type": "int",
+        "string_variable": "aQiqdd4W2ZhdCnS",
+        "string_type": "str",
+        "initial_dynamic_value": -28,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "FJbJkNrt",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 54,
+      "inputs": {
+        "integer_value": 92,
+        "string_value": "mJSrmvNa",
+        "initial_dynamic_value": -73,
+        "rebound_dynamic_value": "JuLqSLDX"
+      },
+      "expected": {
+        "integer_variable": 92,
+        "integer_type": "int",
+        "string_variable": "mJSrmvNa",
+        "string_type": "str",
+        "initial_dynamic_value": -73,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "JuLqSLDX",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 92,
+        "integer_type": "int",
+        "string_variable": "mJSrmvNa",
+        "string_type": "str",
+        "initial_dynamic_value": -73,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "JuLqSLDX",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 55,
+      "inputs": {
+        "integer_value": 5,
+        "string_value": "Yz7bO",
+        "initial_dynamic_value": 31,
+        "rebound_dynamic_value": "3b H0afQy"
+      },
+      "expected": {
+        "integer_variable": 5,
+        "integer_type": "int",
+        "string_variable": "Yz7bO",
+        "string_type": "str",
+        "initial_dynamic_value": 31,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "3b H0afQy",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 5,
+        "integer_type": "int",
+        "string_variable": "Yz7bO",
+        "string_type": "str",
+        "initial_dynamic_value": 31,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "3b H0afQy",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 56,
+      "inputs": {
+        "integer_value": 3,
+        "string_value": "JNCSN",
+        "initial_dynamic_value": -98,
+        "rebound_dynamic_value": "rIqZY"
+      },
+      "expected": {
+        "integer_variable": 3,
+        "integer_type": "int",
+        "string_variable": "JNCSN",
+        "string_type": "str",
+        "initial_dynamic_value": -98,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "rIqZY",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 3,
+        "integer_type": "int",
+        "string_variable": "JNCSN",
+        "string_type": "str",
+        "initial_dynamic_value": -98,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "rIqZY",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 57,
+      "inputs": {
+        "integer_value": -54,
+        "string_value": "",
+        "initial_dynamic_value": -60,
+        "rebound_dynamic_value": "1ZFTRSMcNgw7"
+      },
+      "expected": {
+        "integer_variable": -54,
+        "integer_type": "int",
+        "string_variable": "",
+        "string_type": "str",
+        "initial_dynamic_value": -60,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "1ZFTRSMcNgw7",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -54,
+        "integer_type": "int",
+        "string_variable": "",
+        "string_type": "str",
+        "initial_dynamic_value": -60,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "1ZFTRSMcNgw7",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 58,
+      "inputs": {
+        "integer_value": -67,
+        "string_value": "yzEbMP2HadZgrpl",
+        "initial_dynamic_value": -76,
+        "rebound_dynamic_value": "lIfCstCI4"
+      },
+      "expected": {
+        "integer_variable": -67,
+        "integer_type": "int",
+        "string_variable": "yzEbMP2HadZgrpl",
+        "string_type": "str",
+        "initial_dynamic_value": -76,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "lIfCstCI4",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -67,
+        "integer_type": "int",
+        "string_variable": "yzEbMP2HadZgrpl",
+        "string_type": "str",
+        "initial_dynamic_value": -76,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "lIfCstCI4",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 59,
+      "inputs": {
+        "integer_value": -62,
+        "string_value": "M4Qt",
+        "initial_dynamic_value": 68,
+        "rebound_dynamic_value": "vy"
+      },
+      "expected": {
+        "integer_variable": -62,
+        "integer_type": "int",
+        "string_variable": "M4Qt",
+        "string_type": "str",
+        "initial_dynamic_value": 68,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "vy",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -62,
+        "integer_type": "int",
+        "string_variable": "M4Qt",
+        "string_type": "str",
+        "initial_dynamic_value": 68,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "vy",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 60,
+      "inputs": {
+        "integer_value": -89,
+        "string_value": "JYlNx00QH",
+        "initial_dynamic_value": 10,
+        "rebound_dynamic_value": "VZufpxh"
+      },
+      "expected": {
+        "integer_variable": -89,
+        "integer_type": "int",
+        "string_variable": "JYlNx00QH",
+        "string_type": "str",
+        "initial_dynamic_value": 10,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "VZufpxh",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -89,
+        "integer_type": "int",
+        "string_variable": "JYlNx00QH",
+        "string_type": "str",
+        "initial_dynamic_value": 10,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "VZufpxh",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 61,
+      "inputs": {
+        "integer_value": -41,
+        "string_value": "A2RWVMw ",
+        "initial_dynamic_value": -23,
+        "rebound_dynamic_value": "0ZUCoI3VOW"
+      },
+      "expected": {
+        "integer_variable": -41,
+        "integer_type": "int",
+        "string_variable": "A2RWVMw ",
+        "string_type": "str",
+        "initial_dynamic_value": -23,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "0ZUCoI3VOW",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -41,
+        "integer_type": "int",
+        "string_variable": "A2RWVMw ",
+        "string_type": "str",
+        "initial_dynamic_value": -23,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "0ZUCoI3VOW",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 62,
+      "inputs": {
+        "integer_value": -76,
+        "string_value": "e6YI3n9ep6p",
+        "initial_dynamic_value": 4,
+        "rebound_dynamic_value": "AH6rPqg"
+      },
+      "expected": {
+        "integer_variable": -76,
+        "integer_type": "int",
+        "string_variable": "e6YI3n9ep6p",
+        "string_type": "str",
+        "initial_dynamic_value": 4,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "AH6rPqg",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -76,
+        "integer_type": "int",
+        "string_variable": "e6YI3n9ep6p",
+        "string_type": "str",
+        "initial_dynamic_value": 4,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "AH6rPqg",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 63,
+      "inputs": {
+        "integer_value": -70,
+        "string_value": "cQH2",
+        "initial_dynamic_value": 8,
+        "rebound_dynamic_value": "JL8CIDU"
+      },
+      "expected": {
+        "integer_variable": -70,
+        "integer_type": "int",
+        "string_variable": "cQH2",
+        "string_type": "str",
+        "initial_dynamic_value": 8,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "JL8CIDU",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -70,
+        "integer_type": "int",
+        "string_variable": "cQH2",
+        "string_type": "str",
+        "initial_dynamic_value": 8,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "JL8CIDU",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 64,
+      "inputs": {
+        "integer_value": -23,
+        "string_value": "4ltVh7vDAVD 1",
+        "initial_dynamic_value": 1,
+        "rebound_dynamic_value": "m"
+      },
+      "expected": {
+        "integer_variable": -23,
+        "integer_type": "int",
+        "string_variable": "4ltVh7vDAVD 1",
+        "string_type": "str",
+        "initial_dynamic_value": 1,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "m",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -23,
+        "integer_type": "int",
+        "string_variable": "4ltVh7vDAVD 1",
+        "string_type": "str",
+        "initial_dynamic_value": 1,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "m",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 65,
+      "inputs": {
+        "integer_value": 35,
+        "string_value": "jyFsDVo4g",
+        "initial_dynamic_value": 40,
+        "rebound_dynamic_value": "58fj7lEGG9g"
+      },
+      "expected": {
+        "integer_variable": 35,
+        "integer_type": "int",
+        "string_variable": "jyFsDVo4g",
+        "string_type": "str",
+        "initial_dynamic_value": 40,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "58fj7lEGG9g",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 35,
+        "integer_type": "int",
+        "string_variable": "jyFsDVo4g",
+        "string_type": "str",
+        "initial_dynamic_value": 40,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "58fj7lEGG9g",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 66,
+      "inputs": {
+        "integer_value": 98,
+        "string_value": "keOKiCeCxPgxmAr1",
+        "initial_dynamic_value": -3,
+        "rebound_dynamic_value": "U N4PEGVztmgL2n"
+      },
+      "expected": {
+        "integer_variable": 98,
+        "integer_type": "int",
+        "string_variable": "keOKiCeCxPgxmAr1",
+        "string_type": "str",
+        "initial_dynamic_value": -3,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "U N4PEGVztmgL2n",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 98,
+        "integer_type": "int",
+        "string_variable": "keOKiCeCxPgxmAr1",
+        "string_type": "str",
+        "initial_dynamic_value": -3,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "U N4PEGVztmgL2n",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 67,
+      "inputs": {
+        "integer_value": -2,
+        "string_value": "xAJJVCEX",
+        "initial_dynamic_value": 90,
+        "rebound_dynamic_value": "u8x8GUX8ApIAnmE"
+      },
+      "expected": {
+        "integer_variable": -2,
+        "integer_type": "int",
+        "string_variable": "xAJJVCEX",
+        "string_type": "str",
+        "initial_dynamic_value": 90,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "u8x8GUX8ApIAnmE",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -2,
+        "integer_type": "int",
+        "string_variable": "xAJJVCEX",
+        "string_type": "str",
+        "initial_dynamic_value": 90,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "u8x8GUX8ApIAnmE",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 68,
+      "inputs": {
+        "integer_value": -72,
+        "string_value": "",
+        "initial_dynamic_value": 5,
+        "rebound_dynamic_value": "xpHd0Jb"
+      },
+      "expected": {
+        "integer_variable": -72,
+        "integer_type": "int",
+        "string_variable": "",
+        "string_type": "str",
+        "initial_dynamic_value": 5,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "xpHd0Jb",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -72,
+        "integer_type": "int",
+        "string_variable": "",
+        "string_type": "str",
+        "initial_dynamic_value": 5,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "xpHd0Jb",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 69,
+      "inputs": {
+        "integer_value": -14,
+        "string_value": "uIT_EZf5KUW6Wr",
+        "initial_dynamic_value": 55,
+        "rebound_dynamic_value": "u5SXbSL0E0F"
+      },
+      "expected": {
+        "integer_variable": -14,
+        "integer_type": "int",
+        "string_variable": "uIT_EZf5KUW6Wr",
+        "string_type": "str",
+        "initial_dynamic_value": 55,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "u5SXbSL0E0F",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -14,
+        "integer_type": "int",
+        "string_variable": "uIT_EZf5KUW6Wr",
+        "string_type": "str",
+        "initial_dynamic_value": 55,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "u5SXbSL0E0F",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 70,
+      "inputs": {
+        "integer_value": -54,
+        "string_value": "P1tUA_CQCUR9Ink1",
+        "initial_dynamic_value": -43,
+        "rebound_dynamic_value": "s_"
+      },
+      "expected": {
+        "integer_variable": -54,
+        "integer_type": "int",
+        "string_variable": "P1tUA_CQCUR9Ink1",
+        "string_type": "str",
+        "initial_dynamic_value": -43,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "s_",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -54,
+        "integer_type": "int",
+        "string_variable": "P1tUA_CQCUR9Ink1",
+        "string_type": "str",
+        "initial_dynamic_value": -43,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "s_",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 71,
+      "inputs": {
+        "integer_value": -33,
+        "string_value": "w2r",
+        "initial_dynamic_value": -84,
+        "rebound_dynamic_value": ""
+      },
+      "expected": {
+        "integer_variable": -33,
+        "integer_type": "int",
+        "string_variable": "w2r",
+        "string_type": "str",
+        "initial_dynamic_value": -84,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -33,
+        "integer_type": "int",
+        "string_variable": "w2r",
+        "string_type": "str",
+        "initial_dynamic_value": -84,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 72,
+      "inputs": {
+        "integer_value": 87,
+        "string_value": "nra_P",
+        "initial_dynamic_value": -6,
+        "rebound_dynamic_value": "k"
+      },
+      "expected": {
+        "integer_variable": 87,
+        "integer_type": "int",
+        "string_variable": "nra_P",
+        "string_type": "str",
+        "initial_dynamic_value": -6,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "k",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 87,
+        "integer_type": "int",
+        "string_variable": "nra_P",
+        "string_type": "str",
+        "initial_dynamic_value": -6,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "k",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 73,
+      "inputs": {
+        "integer_value": -45,
+        "string_value": "tljwrTvWIPb5",
+        "initial_dynamic_value": -9,
+        "rebound_dynamic_value": "907ARXiPKG"
+      },
+      "expected": {
+        "integer_variable": -45,
+        "integer_type": "int",
+        "string_variable": "tljwrTvWIPb5",
+        "string_type": "str",
+        "initial_dynamic_value": -9,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "907ARXiPKG",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -45,
+        "integer_type": "int",
+        "string_variable": "tljwrTvWIPb5",
+        "string_type": "str",
+        "initial_dynamic_value": -9,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "907ARXiPKG",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 74,
+      "inputs": {
+        "integer_value": -75,
+        "string_value": "",
+        "initial_dynamic_value": 6,
+        "rebound_dynamic_value": "5NhTutoE7"
+      },
+      "expected": {
+        "integer_variable": -75,
+        "integer_type": "int",
+        "string_variable": "",
+        "string_type": "str",
+        "initial_dynamic_value": 6,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "5NhTutoE7",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -75,
+        "integer_type": "int",
+        "string_variable": "",
+        "string_type": "str",
+        "initial_dynamic_value": 6,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "5NhTutoE7",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 75,
+      "inputs": {
+        "integer_value": 75,
+        "string_value": "q_f3VVq2Z",
+        "initial_dynamic_value": 61,
+        "rebound_dynamic_value": "B0G8j3vo AxVJk"
+      },
+      "expected": {
+        "integer_variable": 75,
+        "integer_type": "int",
+        "string_variable": "q_f3VVq2Z",
+        "string_type": "str",
+        "initial_dynamic_value": 61,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "B0G8j3vo AxVJk",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 75,
+        "integer_type": "int",
+        "string_variable": "q_f3VVq2Z",
+        "string_type": "str",
+        "initial_dynamic_value": 61,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "B0G8j3vo AxVJk",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 76,
+      "inputs": {
+        "integer_value": 19,
+        "string_value": "ZxSvFsamBXcM",
+        "initial_dynamic_value": 92,
+        "rebound_dynamic_value": "ZOnz1R"
+      },
+      "expected": {
+        "integer_variable": 19,
+        "integer_type": "int",
+        "string_variable": "ZxSvFsamBXcM",
+        "string_type": "str",
+        "initial_dynamic_value": 92,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "ZOnz1R",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 19,
+        "integer_type": "int",
+        "string_variable": "ZxSvFsamBXcM",
+        "string_type": "str",
+        "initial_dynamic_value": 92,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "ZOnz1R",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 77,
+      "inputs": {
+        "integer_value": 25,
+        "string_value": "vIGkcOkViiEkwH",
+        "initial_dynamic_value": 99,
+        "rebound_dynamic_value": "9EJ1dAUM9AlHor"
+      },
+      "expected": {
+        "integer_variable": 25,
+        "integer_type": "int",
+        "string_variable": "vIGkcOkViiEkwH",
+        "string_type": "str",
+        "initial_dynamic_value": 99,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "9EJ1dAUM9AlHor",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 25,
+        "integer_type": "int",
+        "string_variable": "vIGkcOkViiEkwH",
+        "string_type": "str",
+        "initial_dynamic_value": 99,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "9EJ1dAUM9AlHor",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 78,
+      "inputs": {
+        "integer_value": -49,
+        "string_value": "bp2hZ32tJD5",
+        "initial_dynamic_value": -97,
+        "rebound_dynamic_value": "V84Y"
+      },
+      "expected": {
+        "integer_variable": -49,
+        "integer_type": "int",
+        "string_variable": "bp2hZ32tJD5",
+        "string_type": "str",
+        "initial_dynamic_value": -97,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "V84Y",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -49,
+        "integer_type": "int",
+        "string_variable": "bp2hZ32tJD5",
+        "string_type": "str",
+        "initial_dynamic_value": -97,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "V84Y",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 79,
+      "inputs": {
+        "integer_value": -15,
+        "string_value": "BbOMFgZsAE2NnEMA",
+        "initial_dynamic_value": 69,
+        "rebound_dynamic_value": "yPB4"
+      },
+      "expected": {
+        "integer_variable": -15,
+        "integer_type": "int",
+        "string_variable": "BbOMFgZsAE2NnEMA",
+        "string_type": "str",
+        "initial_dynamic_value": 69,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "yPB4",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -15,
+        "integer_type": "int",
+        "string_variable": "BbOMFgZsAE2NnEMA",
+        "string_type": "str",
+        "initial_dynamic_value": 69,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "yPB4",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 80,
+      "inputs": {
+        "integer_value": -55,
+        "string_value": "Tpe",
+        "initial_dynamic_value": -90,
+        "rebound_dynamic_value": "6 NCX"
+      },
+      "expected": {
+        "integer_variable": -55,
+        "integer_type": "int",
+        "string_variable": "Tpe",
+        "string_type": "str",
+        "initial_dynamic_value": -90,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "6 NCX",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -55,
+        "integer_type": "int",
+        "string_variable": "Tpe",
+        "string_type": "str",
+        "initial_dynamic_value": -90,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "6 NCX",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 81,
+      "inputs": {
+        "integer_value": -73,
+        "string_value": "kA3 F1W2Wuu_bQ",
+        "initial_dynamic_value": -13,
+        "rebound_dynamic_value": "xyt7_f6qF47hQ5xW"
+      },
+      "expected": {
+        "integer_variable": -73,
+        "integer_type": "int",
+        "string_variable": "kA3 F1W2Wuu_bQ",
+        "string_type": "str",
+        "initial_dynamic_value": -13,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "xyt7_f6qF47hQ5xW",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -73,
+        "integer_type": "int",
+        "string_variable": "kA3 F1W2Wuu_bQ",
+        "string_type": "str",
+        "initial_dynamic_value": -13,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "xyt7_f6qF47hQ5xW",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 82,
+      "inputs": {
+        "integer_value": -8,
+        "string_value": "K17",
+        "initial_dynamic_value": 47,
+        "rebound_dynamic_value": "dzt"
+      },
+      "expected": {
+        "integer_variable": -8,
+        "integer_type": "int",
+        "string_variable": "K17",
+        "string_type": "str",
+        "initial_dynamic_value": 47,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "dzt",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -8,
+        "integer_type": "int",
+        "string_variable": "K17",
+        "string_type": "str",
+        "initial_dynamic_value": 47,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "dzt",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 83,
+      "inputs": {
+        "integer_value": 89,
+        "string_value": "eq1q5Tm",
+        "initial_dynamic_value": 57,
+        "rebound_dynamic_value": "NPFBKkYEDO"
+      },
+      "expected": {
+        "integer_variable": 89,
+        "integer_type": "int",
+        "string_variable": "eq1q5Tm",
+        "string_type": "str",
+        "initial_dynamic_value": 57,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "NPFBKkYEDO",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 89,
+        "integer_type": "int",
+        "string_variable": "eq1q5Tm",
+        "string_type": "str",
+        "initial_dynamic_value": 57,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "NPFBKkYEDO",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 84,
+      "inputs": {
+        "integer_value": -82,
+        "string_value": "I_1f0ICt",
+        "initial_dynamic_value": 83,
+        "rebound_dynamic_value": "LA0eMyqIT"
+      },
+      "expected": {
+        "integer_variable": -82,
+        "integer_type": "int",
+        "string_variable": "I_1f0ICt",
+        "string_type": "str",
+        "initial_dynamic_value": 83,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "LA0eMyqIT",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -82,
+        "integer_type": "int",
+        "string_variable": "I_1f0ICt",
+        "string_type": "str",
+        "initial_dynamic_value": 83,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "LA0eMyqIT",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 85,
+      "inputs": {
+        "integer_value": 56,
+        "string_value": "o",
+        "initial_dynamic_value": 37,
+        "rebound_dynamic_value": "IXUPqCfIn0d3RcS"
+      },
+      "expected": {
+        "integer_variable": 56,
+        "integer_type": "int",
+        "string_variable": "o",
+        "string_type": "str",
+        "initial_dynamic_value": 37,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "IXUPqCfIn0d3RcS",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 56,
+        "integer_type": "int",
+        "string_variable": "o",
+        "string_type": "str",
+        "initial_dynamic_value": 37,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "IXUPqCfIn0d3RcS",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 86,
+      "inputs": {
+        "integer_value": -58,
+        "string_value": "OJ",
+        "initial_dynamic_value": 49,
+        "rebound_dynamic_value": ""
+      },
+      "expected": {
+        "integer_variable": -58,
+        "integer_type": "int",
+        "string_variable": "OJ",
+        "string_type": "str",
+        "initial_dynamic_value": 49,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -58,
+        "integer_type": "int",
+        "string_variable": "OJ",
+        "string_type": "str",
+        "initial_dynamic_value": 49,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 87,
+      "inputs": {
+        "integer_value": 64,
+        "string_value": "kssMnD7Zx6vRa",
+        "initial_dynamic_value": -44,
+        "rebound_dynamic_value": "XI_3F dY6iBEs"
+      },
+      "expected": {
+        "integer_variable": 64,
+        "integer_type": "int",
+        "string_variable": "kssMnD7Zx6vRa",
+        "string_type": "str",
+        "initial_dynamic_value": -44,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "XI_3F dY6iBEs",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 64,
+        "integer_type": "int",
+        "string_variable": "kssMnD7Zx6vRa",
+        "string_type": "str",
+        "initial_dynamic_value": -44,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "XI_3F dY6iBEs",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 88,
+      "inputs": {
+        "integer_value": -25,
+        "string_value": "VVD2zmKRiq9gC_X",
+        "initial_dynamic_value": -20,
+        "rebound_dynamic_value": "eYse_JbCgfkrH6"
+      },
+      "expected": {
+        "integer_variable": -25,
+        "integer_type": "int",
+        "string_variable": "VVD2zmKRiq9gC_X",
+        "string_type": "str",
+        "initial_dynamic_value": -20,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "eYse_JbCgfkrH6",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -25,
+        "integer_type": "int",
+        "string_variable": "VVD2zmKRiq9gC_X",
+        "string_type": "str",
+        "initial_dynamic_value": -20,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "eYse_JbCgfkrH6",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 89,
+      "inputs": {
+        "integer_value": -62,
+        "string_value": "tC1cv1spC",
+        "initial_dynamic_value": 82,
+        "rebound_dynamic_value": "HIhKgLpiGnem65RE"
+      },
+      "expected": {
+        "integer_variable": -62,
+        "integer_type": "int",
+        "string_variable": "tC1cv1spC",
+        "string_type": "str",
+        "initial_dynamic_value": 82,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "HIhKgLpiGnem65RE",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -62,
+        "integer_type": "int",
+        "string_variable": "tC1cv1spC",
+        "string_type": "str",
+        "initial_dynamic_value": 82,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "HIhKgLpiGnem65RE",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 90,
+      "inputs": {
+        "integer_value": -27,
+        "string_value": "lVS",
+        "initial_dynamic_value": -89,
+        "rebound_dynamic_value": "Btv2eq7f"
+      },
+      "expected": {
+        "integer_variable": -27,
+        "integer_type": "int",
+        "string_variable": "lVS",
+        "string_type": "str",
+        "initial_dynamic_value": -89,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Btv2eq7f",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -27,
+        "integer_type": "int",
+        "string_variable": "lVS",
+        "string_type": "str",
+        "initial_dynamic_value": -89,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Btv2eq7f",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 91,
+      "inputs": {
+        "integer_value": -93,
+        "string_value": "M",
+        "initial_dynamic_value": 53,
+        "rebound_dynamic_value": "r2XsnEfdK"
+      },
+      "expected": {
+        "integer_variable": -93,
+        "integer_type": "int",
+        "string_variable": "M",
+        "string_type": "str",
+        "initial_dynamic_value": 53,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "r2XsnEfdK",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -93,
+        "integer_type": "int",
+        "string_variable": "M",
+        "string_type": "str",
+        "initial_dynamic_value": 53,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "r2XsnEfdK",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 92,
+      "inputs": {
+        "integer_value": 70,
+        "string_value": "L7Pus",
+        "initial_dynamic_value": -15,
+        "rebound_dynamic_value": "o"
+      },
+      "expected": {
+        "integer_variable": 70,
+        "integer_type": "int",
+        "string_variable": "L7Pus",
+        "string_type": "str",
+        "initial_dynamic_value": -15,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "o",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 70,
+        "integer_type": "int",
+        "string_variable": "L7Pus",
+        "string_type": "str",
+        "initial_dynamic_value": -15,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "o",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 93,
+      "inputs": {
+        "integer_value": -74,
+        "string_value": "P3r25",
+        "initial_dynamic_value": 74,
+        "rebound_dynamic_value": "_yjpYvJecZZWD"
+      },
+      "expected": {
+        "integer_variable": -74,
+        "integer_type": "int",
+        "string_variable": "P3r25",
+        "string_type": "str",
+        "initial_dynamic_value": 74,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "_yjpYvJecZZWD",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -74,
+        "integer_type": "int",
+        "string_variable": "P3r25",
+        "string_type": "str",
+        "initial_dynamic_value": 74,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "_yjpYvJecZZWD",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 94,
+      "inputs": {
+        "integer_value": 92,
+        "string_value": "GtwtA",
+        "initial_dynamic_value": 39,
+        "rebound_dynamic_value": ""
+      },
+      "expected": {
+        "integer_variable": 92,
+        "integer_type": "int",
+        "string_variable": "GtwtA",
+        "string_type": "str",
+        "initial_dynamic_value": 39,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 92,
+        "integer_type": "int",
+        "string_variable": "GtwtA",
+        "string_type": "str",
+        "initial_dynamic_value": 39,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 95,
+      "inputs": {
+        "integer_value": -24,
+        "string_value": "_RJ",
+        "initial_dynamic_value": 34,
+        "rebound_dynamic_value": "WfOiFJg9kAml"
+      },
+      "expected": {
+        "integer_variable": -24,
+        "integer_type": "int",
+        "string_variable": "_RJ",
+        "string_type": "str",
+        "initial_dynamic_value": 34,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "WfOiFJg9kAml",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -24,
+        "integer_type": "int",
+        "string_variable": "_RJ",
+        "string_type": "str",
+        "initial_dynamic_value": 34,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "WfOiFJg9kAml",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 96,
+      "inputs": {
+        "integer_value": -15,
+        "string_value": "RxZARdLjrLnq",
+        "initial_dynamic_value": 37,
+        "rebound_dynamic_value": "H43GvI uqyBdyNcI"
+      },
+      "expected": {
+        "integer_variable": -15,
+        "integer_type": "int",
+        "string_variable": "RxZARdLjrLnq",
+        "string_type": "str",
+        "initial_dynamic_value": 37,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "H43GvI uqyBdyNcI",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -15,
+        "integer_type": "int",
+        "string_variable": "RxZARdLjrLnq",
+        "string_type": "str",
+        "initial_dynamic_value": 37,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "H43GvI uqyBdyNcI",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 97,
+      "inputs": {
+        "integer_value": 82,
+        "string_value": "DggjHkVFMQq__P7",
+        "initial_dynamic_value": 60,
+        "rebound_dynamic_value": "P2rl HyNmJlL"
+      },
+      "expected": {
+        "integer_variable": 82,
+        "integer_type": "int",
+        "string_variable": "DggjHkVFMQq__P7",
+        "string_type": "str",
+        "initial_dynamic_value": 60,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "P2rl HyNmJlL",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 82,
+        "integer_type": "int",
+        "string_variable": "DggjHkVFMQq__P7",
+        "string_type": "str",
+        "initial_dynamic_value": 60,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "P2rl HyNmJlL",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 98,
+      "inputs": {
+        "integer_value": 10,
+        "string_value": "ulkMkRX5iIN",
+        "initial_dynamic_value": -94,
+        "rebound_dynamic_value": "ZCzSBzT4V4jNPKD"
+      },
+      "expected": {
+        "integer_variable": 10,
+        "integer_type": "int",
+        "string_variable": "ulkMkRX5iIN",
+        "string_type": "str",
+        "initial_dynamic_value": -94,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "ZCzSBzT4V4jNPKD",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 10,
+        "integer_type": "int",
+        "string_variable": "ulkMkRX5iIN",
+        "string_type": "str",
+        "initial_dynamic_value": -94,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "ZCzSBzT4V4jNPKD",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 99,
+      "inputs": {
+        "integer_value": 11,
+        "string_value": "VVuhuI0",
+        "initial_dynamic_value": -14,
+        "rebound_dynamic_value": "DP_dFn92no"
+      },
+      "expected": {
+        "integer_variable": 11,
+        "integer_type": "int",
+        "string_variable": "VVuhuI0",
+        "string_type": "str",
+        "initial_dynamic_value": -14,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "DP_dFn92no",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 11,
+        "integer_type": "int",
+        "string_variable": "VVuhuI0",
+        "string_type": "str",
+        "initial_dynamic_value": -14,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "DP_dFn92no",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 100,
+      "inputs": {
+        "integer_value": -35,
+        "string_value": "d1xR",
+        "initial_dynamic_value": -99,
+        "rebound_dynamic_value": "4EV"
+      },
+      "expected": {
+        "integer_variable": -35,
+        "integer_type": "int",
+        "string_variable": "d1xR",
+        "string_type": "str",
+        "initial_dynamic_value": -99,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "4EV",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -35,
+        "integer_type": "int",
+        "string_variable": "d1xR",
+        "string_type": "str",
+        "initial_dynamic_value": -99,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "4EV",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 101,
+      "inputs": {
+        "integer_value": -67,
+        "string_value": "Is55 aDA",
+        "initial_dynamic_value": 58,
+        "rebound_dynamic_value": ""
+      },
+      "expected": {
+        "integer_variable": -67,
+        "integer_type": "int",
+        "string_variable": "Is55 aDA",
+        "string_type": "str",
+        "initial_dynamic_value": 58,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -67,
+        "integer_type": "int",
+        "string_variable": "Is55 aDA",
+        "string_type": "str",
+        "initial_dynamic_value": 58,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 102,
+      "inputs": {
+        "integer_value": -80,
+        "string_value": "YJL9ou",
+        "initial_dynamic_value": -20,
+        "rebound_dynamic_value": "1Nv8nXqB7PVWcyH"
+      },
+      "expected": {
+        "integer_variable": -80,
+        "integer_type": "int",
+        "string_variable": "YJL9ou",
+        "string_type": "str",
+        "initial_dynamic_value": -20,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "1Nv8nXqB7PVWcyH",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -80,
+        "integer_type": "int",
+        "string_variable": "YJL9ou",
+        "string_type": "str",
+        "initial_dynamic_value": -20,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "1Nv8nXqB7PVWcyH",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 103,
+      "inputs": {
+        "integer_value": -83,
+        "string_value": "SAdUD8GM__4GwS",
+        "initial_dynamic_value": 15,
+        "rebound_dynamic_value": "u"
+      },
+      "expected": {
+        "integer_variable": -83,
+        "integer_type": "int",
+        "string_variable": "SAdUD8GM__4GwS",
+        "string_type": "str",
+        "initial_dynamic_value": 15,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "u",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -83,
+        "integer_type": "int",
+        "string_variable": "SAdUD8GM__4GwS",
+        "string_type": "str",
+        "initial_dynamic_value": 15,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "u",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 104,
+      "inputs": {
+        "integer_value": -51,
+        "string_value": "",
+        "initial_dynamic_value": 82,
+        "rebound_dynamic_value": "_L"
+      },
+      "expected": {
+        "integer_variable": -51,
+        "integer_type": "int",
+        "string_variable": "",
+        "string_type": "str",
+        "initial_dynamic_value": 82,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "_L",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -51,
+        "integer_type": "int",
+        "string_variable": "",
+        "string_type": "str",
+        "initial_dynamic_value": 82,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "_L",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 105,
+      "inputs": {
+        "integer_value": 65,
+        "string_value": "q cqW7_",
+        "initial_dynamic_value": -67,
+        "rebound_dynamic_value": "IminE"
+      },
+      "expected": {
+        "integer_variable": 65,
+        "integer_type": "int",
+        "string_variable": "q cqW7_",
+        "string_type": "str",
+        "initial_dynamic_value": -67,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "IminE",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 65,
+        "integer_type": "int",
+        "string_variable": "q cqW7_",
+        "string_type": "str",
+        "initial_dynamic_value": -67,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "IminE",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 106,
+      "inputs": {
+        "integer_value": -50,
+        "string_value": "T6vV",
+        "initial_dynamic_value": -41,
+        "rebound_dynamic_value": ""
+      },
+      "expected": {
+        "integer_variable": -50,
+        "integer_type": "int",
+        "string_variable": "T6vV",
+        "string_type": "str",
+        "initial_dynamic_value": -41,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -50,
+        "integer_type": "int",
+        "string_variable": "T6vV",
+        "string_type": "str",
+        "initial_dynamic_value": -41,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 107,
+      "inputs": {
+        "integer_value": 18,
+        "string_value": "cuYrt",
+        "initial_dynamic_value": 64,
+        "rebound_dynamic_value": "jvudPEZOMN"
+      },
+      "expected": {
+        "integer_variable": 18,
+        "integer_type": "int",
+        "string_variable": "cuYrt",
+        "string_type": "str",
+        "initial_dynamic_value": 64,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "jvudPEZOMN",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 18,
+        "integer_type": "int",
+        "string_variable": "cuYrt",
+        "string_type": "str",
+        "initial_dynamic_value": 64,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "jvudPEZOMN",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 108,
+      "inputs": {
+        "integer_value": -3,
+        "string_value": "6bt_MxMq",
+        "initial_dynamic_value": 89,
+        "rebound_dynamic_value": "ld"
+      },
+      "expected": {
+        "integer_variable": -3,
+        "integer_type": "int",
+        "string_variable": "6bt_MxMq",
+        "string_type": "str",
+        "initial_dynamic_value": 89,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "ld",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -3,
+        "integer_type": "int",
+        "string_variable": "6bt_MxMq",
+        "string_type": "str",
+        "initial_dynamic_value": 89,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "ld",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 109,
+      "inputs": {
+        "integer_value": 83,
+        "string_value": "3ES",
+        "initial_dynamic_value": -75,
+        "rebound_dynamic_value": "Wbz78QWUHf"
+      },
+      "expected": {
+        "integer_variable": 83,
+        "integer_type": "int",
+        "string_variable": "3ES",
+        "string_type": "str",
+        "initial_dynamic_value": -75,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Wbz78QWUHf",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 83,
+        "integer_type": "int",
+        "string_variable": "3ES",
+        "string_type": "str",
+        "initial_dynamic_value": -75,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Wbz78QWUHf",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 110,
+      "inputs": {
+        "integer_value": -21,
+        "string_value": "Z 7An8LUuHOR",
+        "initial_dynamic_value": 1,
+        "rebound_dynamic_value": "xESdBp18OZwM"
+      },
+      "expected": {
+        "integer_variable": -21,
+        "integer_type": "int",
+        "string_variable": "Z 7An8LUuHOR",
+        "string_type": "str",
+        "initial_dynamic_value": 1,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "xESdBp18OZwM",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -21,
+        "integer_type": "int",
+        "string_variable": "Z 7An8LUuHOR",
+        "string_type": "str",
+        "initial_dynamic_value": 1,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "xESdBp18OZwM",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 111,
+      "inputs": {
+        "integer_value": 68,
+        "string_value": "qvbNCxsXkT",
+        "initial_dynamic_value": 42,
+        "rebound_dynamic_value": "rxA6K5nWBQUwZT"
+      },
+      "expected": {
+        "integer_variable": 68,
+        "integer_type": "int",
+        "string_variable": "qvbNCxsXkT",
+        "string_type": "str",
+        "initial_dynamic_value": 42,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "rxA6K5nWBQUwZT",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 68,
+        "integer_type": "int",
+        "string_variable": "qvbNCxsXkT",
+        "string_type": "str",
+        "initial_dynamic_value": 42,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "rxA6K5nWBQUwZT",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 112,
+      "inputs": {
+        "integer_value": 87,
+        "string_value": "gKoP5SzkAuH",
+        "initial_dynamic_value": 37,
+        "rebound_dynamic_value": "RdxkHDQbBVMgU"
+      },
+      "expected": {
+        "integer_variable": 87,
+        "integer_type": "int",
+        "string_variable": "gKoP5SzkAuH",
+        "string_type": "str",
+        "initial_dynamic_value": 37,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "RdxkHDQbBVMgU",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 87,
+        "integer_type": "int",
+        "string_variable": "gKoP5SzkAuH",
+        "string_type": "str",
+        "initial_dynamic_value": 37,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "RdxkHDQbBVMgU",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 113,
+      "inputs": {
+        "integer_value": 89,
+        "string_value": "A",
+        "initial_dynamic_value": 49,
+        "rebound_dynamic_value": "Hb"
+      },
+      "expected": {
+        "integer_variable": 89,
+        "integer_type": "int",
+        "string_variable": "A",
+        "string_type": "str",
+        "initial_dynamic_value": 49,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Hb",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": 89,
+        "integer_type": "int",
+        "string_variable": "A",
+        "string_type": "str",
+        "initial_dynamic_value": 49,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Hb",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 114,
+      "inputs": {
+        "integer_value": -76,
+        "string_value": "f",
+        "initial_dynamic_value": -89,
+        "rebound_dynamic_value": "eQUhgb1MJuKKNMGv"
+      },
+      "expected": {
+        "integer_variable": -76,
+        "integer_type": "int",
+        "string_variable": "f",
+        "string_type": "str",
+        "initial_dynamic_value": -89,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "eQUhgb1MJuKKNMGv",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -76,
+        "integer_type": "int",
+        "string_variable": "f",
+        "string_type": "str",
+        "initial_dynamic_value": -89,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "eQUhgb1MJuKKNMGv",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 115,
+      "inputs": {
+        "integer_value": -56,
+        "string_value": "",
+        "initial_dynamic_value": -89,
+        "rebound_dynamic_value": "tnq8mprfvos2rgU"
+      },
+      "expected": {
+        "integer_variable": -56,
+        "integer_type": "int",
+        "string_variable": "",
+        "string_type": "str",
+        "initial_dynamic_value": -89,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "tnq8mprfvos2rgU",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -56,
+        "integer_type": "int",
+        "string_variable": "",
+        "string_type": "str",
+        "initial_dynamic_value": -89,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "tnq8mprfvos2rgU",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 116,
+      "inputs": {
+        "integer_value": -47,
+        "string_value": "ZFqq1",
+        "initial_dynamic_value": 100,
+        "rebound_dynamic_value": "7ikm"
+      },
+      "expected": {
+        "integer_variable": -47,
+        "integer_type": "int",
+        "string_variable": "ZFqq1",
+        "string_type": "str",
+        "initial_dynamic_value": 100,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "7ikm",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -47,
+        "integer_type": "int",
+        "string_variable": "ZFqq1",
+        "string_type": "str",
+        "initial_dynamic_value": 100,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "7ikm",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 117,
+      "inputs": {
+        "integer_value": -22,
+        "string_value": "ovznqN",
+        "initial_dynamic_value": -26,
+        "rebound_dynamic_value": "7fTwJYTSnHyfAN"
+      },
+      "expected": {
+        "integer_variable": -22,
+        "integer_type": "int",
+        "string_variable": "ovznqN",
+        "string_type": "str",
+        "initial_dynamic_value": -26,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "7fTwJYTSnHyfAN",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -22,
+        "integer_type": "int",
+        "string_variable": "ovznqN",
+        "string_type": "str",
+        "initial_dynamic_value": -26,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "7fTwJYTSnHyfAN",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 118,
+      "inputs": {
+        "integer_value": -33,
+        "string_value": "eJDOwdEMpN",
+        "initial_dynamic_value": 67,
+        "rebound_dynamic_value": " "
+      },
+      "expected": {
+        "integer_variable": -33,
+        "integer_type": "int",
+        "string_variable": "eJDOwdEMpN",
+        "string_type": "str",
+        "initial_dynamic_value": 67,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": " ",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -33,
+        "integer_type": "int",
+        "string_variable": "eJDOwdEMpN",
+        "string_type": "str",
+        "initial_dynamic_value": 67,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": " ",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "index": 119,
+      "inputs": {
+        "integer_value": -51,
+        "string_value": "3LGh7e",
+        "initial_dynamic_value": 59,
+        "rebound_dynamic_value": "o3z92mc"
+      },
+      "expected": {
+        "integer_variable": -51,
+        "integer_type": "int",
+        "string_variable": "3LGh7e",
+        "string_type": "str",
+        "initial_dynamic_value": 59,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "o3z92mc",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "actual": {
+        "integer_variable": -51,
+        "integer_type": "int",
+        "string_variable": "3LGh7e",
+        "string_type": "str",
+        "initial_dynamic_value": 59,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "o3z92mc",
+        "rebound_type": "str",
+        "type_changed": true
+      },
+      "passed": true,
+      "error": null
+    }
+  ]
+}
