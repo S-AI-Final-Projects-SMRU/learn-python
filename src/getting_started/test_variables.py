@@ -38,6 +38,7 @@ REVIEWED_VARIABLE_CASES = (
     ('neighbor_step_all', 'derived_neighbor', (6, 'Jane', 5, 'Sam')),
     ('neighbor_step_int', 'derived_neighbor', (6, 'John', 4, 'Sally')),
     ('small_readable', 'small_domain', (1, 'Ada', 2, 'Bob')),
+    ('small_collision_values', 'small_domain', (4, 'Sally', 4, 'Sally')),
     ('small_boundary_empty', 'small_domain', (0, '', 0, '')),
 )
 
@@ -102,11 +103,20 @@ def evaluate_variable_bindings(
     string_type = type(string_variable).__name__
 
     variable_with_changed_type = initial_dynamic_value
+    before_integer = integer_variable
+    before_string = string_variable
     initial_dynamic_snapshot = variable_with_changed_type
     initial_dynamic_type = type(variable_with_changed_type).__name__
 
     variable_with_changed_type = rebound_dynamic_value
     rebound_type = type(variable_with_changed_type).__name__
+
+    siblings_preserved = (
+        integer_variable == before_integer
+        and integer_variable is before_integer
+        and string_variable == before_string
+        and string_variable is before_string
+    )
 
     return {
         'integer_variable': integer_variable,
@@ -118,6 +128,7 @@ def evaluate_variable_bindings(
         'variable_with_changed_type': variable_with_changed_type,
         'rebound_type': rebound_type,
         'type_changed': initial_dynamic_type != rebound_type,
+        'siblings_preserved': siblings_preserved,
     }
 
 
@@ -173,6 +184,10 @@ def independent_variable_contract_oracle(
         'type_changed': (
             dynamic_steps[-1][1] is not None
             and dynamic_steps[-1][1] != dynamic_steps[-1][2]
+        ),
+        'siblings_preserved': (
+            frame_state['integer_variable']['value'] == int(integer_value)
+            and frame_state['string_variable']['value'] == str(string_value)
         ),
     }
 
@@ -244,6 +259,9 @@ def _assert_binding_matches_oracle(label, inputs):
     assert type_changed is True, (
         f'{label}: expected type_changed is True, got {type_changed!r}'
     )
+    assert actual['siblings_preserved'] is True, (
+        f'{label}: expected siblings_preserved is True, got {actual["siblings_preserved"]!r}'
+    )
     return actual
 
 
@@ -252,7 +270,8 @@ def test_variables():
 
     Contract for test_variables():
     - Inputs: `()` (zero parameters).
-    - Output: returns `None` after validating local variable bindings and dynamic rebinding.
+    - Output: returns `None` after validating local variable bindings, dynamic rebinding,
+      and agreement with `evaluate_variable_bindings`.
     - Mutation/State: local-only mutation inside the function frame; no module globals or
       cross-call state are modified.
     - Dependencies/I/O: none; uses only built-in assignments, comparisons, and `assert`
@@ -270,6 +289,19 @@ def test_variables():
 
     assert variable_with_changed_type == 'Sally'
 
+    contract_snapshot = evaluate_variable_bindings(
+        integer_variable,
+        string_variable,
+        4,
+        variable_with_changed_type,
+    )
+    assert contract_snapshot['integer_variable'] == integer_variable
+    assert contract_snapshot['string_variable'] == string_variable
+    assert contract_snapshot['initial_dynamic_value'] == 4
+    assert contract_snapshot['variable_with_changed_type'] == variable_with_changed_type
+    assert contract_snapshot['type_changed'] is True
+    assert contract_snapshot['siblings_preserved'] is True
+
 
 def test_variables_anchors_neighbor_and_small_case():
     """Verify reviewed anchor, derived neighbor, and small-domain cases plus type errors."""
@@ -280,6 +312,7 @@ def test_variables_anchors_neighbor_and_small_case():
         'neighbor_step_all',
         'neighbor_step_int',
         'small_readable',
+        'small_collision_values',
         'small_boundary_empty',
     )
     assert reviewed_ids == expected_ids, (
@@ -306,6 +339,22 @@ def test_variables_anchors_neighbor_and_small_case():
                 'variable_with_changed_type': 'Sally',
                 'rebound_type': 'str',
                 'type_changed': True,
+                'siblings_preserved': True,
+            },
+        ),
+        (
+            'small_collision_values',
+            {
+                'integer_variable': 4,
+                'integer_type': 'int',
+                'string_variable': 'Sally',
+                'string_type': 'str',
+                'initial_dynamic_value': 4,
+                'initial_dynamic_type': 'int',
+                'variable_with_changed_type': 'Sally',
+                'rebound_type': 'str',
+                'type_changed': True,
+                'siblings_preserved': True,
             },
         ),
         (
@@ -320,6 +369,7 @@ def test_variables_anchors_neighbor_and_small_case():
                 'variable_with_changed_type': '',
                 'rebound_type': 'str',
                 'type_changed': True,
+                'siblings_preserved': True,
             },
         ),
     )

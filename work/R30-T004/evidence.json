@@ -1,6 +1,6 @@
 {
   "task_id": "R30-T004",
-  "timestamp_utc": "2026-12-06T10:38:20.276061+00:00",
+  "timestamp_utc": "2026-12-07T09:49:43.385898+00:00",
   "overall_passed": true,
   "tool_versions": {
     "python3_version": "3.15.2",
@@ -18,18 +18,18 @@
     "target_file": "src/getting_started/test_variables.py",
     "target_symbols": "test_variables(), evaluate_variable_bindings(integer_value, string_value, initial_dynamic_value, rebound_dynamic_value)",
     "public_inputs_and_defaults": "test_variables() takes zero parameters (); evaluate_variable_bindings takes 4 required positional-or-keyword parameters: exact int integer_value, str string_value, exact int initial_dynamic_value, and str rebound_dynamic_value (booleans rejected).",
-    "return_values": "test_variables() returns None after asserting anchor bindings and dynamic int->str rebinding. evaluate_variable_bindings(...) returns a 9-key summary dict recording bound values, exact type names, and type_changed=True.",
-    "observable_mutation": "Local-only rebinding inside function scope. No module globals or cross-call state are mutated; repeated calls and distinct equivalent object inputs yield identical results.",
+    "return_values": "test_variables() returns None after asserting anchor bindings, dynamic int->str rebinding, and contract agreement with evaluate_variable_bindings. evaluate_variable_bindings(...) returns a 10-key summary dict recording bound values, exact type names, type_changed=True, and siblings_preserved=True.",
+    "observable_mutation": "Local-only rebinding inside function scope. Rebinding variable_with_changed_type leaves sibling bindings (integer_variable, string_variable) and module globals untouched; repeated calls and distinct equivalent inputs yield identical results.",
     "external_dependencies_and_io": "None. Uses only Python built-in bindings/types and stdlib random.Random(seed) for deterministic property generation; zero file I/O, input(), print(), or network access."
   },
   "pytest_run": {
-    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest -v -p no:cacheprovider --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpq6t2ylpy/junit.xml src/getting_started/test_variables.py",
+    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest -v -p no:cacheprovider --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpyv86hppq/junit.xml src/getting_started/test_variables.py",
     "command_argv": [
       "/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest",
       "-v",
       "-p",
       "no:cacheprovider",
-      "--junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpq6t2ylpy/junit.xml",
+      "--junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpyv86hppq/junit.xml",
       "src/getting_started/test_variables.py"
     ],
     "cwd": "/Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python",
@@ -69,7 +69,7 @@
       }
     ],
     "passed": true,
-    "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3\nrootdir: /Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python\nplugins: asyncio-1.5.0, anyio-4.15.1\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 4 items\n\nsrc/getting_started/test_variables.py::test_variables PASSED             [ 25%]\nsrc/getting_started/test_variables.py::test_variables_anchors_neighbor_and_small_case PASSED [ 50%]\nsrc/getting_started/test_variables.py::test_variables_property_bounded_fixed_seed PASSED [ 75%]\nsrc/getting_started/test_variables.py::test_variables_repeated_runs_and_no_mutation PASSED [100%]\n\n- generated xml file: /var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpq6t2ylpy/junit.xml -\n============================== 4 passed in 0.01s ===============================\n",
+    "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3\nrootdir: /Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python\nplugins: asyncio-1.5.0, anyio-4.15.1\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 4 items\n\nsrc/getting_started/test_variables.py::test_variables PASSED             [ 25%]\nsrc/getting_started/test_variables.py::test_variables_anchors_neighbor_and_small_case PASSED [ 50%]\nsrc/getting_started/test_variables.py::test_variables_property_bounded_fixed_seed PASSED [ 75%]\nsrc/getting_started/test_variables.py::test_variables_repeated_runs_and_no_mutation PASSED [100%]\n\n- generated xml file: /var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpyv86hppq/junit.xml -\n============================== 4 passed in 0.01s ===============================\n",
     "stderr": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
   },
   "contract_checks": [
@@ -77,7 +77,7 @@
       "id": "flake8_line_length",
       "category": "static_style",
       "description": "All lines in src/getting_started/test_variables.py <= .flake8 max-line-length (100)",
-      "inputs": "src/getting_started/test_variables.py (469 lines, max=95)",
+      "inputs": "src/getting_started/test_variables.py (519 lines, max=95)",
       "expected": {
         "max_allowed_limit": 100,
         "offending_lines": []
@@ -134,7 +134,7 @@
     {
       "id": "reviewed_cases_catalog",
       "category": "contract_catalog",
-      "description": "Verify REVIEWED_VARIABLE_CASES tuple covers all 5 required cases exactly",
+      "description": "Verify REVIEWED_VARIABLE_CASES tuple covers all 6 required cases exactly",
       "inputs": "REVIEWED_VARIABLE_CASES",
       "expected": [
         [
@@ -178,6 +178,16 @@
           ]
         ],
         [
+          "small_collision_values",
+          "small_domain",
+          [
+            4,
+            "Sally",
+            4,
+            "Sally"
+          ]
+        ],
+        [
           "small_boundary_empty",
           "small_domain",
           [
@@ -188,7 +198,7 @@
           ]
         ]
       ],
-      "expected_repr": "[('anchor_source', 'source_anchor', (5, 'John', 4, 'Sally')), ('neighbor_step_all', 'derived_neighbor', (6, 'Jane', 5, 'Sam')), ('neighbor_step_int', 'derived_neighbor', (6, 'John', 4, 'Sally')), ('small_readable', 'small_domain', (1, 'Ada', 2, 'Bob')), ('small_boundary_empty', 'small_domain', (0, '', 0, ''))]",
+      "expected_repr": "[('anchor_source', 'source_anchor', (5, 'John', 4, 'Sally')), ('neighbor_step_all', 'derived_neighbor', (6, 'Jane', 5, 'Sam')), ('neighbor_step_int', 'derived_neighbor', (6, 'John', 4, 'Sally')), ('small_readable', 'small_domain', (1, 'Ada', 2, 'Bob')), ('small_collision_values', 'small_domain', (4, 'Sally', 4, 'Sally')), ('small_boundary_empty', 'small_domain', (0, '', 0, ''))]",
       "expected_type": "list",
       "actual": [
         [
@@ -232,6 +242,16 @@
           ]
         ],
         [
+          "small_collision_values",
+          "small_domain",
+          [
+            4,
+            "Sally",
+            4,
+            "Sally"
+          ]
+        ],
+        [
           "small_boundary_empty",
           "small_domain",
           [
@@ -242,7 +262,7 @@
           ]
         ]
       ],
-      "actual_repr": "[('anchor_source', 'source_anchor', (5, 'John', 4, 'Sally')), ('neighbor_step_all', 'derived_neighbor', (6, 'Jane', 5, 'Sam')), ('neighbor_step_int', 'derived_neighbor', (6, 'John', 4, 'Sally')), ('small_readable', 'small_domain', (1, 'Ada', 2, 'Bob')), ('small_boundary_empty', 'small_domain', (0, '', 0, ''))]",
+      "actual_repr": "[('anchor_source', 'source_anchor', (5, 'John', 4, 'Sally')), ('neighbor_step_all', 'derived_neighbor', (6, 'Jane', 5, 'Sam')), ('neighbor_step_int', 'derived_neighbor', (6, 'John', 4, 'Sally')), ('small_readable', 'small_domain', (1, 'Ada', 2, 'Bob')), ('small_collision_values', 'small_domain', (4, 'Sally', 4, 'Sally')), ('small_boundary_empty', 'small_domain', (0, '', 0, ''))]",
       "actual_type": "list",
       "passed": true,
       "error": null
@@ -261,9 +281,10 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Sally",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
-      "expected_repr": "{'integer_variable': 5, 'integer_type': 'int', 'string_variable': 'John', 'string_type': 'str', 'initial_dynamic_value': 4, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally', 'rebound_type': 'str', 'type_changed': True}",
+      "expected_repr": "{'integer_variable': 5, 'integer_type': 'int', 'string_variable': 'John', 'string_type': 'str', 'initial_dynamic_value': 4, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally', 'rebound_type': 'str', 'type_changed': True, 'siblings_preserved': True}",
       "expected_type": "dict",
       "actual": {
         "integer_variable": 5,
@@ -274,9 +295,10 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Sally",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
-      "actual_repr": "{'integer_variable': 5, 'integer_type': 'int', 'string_variable': 'John', 'string_type': 'str', 'initial_dynamic_value': 4, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally', 'rebound_type': 'str', 'type_changed': True}",
+      "actual_repr": "{'integer_variable': 5, 'integer_type': 'int', 'string_variable': 'John', 'string_type': 'str', 'initial_dynamic_value': 4, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally', 'rebound_type': 'str', 'type_changed': True, 'siblings_preserved': True}",
       "actual_type": "dict",
       "passed": true,
       "error": null
@@ -295,9 +317,10 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Sam",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
-      "expected_repr": "{'integer_variable': 6, 'integer_type': 'int', 'string_variable': 'Jane', 'string_type': 'str', 'initial_dynamic_value': 5, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sam', 'rebound_type': 'str', 'type_changed': True}",
+      "expected_repr": "{'integer_variable': 6, 'integer_type': 'int', 'string_variable': 'Jane', 'string_type': 'str', 'initial_dynamic_value': 5, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sam', 'rebound_type': 'str', 'type_changed': True, 'siblings_preserved': True}",
       "expected_type": "dict",
       "actual": {
         "integer_variable": 6,
@@ -308,9 +331,10 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Sam",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
-      "actual_repr": "{'integer_variable': 6, 'integer_type': 'int', 'string_variable': 'Jane', 'string_type': 'str', 'initial_dynamic_value': 5, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sam', 'rebound_type': 'str', 'type_changed': True}",
+      "actual_repr": "{'integer_variable': 6, 'integer_type': 'int', 'string_variable': 'Jane', 'string_type': 'str', 'initial_dynamic_value': 5, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sam', 'rebound_type': 'str', 'type_changed': True, 'siblings_preserved': True}",
       "actual_type": "dict",
       "passed": true,
       "error": null
@@ -329,9 +353,10 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Sally",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
-      "expected_repr": "{'integer_variable': 6, 'integer_type': 'int', 'string_variable': 'John', 'string_type': 'str', 'initial_dynamic_value': 4, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally', 'rebound_type': 'str', 'type_changed': True}",
+      "expected_repr": "{'integer_variable': 6, 'integer_type': 'int', 'string_variable': 'John', 'string_type': 'str', 'initial_dynamic_value': 4, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally', 'rebound_type': 'str', 'type_changed': True, 'siblings_preserved': True}",
       "expected_type": "dict",
       "actual": {
         "integer_variable": 6,
@@ -342,9 +367,10 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Sally",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
-      "actual_repr": "{'integer_variable': 6, 'integer_type': 'int', 'string_variable': 'John', 'string_type': 'str', 'initial_dynamic_value': 4, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally', 'rebound_type': 'str', 'type_changed': True}",
+      "actual_repr": "{'integer_variable': 6, 'integer_type': 'int', 'string_variable': 'John', 'string_type': 'str', 'initial_dynamic_value': 4, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally', 'rebound_type': 'str', 'type_changed': True, 'siblings_preserved': True}",
       "actual_type": "dict",
       "passed": true,
       "error": null
@@ -363,9 +389,10 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Bob",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
-      "expected_repr": "{'integer_variable': 1, 'integer_type': 'int', 'string_variable': 'Ada', 'string_type': 'str', 'initial_dynamic_value': 2, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Bob', 'rebound_type': 'str', 'type_changed': True}",
+      "expected_repr": "{'integer_variable': 1, 'integer_type': 'int', 'string_variable': 'Ada', 'string_type': 'str', 'initial_dynamic_value': 2, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Bob', 'rebound_type': 'str', 'type_changed': True, 'siblings_preserved': True}",
       "expected_type": "dict",
       "actual": {
         "integer_variable": 1,
@@ -376,9 +403,46 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Bob",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
-      "actual_repr": "{'integer_variable': 1, 'integer_type': 'int', 'string_variable': 'Ada', 'string_type': 'str', 'initial_dynamic_value': 2, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Bob', 'rebound_type': 'str', 'type_changed': True}",
+      "actual_repr": "{'integer_variable': 1, 'integer_type': 'int', 'string_variable': 'Ada', 'string_type': 'str', 'initial_dynamic_value': 2, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Bob', 'rebound_type': 'str', 'type_changed': True, 'siblings_preserved': True}",
+      "actual_type": "dict",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "small_collision_values",
+      "category": "small_domain",
+      "description": "Reviewed case small_collision_values",
+      "inputs": "evaluate_variable_bindings(4, 'Sally', 4, 'Sally')",
+      "expected": {
+        "integer_variable": 4,
+        "integer_type": "int",
+        "string_variable": "Sally",
+        "string_type": "str",
+        "initial_dynamic_value": 4,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Sally",
+        "rebound_type": "str",
+        "type_changed": true,
+        "siblings_preserved": true
+      },
+      "expected_repr": "{'integer_variable': 4, 'integer_type': 'int', 'string_variable': 'Sally', 'string_type': 'str', 'initial_dynamic_value': 4, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally', 'rebound_type': 'str', 'type_changed': True, 'siblings_preserved': True}",
+      "expected_type": "dict",
+      "actual": {
+        "integer_variable": 4,
+        "integer_type": "int",
+        "string_variable": "Sally",
+        "string_type": "str",
+        "initial_dynamic_value": 4,
+        "initial_dynamic_type": "int",
+        "variable_with_changed_type": "Sally",
+        "rebound_type": "str",
+        "type_changed": true,
+        "siblings_preserved": true
+      },
+      "actual_repr": "{'integer_variable': 4, 'integer_type': 'int', 'string_variable': 'Sally', 'string_type': 'str', 'initial_dynamic_value': 4, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally', 'rebound_type': 'str', 'type_changed': True, 'siblings_preserved': True}",
       "actual_type": "dict",
       "passed": true,
       "error": null
@@ -397,9 +461,10 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
-      "expected_repr": "{'integer_variable': 0, 'integer_type': 'int', 'string_variable': '', 'string_type': 'str', 'initial_dynamic_value': 0, 'initial_dynamic_type': 'int', 'variable_with_changed_type': '', 'rebound_type': 'str', 'type_changed': True}",
+      "expected_repr": "{'integer_variable': 0, 'integer_type': 'int', 'string_variable': '', 'string_type': 'str', 'initial_dynamic_value': 0, 'initial_dynamic_type': 'int', 'variable_with_changed_type': '', 'rebound_type': 'str', 'type_changed': True, 'siblings_preserved': True}",
       "expected_type": "dict",
       "actual": {
         "integer_variable": 0,
@@ -410,9 +475,10 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
-      "actual_repr": "{'integer_variable': 0, 'integer_type': 'int', 'string_variable': '', 'string_type': 'str', 'initial_dynamic_value': 0, 'initial_dynamic_type': 'int', 'variable_with_changed_type': '', 'rebound_type': 'str', 'type_changed': True}",
+      "actual_repr": "{'integer_variable': 0, 'integer_type': 'int', 'string_variable': '', 'string_type': 'str', 'initial_dynamic_value': 0, 'initial_dynamic_type': 'int', 'variable_with_changed_type': '', 'rebound_type': 'str', 'type_changed': True, 'siblings_preserved': True}",
       "actual_type": "dict",
       "passed": true,
       "error": null
@@ -509,9 +575,10 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Sally",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
-      "expected_repr": "{'integer_variable': 5, 'integer_type': 'int', 'string_variable': 'John', 'string_type': 'str', 'initial_dynamic_value': 4, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally', 'rebound_type': 'str', 'type_changed': True}",
+      "expected_repr": "{'integer_variable': 5, 'integer_type': 'int', 'string_variable': 'John', 'string_type': 'str', 'initial_dynamic_value': 4, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally', 'rebound_type': 'str', 'type_changed': True, 'siblings_preserved': True}",
       "expected_type": "dict",
       "actual": {
         "integer_variable": 5,
@@ -522,9 +589,10 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Sally",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
-      "actual_repr": "{'integer_variable': 5, 'integer_type': 'int', 'string_variable': 'John', 'string_type': 'str', 'initial_dynamic_value': 4, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally', 'rebound_type': 'str', 'type_changed': True}",
+      "actual_repr": "{'integer_variable': 5, 'integer_type': 'int', 'string_variable': 'John', 'string_type': 'str', 'initial_dynamic_value': 4, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally', 'rebound_type': 'str', 'type_changed': True, 'siblings_preserved': True}",
       "actual_type": "dict",
       "passed": true,
       "error": null
@@ -543,9 +611,10 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Sally",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
-      "expected_repr": "{'integer_variable': 1005, 'integer_type': 'int', 'string_variable': 'John', 'string_type': 'str', 'initial_dynamic_value': 1004, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally', 'rebound_type': 'str', 'type_changed': True}",
+      "expected_repr": "{'integer_variable': 1005, 'integer_type': 'int', 'string_variable': 'John', 'string_type': 'str', 'initial_dynamic_value': 1004, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally', 'rebound_type': 'str', 'type_changed': True, 'siblings_preserved': True}",
       "expected_type": "dict",
       "actual": {
         "integer_variable": 1005,
@@ -556,9 +625,10 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Sally",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
-      "actual_repr": "{'integer_variable': 1005, 'integer_type': 'int', 'string_variable': 'John', 'string_type': 'str', 'initial_dynamic_value': 1004, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally', 'rebound_type': 'str', 'type_changed': True}",
+      "actual_repr": "{'integer_variable': 1005, 'integer_type': 'int', 'string_variable': 'John', 'string_type': 'str', 'initial_dynamic_value': 1004, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally', 'rebound_type': 'str', 'type_changed': True, 'siblings_preserved': True}",
       "actual_type": "dict",
       "passed": true,
       "error": null
@@ -577,9 +647,10 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Sally 4",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
-      "expected_repr": "{'integer_variable': 100005, 'integer_type': 'int', 'string_variable': 'John 4', 'string_type': 'str', 'initial_dynamic_value': 100004, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally 4', 'rebound_type': 'str', 'type_changed': True}",
+      "expected_repr": "{'integer_variable': 100005, 'integer_type': 'int', 'string_variable': 'John 4', 'string_type': 'str', 'initial_dynamic_value': 100004, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally 4', 'rebound_type': 'str', 'type_changed': True, 'siblings_preserved': True}",
       "expected_type": "dict",
       "actual": {
         "integer_variable": 100005,
@@ -590,9 +661,10 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Sally 4",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
-      "actual_repr": "{'integer_variable': 100005, 'integer_type': 'int', 'string_variable': 'John 4', 'string_type': 'str', 'initial_dynamic_value': 100004, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally 4', 'rebound_type': 'str', 'type_changed': True}",
+      "actual_repr": "{'integer_variable': 100005, 'integer_type': 'int', 'string_variable': 'John 4', 'string_type': 'str', 'initial_dynamic_value': 100004, 'initial_dynamic_type': 'int', 'variable_with_changed_type': 'Sally 4', 'rebound_type': 'str', 'type_changed': True, 'siblings_preserved': True}",
       "actual_type": "dict",
       "passed": true,
       "error": null
@@ -646,7 +718,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "URmJwVRs",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 26,
@@ -657,7 +730,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "URmJwVRs",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -679,7 +753,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 78,
@@ -690,7 +765,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -712,7 +788,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "XSy",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 99,
@@ -723,7 +800,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "XSy",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -745,7 +823,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "H",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -5,
@@ -756,7 +835,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "H",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -778,7 +858,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "FRpVZ90dgG",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -43,
@@ -789,7 +870,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "FRpVZ90dgG",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -811,7 +893,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "H39kYJ",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -82,
@@ -822,7 +905,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "H39kYJ",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -844,7 +928,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "UxTJgEmBLpFVkvc",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 39,
@@ -855,7 +940,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "UxTJgEmBLpFVkvc",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -877,7 +963,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "uRCbZUCDeG7VXR",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 52,
@@ -888,7 +975,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "uRCbZUCDeG7VXR",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -910,7 +998,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Fo7NG",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 7,
@@ -921,7 +1010,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Fo7NG",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -943,7 +1033,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Ttduz",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -29,
@@ -954,7 +1045,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Ttduz",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -976,7 +1068,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "L2SHWf1",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -49,
@@ -987,7 +1080,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "L2SHWf1",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1009,7 +1103,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "dtdchY4x",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -22,
@@ -1020,7 +1115,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "dtdchY4x",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1042,7 +1138,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "L oo6D7EzihVEe",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 69,
@@ -1053,7 +1150,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "L oo6D7EzihVEe",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1075,7 +1173,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "kGaLo4Pl",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 57,
@@ -1086,7 +1185,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "kGaLo4Pl",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1108,7 +1208,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "PVXyqAUiX95c",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 64,
@@ -1119,7 +1220,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "PVXyqAUiX95c",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1141,7 +1243,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "I_jS5C7SoZPj",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 27,
@@ -1152,7 +1255,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "I_jS5C7SoZPj",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1174,7 +1278,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "DvLeeUCj6e0W  Oj",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -20,
@@ -1185,7 +1290,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "DvLeeUCj6e0W  Oj",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1207,7 +1313,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "b",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -52,
@@ -1218,7 +1325,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "b",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1240,7 +1348,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "YjgBagU",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -54,
@@ -1251,7 +1360,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "YjgBagU",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1273,7 +1383,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "r2mneHCZCttLwi",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -60,
@@ -1284,7 +1395,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "r2mneHCZCttLwi",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1306,7 +1418,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Q2FhizLUUX2v",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -25,
@@ -1317,7 +1430,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Q2FhizLUUX2v",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1339,7 +1453,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "c4Wq",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 55,
@@ -1350,7 +1465,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "c4Wq",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1372,7 +1488,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "XpNR",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 87,
@@ -1383,7 +1500,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "XpNR",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1405,7 +1523,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "JZ",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -57,
@@ -1416,7 +1535,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "JZ",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1438,7 +1558,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "lPqAtmD4cIRD4O",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -40,
@@ -1449,7 +1570,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "lPqAtmD4cIRD4O",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1471,7 +1593,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "9R",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -5,
@@ -1482,7 +1605,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "9R",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1504,7 +1628,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "d9fzql5",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 10,
@@ -1515,7 +1640,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "d9fzql5",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1537,7 +1663,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "e6kpgWkt2",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -59,
@@ -1548,7 +1675,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "e6kpgWkt2",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1570,7 +1698,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "K0",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -53,
@@ -1581,7 +1710,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "K0",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1603,7 +1733,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "5jwsWV",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 53,
@@ -1614,7 +1745,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "5jwsWV",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1636,7 +1768,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "8EcMiiebPtOE",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -85,
@@ -1647,7 +1780,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "8EcMiiebPtOE",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1669,7 +1803,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "v0",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -23,
@@ -1680,7 +1815,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "v0",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1702,7 +1838,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "xM",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -2,
@@ -1713,7 +1850,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "xM",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1735,7 +1873,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -62,
@@ -1746,7 +1885,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1768,7 +1908,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "MiQAM1TYEtQZ7l",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 93,
@@ -1779,7 +1920,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "MiQAM1TYEtQZ7l",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1801,7 +1943,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "j9ec8O",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -42,
@@ -1812,7 +1955,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "j9ec8O",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1834,7 +1978,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "p1VmQli",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 59,
@@ -1845,7 +1990,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "p1VmQli",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1867,7 +2013,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "xD7RUX9t",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 85,
@@ -1878,7 +2025,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "xD7RUX9t",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1900,7 +2048,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "9A84Jy yzeHvW6",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 56,
@@ -1911,7 +2060,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "9A84Jy yzeHvW6",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1933,7 +2083,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "AFkgpfW2z",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -49,
@@ -1944,7 +2095,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "AFkgpfW2z",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1966,7 +2118,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Qo5S_Dz",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 91,
@@ -1977,7 +2130,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Qo5S_Dz",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -1999,7 +2153,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "g0XEHkltFkhdd",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -3,
@@ -2010,7 +2165,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "g0XEHkltFkhdd",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2032,7 +2188,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "ihZj85PDlPjWYX",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 9,
@@ -2043,7 +2200,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "ihZj85PDlPjWYX",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2065,7 +2223,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "I joY7kAxI",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -41,
@@ -2076,7 +2235,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "I joY7kAxI",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2098,7 +2258,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "1h3W6Blt_Jv",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -34,
@@ -2109,7 +2270,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "1h3W6Blt_Jv",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2131,7 +2293,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -53,
@@ -2142,7 +2305,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2164,7 +2328,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "e7cx XbIwno9",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 11,
@@ -2175,7 +2340,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "e7cx XbIwno9",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2197,7 +2363,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "H",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 53,
@@ -2208,7 +2375,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "H",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2230,7 +2398,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "vacA97ZsMoo3El1",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 26,
@@ -2241,7 +2410,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "vacA97ZsMoo3El1",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2263,7 +2433,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "iy0Swgbd",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -34,
@@ -2274,7 +2445,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "iy0Swgbd",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2296,7 +2468,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "s",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -28,
@@ -2307,7 +2480,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "s",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2329,7 +2503,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Ow vE9XgRUIHnL",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 26,
@@ -2340,7 +2515,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Ow vE9XgRUIHnL",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2362,7 +2538,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "3M15dXknO8vEEJ",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -19,
@@ -2373,7 +2550,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "3M15dXknO8vEEJ",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2395,7 +2573,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "FJbJkNrt",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 19,
@@ -2406,7 +2585,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "FJbJkNrt",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2428,7 +2608,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "JuLqSLDX",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 92,
@@ -2439,7 +2620,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "JuLqSLDX",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2461,7 +2643,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "3b H0afQy",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 5,
@@ -2472,7 +2655,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "3b H0afQy",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2494,7 +2678,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "rIqZY",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 3,
@@ -2505,7 +2690,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "rIqZY",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2527,7 +2713,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "1ZFTRSMcNgw7",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -54,
@@ -2538,7 +2725,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "1ZFTRSMcNgw7",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2560,7 +2748,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "lIfCstCI4",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -67,
@@ -2571,7 +2760,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "lIfCstCI4",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2593,7 +2783,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "vy",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -62,
@@ -2604,7 +2795,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "vy",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2626,7 +2818,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "VZufpxh",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -89,
@@ -2637,7 +2830,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "VZufpxh",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2659,7 +2853,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "0ZUCoI3VOW",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -41,
@@ -2670,7 +2865,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "0ZUCoI3VOW",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2692,7 +2888,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "AH6rPqg",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -76,
@@ -2703,7 +2900,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "AH6rPqg",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2725,7 +2923,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "JL8CIDU",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -70,
@@ -2736,7 +2935,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "JL8CIDU",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2758,7 +2958,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "m",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -23,
@@ -2769,7 +2970,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "m",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2791,7 +2993,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "58fj7lEGG9g",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 35,
@@ -2802,7 +3005,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "58fj7lEGG9g",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2824,7 +3028,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "U N4PEGVztmgL2n",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 98,
@@ -2835,7 +3040,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "U N4PEGVztmgL2n",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2857,7 +3063,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "u8x8GUX8ApIAnmE",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -2,
@@ -2868,7 +3075,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "u8x8GUX8ApIAnmE",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2890,7 +3098,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "xpHd0Jb",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -72,
@@ -2901,7 +3110,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "xpHd0Jb",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2923,7 +3133,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "u5SXbSL0E0F",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -14,
@@ -2934,7 +3145,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "u5SXbSL0E0F",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2956,7 +3168,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "s_",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -54,
@@ -2967,7 +3180,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "s_",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -2989,7 +3203,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -33,
@@ -3000,7 +3215,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3022,7 +3238,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "k",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 87,
@@ -3033,7 +3250,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "k",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3055,7 +3273,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "907ARXiPKG",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -45,
@@ -3066,7 +3285,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "907ARXiPKG",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3088,7 +3308,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "5NhTutoE7",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -75,
@@ -3099,7 +3320,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "5NhTutoE7",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3121,7 +3343,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "B0G8j3vo AxVJk",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 75,
@@ -3132,7 +3355,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "B0G8j3vo AxVJk",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3154,7 +3378,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "ZOnz1R",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 19,
@@ -3165,7 +3390,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "ZOnz1R",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3187,7 +3413,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "9EJ1dAUM9AlHor",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 25,
@@ -3198,7 +3425,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "9EJ1dAUM9AlHor",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3220,7 +3448,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "V84Y",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -49,
@@ -3231,7 +3460,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "V84Y",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3253,7 +3483,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "yPB4",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -15,
@@ -3264,7 +3495,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "yPB4",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3286,7 +3518,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "6 NCX",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -55,
@@ -3297,7 +3530,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "6 NCX",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3319,7 +3553,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "xyt7_f6qF47hQ5xW",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -73,
@@ -3330,7 +3565,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "xyt7_f6qF47hQ5xW",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3352,7 +3588,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "dzt",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -8,
@@ -3363,7 +3600,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "dzt",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3385,7 +3623,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "NPFBKkYEDO",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 89,
@@ -3396,7 +3635,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "NPFBKkYEDO",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3418,7 +3658,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "LA0eMyqIT",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -82,
@@ -3429,7 +3670,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "LA0eMyqIT",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3451,7 +3693,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "IXUPqCfIn0d3RcS",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 56,
@@ -3462,7 +3705,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "IXUPqCfIn0d3RcS",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3484,7 +3728,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -58,
@@ -3495,7 +3740,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3517,7 +3763,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "XI_3F dY6iBEs",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 64,
@@ -3528,7 +3775,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "XI_3F dY6iBEs",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3550,7 +3798,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "eYse_JbCgfkrH6",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -25,
@@ -3561,7 +3810,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "eYse_JbCgfkrH6",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3583,7 +3833,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "HIhKgLpiGnem65RE",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -62,
@@ -3594,7 +3845,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "HIhKgLpiGnem65RE",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3616,7 +3868,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Btv2eq7f",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -27,
@@ -3627,7 +3880,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Btv2eq7f",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3649,7 +3903,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "r2XsnEfdK",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -93,
@@ -3660,7 +3915,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "r2XsnEfdK",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3682,7 +3938,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "o",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 70,
@@ -3693,7 +3950,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "o",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3715,7 +3973,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "_yjpYvJecZZWD",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -74,
@@ -3726,7 +3985,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "_yjpYvJecZZWD",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3748,7 +4008,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 92,
@@ -3759,7 +4020,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3781,7 +4043,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "WfOiFJg9kAml",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -24,
@@ -3792,7 +4055,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "WfOiFJg9kAml",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3814,7 +4078,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "H43GvI uqyBdyNcI",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -15,
@@ -3825,7 +4090,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "H43GvI uqyBdyNcI",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3847,7 +4113,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "P2rl HyNmJlL",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 82,
@@ -3858,7 +4125,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "P2rl HyNmJlL",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3880,7 +4148,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "ZCzSBzT4V4jNPKD",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 10,
@@ -3891,7 +4160,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "ZCzSBzT4V4jNPKD",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3913,7 +4183,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "DP_dFn92no",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 11,
@@ -3924,7 +4195,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "DP_dFn92no",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3946,7 +4218,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "4EV",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -35,
@@ -3957,7 +4230,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "4EV",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -3979,7 +4253,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -67,
@@ -3990,7 +4265,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -4012,7 +4288,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "1Nv8nXqB7PVWcyH",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -80,
@@ -4023,7 +4300,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "1Nv8nXqB7PVWcyH",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -4045,7 +4323,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "u",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -83,
@@ -4056,7 +4335,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "u",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -4078,7 +4358,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "_L",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -51,
@@ -4089,7 +4370,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "_L",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -4111,7 +4393,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "IminE",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 65,
@@ -4122,7 +4405,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "IminE",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -4144,7 +4428,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -50,
@@ -4155,7 +4440,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -4177,7 +4463,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "jvudPEZOMN",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 18,
@@ -4188,7 +4475,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "jvudPEZOMN",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -4210,7 +4498,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "ld",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -3,
@@ -4221,7 +4510,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "ld",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -4243,7 +4533,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Wbz78QWUHf",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 83,
@@ -4254,7 +4545,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Wbz78QWUHf",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -4276,7 +4568,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "xESdBp18OZwM",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -21,
@@ -4287,7 +4580,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "xESdBp18OZwM",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -4309,7 +4603,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "rxA6K5nWBQUwZT",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 68,
@@ -4320,7 +4615,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "rxA6K5nWBQUwZT",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -4342,7 +4638,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "RdxkHDQbBVMgU",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 87,
@@ -4353,7 +4650,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "RdxkHDQbBVMgU",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -4375,7 +4673,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Hb",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": 89,
@@ -4386,7 +4685,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "Hb",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -4408,7 +4708,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "eQUhgb1MJuKKNMGv",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -76,
@@ -4419,7 +4720,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "eQUhgb1MJuKKNMGv",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -4441,7 +4743,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "tnq8mprfvos2rgU",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -56,
@@ -4452,7 +4755,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "tnq8mprfvos2rgU",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -4474,7 +4778,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "7ikm",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -47,
@@ -4485,7 +4790,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "7ikm",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -4507,7 +4813,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "7fTwJYTSnHyfAN",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -22,
@@ -4518,7 +4825,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "7fTwJYTSnHyfAN",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -4540,7 +4848,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": " ",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -33,
@@ -4551,7 +4860,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": " ",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
@@ -4573,7 +4883,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "o3z92mc",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "actual": {
         "integer_variable": -51,
@@ -4584,7 +4895,8 @@
         "initial_dynamic_type": "int",
         "variable_with_changed_type": "o3z92mc",
         "rebound_type": "str",
-        "type_changed": true
+        "type_changed": true,
+        "siblings_preserved": true
       },
       "passed": true,
       "error": null
