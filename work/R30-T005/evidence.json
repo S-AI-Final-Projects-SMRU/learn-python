@@ -1,0 +1,401 @@
+{
+  "task_id": "R30-T005",
+  "timestamp_utc": "2026-12-08T05:00:57.189983+00:00",
+  "overall_passed": true,
+  "tool_versions": {
+    "python3_version": "3.15.2",
+    "python3_executable": "/opt/homebrew/opt/python@3.15/bin/python3.15",
+    "pytest_python_version": "3.14.7",
+    "pytest_python_executable": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+    "pytest_bin_on_path": "/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest",
+    "pytest_pkg_version": "9.2.0",
+    "py_pkg_version": null,
+    "pytest_execution_mode": "direct",
+    "pytest_version_output": "pytest 9.2.0",
+    "flake8_executable": null,
+    "pylint_executable": null
+  },
+  "baseline_contract": {
+    "target_file": "src/standard_libraries/test_glob.py",
+    "baseline_symbol": "test_glob() [near line 11]",
+    "updated_symbol": "test_glob(glob_fn=None)",
+    "public_inputs_and_defaults": "Baseline `test_glob()` accepted zero parameters `()` and hardcoded the relative wildcard pattern `'src/standard_libraries/glob_files/*.txt'`. Updated `test_glob(glob_fn=None)` preserves zero-argument callers via default `glob_fn=None` while allowing explicit dependency injection of a `glob`-compatible callable.",
+    "return_values": "`test_glob(...)` returns `None` once the sorted glob assertion passes and raises `AssertionError` on mismatch. Underlying `glob.glob(pattern)` returns `list[str]` of matched pathnames in filesystem entry order, normalized via `sorted(...)`.",
+    "mutation_behavior": "Does not mutate module globals, caller arguments, or disk files. However, baseline `test_glob()` is NOT pure because its result depends on mutable external filesystem directory state and current working directory (`os.getcwd()`).",
+    "observable_dependencies": "1) Standard library `glob` module (`glob.glob`); 2) OS filesystem directory traversal/stat I/O (`os.scandir`, `os.listdir`, `os.stat`, `os.lstat`) and process working directory (`os.getcwd()`) for the relative path `'src/standard_libraries/glob_files/*.txt'`. No network access, no real user account, no GUI interaction, no wall-clock time, and no randomness."
+  },
+  "pytest_run": {
+    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m pytest -v -p no:cacheprovider --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmp2x2hesky/junit.xml src/standard_libraries/test_glob.py",
+    "command_argv": [
+      "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+      "-m",
+      "pytest",
+      "-v",
+      "-p",
+      "no:cacheprovider",
+      "--junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmp2x2hesky/junit.xml",
+      "src/standard_libraries/test_glob.py"
+    ],
+    "cwd": "/Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python",
+    "returncode": 0,
+    "test_count": 5,
+    "nonzero_test_count": true,
+    "target_test_executed": true,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "classname": "src.standard_libraries.test_glob",
+        "name": "test_glob",
+        "status": "passed",
+        "detail": null
+      },
+      {
+        "classname": "src.standard_libraries.test_glob",
+        "name": "test_glob_with_controlled_dependency_and_mock",
+        "status": "passed",
+        "detail": null
+      },
+      {
+        "classname": "src.standard_libraries.test_glob",
+        "name": "test_glob_neighboring_supported_inputs",
+        "status": "passed",
+        "detail": null
+      },
+      {
+        "classname": "src.standard_libraries.test_glob",
+        "name": "test_glob_fresh_isolated_runs_and_input_isolation",
+        "status": "passed",
+        "detail": null
+      },
+      {
+        "classname": "src.standard_libraries.test_glob",
+        "name": "test_glob_isolated_temp_filesystem",
+        "status": "passed",
+        "detail": null
+      }
+    ],
+    "passed": true,
+    "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3\nrootdir: /Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python\nplugins: asyncio-1.5.0, anyio-4.15.1\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 5 items\n\nsrc/standard_libraries/test_glob.py::test_glob PASSED                    [ 20%]\nsrc/standard_libraries/test_glob.py::test_glob_with_controlled_dependency_and_mock PASSED [ 40%]\nsrc/standard_libraries/test_glob.py::test_glob_neighboring_supported_inputs PASSED [ 60%]\nsrc/standard_libraries/test_glob.py::test_glob_fresh_isolated_runs_and_input_isolation PASSED [ 80%]\nsrc/standard_libraries/test_glob.py::test_glob_isolated_temp_filesystem PASSED [100%]\n\n- generated xml file: /var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmp2x2hesky/junit.xml -\n============================== 5 passed in 0.01s ===============================\n",
+    "stderr": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+  },
+  "contract_checks": [
+    {
+      "id": "flake8_line_length",
+      "category": "static_style",
+      "description": "Verify line lengths stay within .flake8 max-line-length=100",
+      "inputs": "src/standard_libraries/test_glob.py",
+      "expected": {
+        "max_allowed_limit": 100,
+        "offending_lines": []
+      },
+      "expected_repr": "{'max_allowed_limit': 100, 'offending_lines': []}",
+      "expected_type": "dict",
+      "actual": {
+        "max_allowed_limit": 100,
+        "offending_lines": []
+      },
+      "actual_repr": "{'max_allowed_limit': 100, 'offending_lines': []}",
+      "actual_type": "dict",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "ast_anchor_contract",
+      "category": "static_ast",
+      "description": "Verify test_glob default parameter and verbatim anchor assertion",
+      "inputs": "src/standard_libraries/test_glob.py",
+      "expected": {
+        "verified": true,
+        "has_default_preserving_callers": true,
+        "has_verbatim_anchor": true,
+        "anchor_assert_found": true
+      },
+      "expected_repr": "{'verified': True, 'has_default_preserving_callers': True, 'has_verbatim_anchor': True, 'anchor_assert_found': True}",
+      "expected_type": "dict",
+      "actual": {
+        "verified": true,
+        "has_default_preserving_callers": true,
+        "has_verbatim_anchor": true,
+        "anchor_assert_found": true
+      },
+      "actual_repr": "{'verified': True, 'has_default_preserving_callers': True, 'has_verbatim_anchor': True, 'anchor_assert_found': True}",
+      "actual_type": "dict",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "isolated_module_import",
+      "category": "isolation",
+      "description": "Import only src/standard_libraries/test_glob.py with zero sibling src imports",
+      "inputs": "spec_from_file_location('src/standard_libraries/test_glob.py')",
+      "expected": [],
+      "expected_repr": "[]",
+      "expected_type": "list",
+      "actual": [],
+      "actual_repr": "[]",
+      "actual_type": "list",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "unmocked_io_guard_active",
+      "category": "mock_guard",
+      "description": "Confirm unmocked test_glob() hits the external I/O guard",
+      "inputs": "test_glob() with real FS blocked and glob.glob unmocked",
+      "expected": true,
+      "expected_repr": "True",
+      "expected_type": "bool",
+      "actual": true,
+      "actual_repr": "True",
+      "actual_type": "bool",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "default_caller_mocked_glob",
+      "category": "mocked_dependency",
+      "description": "Run zero-arg test_glob() with glob.glob mocked and disk I/O blocked",
+      "inputs": "patch.object(glob, 'glob', controlled) -> test_glob()",
+      "expected": [
+        null,
+        [
+          [
+            "src/standard_libraries/glob_files/*.txt",
+            [
+              "src/standard_libraries/glob_files/first_file.txt",
+              "src/standard_libraries/glob_files/second_file.txt"
+            ]
+          ]
+        ]
+      ],
+      "expected_repr": "[None, [('src/standard_libraries/glob_files/*.txt', ('src/standard_libraries/glob_files/first_file.txt', 'src/standard_libraries/glob_files/second_file.txt'))]]",
+      "expected_type": "list",
+      "actual": [
+        null,
+        [
+          [
+            "src/standard_libraries/glob_files/*.txt",
+            [
+              "src/standard_libraries/glob_files/first_file.txt",
+              "src/standard_libraries/glob_files/second_file.txt"
+            ]
+          ]
+        ]
+      ],
+      "actual_repr": "[None, [('src/standard_libraries/glob_files/*.txt', ('src/standard_libraries/glob_files/first_file.txt', 'src/standard_libraries/glob_files/second_file.txt'))]]",
+      "actual_type": "list",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "injected_dependency_reverse_order",
+      "category": "dependency_injection",
+      "description": "Run test_glob(glob_fn=...) with reverse directory order",
+      "inputs": "test_glob(glob_fn=reverse_controlled_glob)",
+      "expected": [
+        null,
+        [
+          [
+            "src/standard_libraries/glob_files/*.txt",
+            [
+              "src/standard_libraries/glob_files/second_file.txt",
+              "src/standard_libraries/glob_files/first_file.txt"
+            ]
+          ]
+        ]
+      ],
+      "expected_repr": "[None, [('src/standard_libraries/glob_files/*.txt', ('src/standard_libraries/glob_files/second_file.txt', 'src/standard_libraries/glob_files/first_file.txt'))]]",
+      "expected_type": "list",
+      "actual": [
+        null,
+        [
+          [
+            "src/standard_libraries/glob_files/*.txt",
+            [
+              "src/standard_libraries/glob_files/second_file.txt",
+              "src/standard_libraries/glob_files/first_file.txt"
+            ]
+          ]
+        ]
+      ],
+      "actual_repr": "[None, [('src/standard_libraries/glob_files/*.txt', ('src/standard_libraries/glob_files/second_file.txt', 'src/standard_libraries/glob_files/first_file.txt'))]]",
+      "actual_type": "list",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "anchor_txt_wildcard",
+      "category": "source_anchor",
+      "description": "Verify controlled glob and independent oracle on src/standard_libraries/glob_files/*.txt",
+      "inputs": "pattern='src/standard_libraries/glob_files/*.txt' under CONTROLLED_STATE",
+      "expected": [
+        "src/standard_libraries/glob_files/first_file.txt",
+        "src/standard_libraries/glob_files/second_file.txt"
+      ],
+      "expected_repr": "['src/standard_libraries/glob_files/first_file.txt', 'src/standard_libraries/glob_files/second_file.txt']",
+      "expected_type": "list",
+      "actual": [
+        "src/standard_libraries/glob_files/first_file.txt",
+        "src/standard_libraries/glob_files/second_file.txt"
+      ],
+      "actual_repr": "['src/standard_libraries/glob_files/first_file.txt', 'src/standard_libraries/glob_files/second_file.txt']",
+      "actual_type": "list",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "neighbor_first_prefix",
+      "category": "derived_neighbor",
+      "description": "Verify controlled glob and independent oracle on src/standard_libraries/glob_files/first_*.txt",
+      "inputs": "pattern='src/standard_libraries/glob_files/first_*.txt' under CONTROLLED_STATE",
+      "expected": [
+        "src/standard_libraries/glob_files/first_file.txt"
+      ],
+      "expected_repr": "['src/standard_libraries/glob_files/first_file.txt']",
+      "expected_type": "list",
+      "actual": [
+        "src/standard_libraries/glob_files/first_file.txt"
+      ],
+      "actual_repr": "['src/standard_libraries/glob_files/first_file.txt']",
+      "actual_type": "list",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "neighbor_second_prefix",
+      "category": "derived_neighbor",
+      "description": "Verify controlled glob and independent oracle on src/standard_libraries/glob_files/second_*.txt",
+      "inputs": "pattern='src/standard_libraries/glob_files/second_*.txt' under CONTROLLED_STATE",
+      "expected": [
+        "src/standard_libraries/glob_files/second_file.txt"
+      ],
+      "expected_repr": "['src/standard_libraries/glob_files/second_file.txt']",
+      "expected_type": "list",
+      "actual": [
+        "src/standard_libraries/glob_files/second_file.txt"
+      ],
+      "actual_repr": "['src/standard_libraries/glob_files/second_file.txt']",
+      "actual_type": "list",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "neighbor_single_char_qmark",
+      "category": "derived_neighbor",
+      "description": "Verify controlled glob and independent oracle on src/standard_libraries/glob_files/?????_file.txt",
+      "inputs": "pattern='src/standard_libraries/glob_files/?????_file.txt' under CONTROLLED_STATE",
+      "expected": [
+        "src/standard_libraries/glob_files/first_file.txt"
+      ],
+      "expected_repr": "['src/standard_libraries/glob_files/first_file.txt']",
+      "expected_type": "list",
+      "actual": [
+        "src/standard_libraries/glob_files/first_file.txt"
+      ],
+      "actual_repr": "['src/standard_libraries/glob_files/first_file.txt']",
+      "actual_type": "list",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "neighbor_nonmatching_py_ext",
+      "category": "derived_neighbor",
+      "description": "Verify controlled glob and independent oracle on src/standard_libraries/glob_files/*.py",
+      "inputs": "pattern='src/standard_libraries/glob_files/*.py' under CONTROLLED_STATE",
+      "expected": [],
+      "expected_repr": "[]",
+      "expected_type": "list",
+      "actual": [],
+      "actual_repr": "[]",
+      "actual_type": "list",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "neighbor_matching_md_ext",
+      "category": "derived_neighbor",
+      "description": "Verify controlled glob and independent oracle on src/standard_libraries/glob_files/*.md",
+      "inputs": "pattern='src/standard_libraries/glob_files/*.md' under CONTROLLED_STATE",
+      "expected": [
+        "src/standard_libraries/glob_files/notes.md"
+      ],
+      "expected_repr": "['src/standard_libraries/glob_files/notes.md']",
+      "expected_type": "list",
+      "actual": [
+        "src/standard_libraries/glob_files/notes.md"
+      ],
+      "actual_repr": "['src/standard_libraries/glob_files/notes.md']",
+      "actual_type": "list",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "fresh_twice_and_post_neighbor_isolation",
+      "category": "repeatability_isolation",
+      "description": "Run anchor twice in fresh isolated states and once after another valid input",
+      "inputs": "fresh_one -> fresh_two -> first_*.txt + mutation -> anchor",
+      "expected": [
+        null,
+        [
+          "src/standard_libraries/glob_files/first_file.txt",
+          "src/standard_libraries/glob_files/second_file.txt"
+        ],
+        null,
+        [
+          "src/standard_libraries/glob_files/first_file.txt",
+          "src/standard_libraries/glob_files/second_file.txt"
+        ],
+        [
+          "src/standard_libraries/glob_files/first_file.txt"
+        ],
+        null,
+        [
+          "src/standard_libraries/glob_files/first_file.txt",
+          "src/standard_libraries/glob_files/second_file.txt"
+        ]
+      ],
+      "expected_repr": "[None, ['src/standard_libraries/glob_files/first_file.txt', 'src/standard_libraries/glob_files/second_file.txt'], None, ['src/standard_libraries/glob_files/first_file.txt', 'src/standard_libraries/glob_files/second_file.txt'], ['src/standard_libraries/glob_files/first_file.txt'], None, ['src/standard_libraries/glob_files/first_file.txt', 'src/standard_libraries/glob_files/second_file.txt']]",
+      "expected_type": "list",
+      "actual": [
+        null,
+        [
+          "src/standard_libraries/glob_files/first_file.txt",
+          "src/standard_libraries/glob_files/second_file.txt"
+        ],
+        null,
+        [
+          "src/standard_libraries/glob_files/first_file.txt",
+          "src/standard_libraries/glob_files/second_file.txt"
+        ],
+        [
+          "src/standard_libraries/glob_files/first_file.txt"
+        ],
+        null,
+        [
+          "src/standard_libraries/glob_files/first_file.txt",
+          "src/standard_libraries/glob_files/second_file.txt"
+        ]
+      ],
+      "actual_repr": "[None, ['src/standard_libraries/glob_files/first_file.txt', 'src/standard_libraries/glob_files/second_file.txt'], None, ['src/standard_libraries/glob_files/first_file.txt', 'src/standard_libraries/glob_files/second_file.txt'], ['src/standard_libraries/glob_files/first_file.txt'], None, ['src/standard_libraries/glob_files/first_file.txt', 'src/standard_libraries/glob_files/second_file.txt']]",
+      "actual_type": "list",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "module_self_tests_under_mocked_io",
+      "category": "module_tests_mocked_io",
+      "description": "Invoke target module's controlled/mocked test functions with external I/O blocked",
+      "inputs": "test_glob_*() inside block_external_io()",
+      "expected": true,
+      "expected_repr": "True",
+      "expected_type": "bool",
+      "actual": true,
+      "actual_repr": "True",
+      "actual_type": "bool",
+      "passed": true,
+      "error": null
+    }
+  ]
+}
