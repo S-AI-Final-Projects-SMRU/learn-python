@@ -1,0 +1,915 @@
+{
+  "task_id": "R30-T007",
+  "timestamp_utc": "2026-12-09T06:19:23.032761+00:00",
+  "overall_verdict": "PASS",
+  "tool_versions": {
+    "runner_python_version": "3.15.2",
+    "runner_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3.15",
+    "target_python_executable": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+    "target_python_version": "3.14.7",
+    "pytest_bin": "/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest",
+    "pytest_pkg_version": "9.2.0",
+    "pytest_version_output": "pytest 9.2.0",
+    "py_pkg_version": null,
+    "flake8_installed": false,
+    "pylint_installed": false,
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "git_branch": "R30-T007",
+    "git_head": "b35ee57"
+  },
+  "baseline_contract": {
+    "target_file": "src/operators/test_bitwise.py",
+    "target_symbol": "test_bitwise_operators() [near line 9]",
+    "public_inputs": "Zero-parameter test function `()`. Internally uses integer anchor literals `5` (`0b0101`) and `3` (`0b0011`) for `&`, `|`, `^`/`^=`, unary `5` for `~`, and `(5, 1)` / `(5, 2)` for `>>` and `<<`.",
+    "result": "Returns `None` after asserting all 8 bitwise checks (`5 & 3 == 1`, `5 | 3 == 7`, `~5 == -6`, `5 ^ 3 == 6`, `5 >> 1 == 2`, `5 >> 2 == 1`, `5 << 1 == 10`, `5 << 2 == 20`); raises `AssertionError` on any mismatch.",
+    "mutation_behavior": "No module-global or external mutation. Inside the local frame, `number` is bound to `5` (`0b0101`) and then decisively rebound via `number ^= 3` to `6` (`0b0110`), which persists through the remaining shift checks until `test_bitwise_operators()` returns `None`.",
+    "external_dependencies": "None. Zero imports in baseline; uses only built-in integer bitwise operators and `assert` with no file, network, clock, randomness, or stdin/stdout I/O."
+  },
+  "native_pytest": {
+    "mode": "direct",
+    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m pytest -v --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpxz8edomv/junit.xml src/operators/test_bitwise.py",
+    "exit_code": 0,
+    "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3\ncachedir: .pytest_cache\nrootdir: /Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python\nplugins: asyncio-1.5.0, anyio-4.15.1\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 1 item\n\nsrc/operators/test_bitwise.py::test_bitwise_operators PASSED             [100%]\n\n- generated xml file: /var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpxz8edomv/junit.xml -\n============================== 1 passed in 0.00s ===============================\n",
+    "stderr": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n",
+    "summary": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "classname": "src.operators.test_bitwise",
+          "name": "test_bitwise_operators",
+          "status": "passed",
+          "detail": null
+        }
+      ]
+    }
+  },
+  "doctest_pytest": {
+    "mode": "direct",
+    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m pytest -v --doctest-modules --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpib7u5hxn/junit.xml src/operators/test_bitwise.py",
+    "exit_code": 0,
+    "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3\ncachedir: .pytest_cache\nrootdir: /Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python\nplugins: asyncio-1.5.0, anyio-4.15.1\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 2 items\n\nsrc/operators/test_bitwise.py::test_bitwise.test_bitwise_operators PASSED [ 50%]\nsrc/operators/test_bitwise.py::test_bitwise_operators PASSED             [100%]\n\n- generated xml file: /var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpib7u5hxn/junit.xml -\n============================== 2 passed in 0.01s ===============================\n",
+    "stderr": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n",
+    "summary": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "classname": "src.operators.test_bitwise",
+          "name": "test_bitwise.test_bitwise_operators",
+          "status": "passed",
+          "detail": null
+        },
+        {
+          "classname": "src.operators.test_bitwise",
+          "name": "test_bitwise_operators",
+          "status": "passed",
+          "detail": null
+        }
+      ]
+    }
+  },
+  "trace_comparison": {
+    "matched": true,
+    "return_value": "None",
+    "steps": [
+      {
+        "statement": "assert 5 & 3 == 1  # 0b0001",
+        "expected_locals": {},
+        "actual_statement": "assert 5 & 3 == 1  # 0b0001",
+        "actual_locals": {}
+      },
+      {
+        "statement": "assert 5 | 3 == 7  # 0b0111",
+        "expected_locals": {},
+        "actual_statement": "assert 5 | 3 == 7  # 0b0111",
+        "actual_locals": {}
+      },
+      {
+        "statement": "assert ~5 == -6",
+        "expected_locals": {},
+        "actual_statement": "assert ~5 == -6",
+        "actual_locals": {}
+      },
+      {
+        "statement": "number = 5  # 0b0101",
+        "expected_locals": {},
+        "actual_statement": "number = 5  # 0b0101",
+        "actual_locals": {}
+      },
+      {
+        "statement": "number ^= 3  # 0b0011",
+        "expected_locals": {
+          "number": 5
+        },
+        "actual_statement": "number ^= 3  # 0b0011",
+        "actual_locals": {
+          "number": 5
+        }
+      },
+      {
+        "statement": "assert 5 ^ 3 == 6  # 0b0110",
+        "expected_locals": {
+          "number": 6
+        },
+        "actual_statement": "assert 5 ^ 3 == 6  # 0b0110",
+        "actual_locals": {
+          "number": 6
+        }
+      },
+      {
+        "statement": "assert 5 >> 1 == 2  # 0b0010",
+        "expected_locals": {
+          "number": 6
+        },
+        "actual_statement": "assert 5 >> 1 == 2  # 0b0010",
+        "actual_locals": {
+          "number": 6
+        }
+      },
+      {
+        "statement": "assert 5 >> 2 == 1  # 0b0001",
+        "expected_locals": {
+          "number": 6
+        },
+        "actual_statement": "assert 5 >> 2 == 1  # 0b0001",
+        "actual_locals": {
+          "number": 6
+        }
+      },
+      {
+        "statement": "assert 5 << 1 == 10  # 0b1010",
+        "expected_locals": {
+          "number": 6
+        },
+        "actual_statement": "assert 5 << 1 == 10  # 0b1010",
+        "actual_locals": {
+          "number": 6
+        }
+      },
+      {
+        "statement": "assert 5 << 2 == 20  # 0b10100",
+        "expected_locals": {
+          "number": 6
+        },
+        "actual_statement": "assert 5 << 2 == 20  # 0b10100",
+        "actual_locals": {
+          "number": 6
+        }
+      },
+      {
+        "statement": "return:assert 5 << 2 == 20  # 0b10100",
+        "expected_locals": {
+          "number": 6
+        },
+        "actual_statement": "return:assert 5 << 2 == 20  # 0b10100",
+        "actual_locals": {
+          "number": 6
+        }
+      }
+    ]
+  },
+  "doctest_verification": {
+    "attempted": 10,
+    "failed": 0,
+    "displayed_outputs": [
+      {
+        "source": "(f'{lhs:#06b}', f'{rhs:#06b}')",
+        "expected_output": "('0b0101', '0b0011')\n",
+        "actual_output": "('0b0101', '0b0011')\n"
+      },
+      {
+        "source": "(lhs & rhs, f'{lhs & rhs:#06b}', lhs | rhs, f'{lhs | rhs:#06b}', ~lhs)",
+        "expected_output": "(1, '0b0001', 7, '0b0111', -6)\n",
+        "actual_output": "(1, '0b0001', 7, '0b0111', -6)\n"
+      },
+      {
+        "source": "(number, f'{number:#06b}')",
+        "expected_output": "(6, '0b0110')\n",
+        "actual_output": "(6, '0b0110')\n"
+      },
+      {
+        "source": "(neighbor & rhs, f'{neighbor & rhs:#06b}', neighbor | rhs, ~neighbor)",
+        "expected_output": "(2, '0b0010', 7, -7)\n",
+        "actual_output": "(2, '0b0010', 7, -7)\n"
+      },
+      {
+        "source": "repr(test_bitwise_operators())",
+        "expected_output": "'None'\n",
+        "actual_output": "'None'\n"
+      }
+    ]
+  },
+  "summary": {
+    "total": 70,
+    "passed": 70,
+    "failed": 0
+  },
+  "failures": [],
+  "checks": [
+    {
+      "id": "native_pytest_focused",
+      "category": "native_pytest",
+      "inputs": "src/operators/test_bitwise.py",
+      "expected": "{'exit_code': 0, 'tests': 1, 'failures': 0, 'errors': 0, 'skipped': 0}",
+      "actual": "{'exit_code': 0, 'tests': 1, 'failures': 0, 'errors': 0, 'skipped': 0}",
+      "expected_type": "dict",
+      "actual_type": "dict",
+      "passed": true
+    },
+    {
+      "id": "native_pytest_doctest_modules",
+      "category": "native_pytest",
+      "inputs": "--doctest-modules src/operators/test_bitwise.py",
+      "expected": "{'exit_code': 0, 'tests': 2, 'failures': 0, 'errors': 0, 'skipped': 0}",
+      "actual": "{'exit_code': 0, 'tests': 2, 'failures': 0, 'errors': 0, 'skipped': 0}",
+      "expected_type": "dict",
+      "actual_type": "dict",
+      "passed": true
+    },
+    {
+      "id": "flake8_style_contract",
+      "category": "static_style",
+      "inputs": "src/operators/test_bitwise.py",
+      "expected": "{'max_line_length': 100, 'offending_lines': [], 'trailing_whitespace_lines': [], 'ends_with_single_newline': True}",
+      "actual": "{'max_line_length': 100, 'offending_lines': [], 'trailing_whitespace_lines': [], 'ends_with_single_newline': True}",
+      "expected_type": "dict",
+      "actual_type": "dict",
+      "passed": true
+    },
+    {
+      "id": "ast_and_doc_contract",
+      "category": "static_ast",
+      "inputs": "src/operators/test_bitwise.py",
+      "expected": "True",
+      "actual": "True",
+      "expected_type": "bool",
+      "actual_type": "bool",
+      "passed": true
+    },
+    {
+      "id": "isolated_module_import",
+      "category": "isolation",
+      "inputs": "src.operators.test_bitwise",
+      "expected": "True",
+      "actual": "True",
+      "expected_type": "bool",
+      "actual_type": "bool",
+      "passed": true
+    },
+    {
+      "id": "external_io_mock_guard",
+      "category": "mock_guard",
+      "inputs": "builtins.open inside block_external_io()",
+      "expected": "True",
+      "actual": "True",
+      "expected_type": "bool",
+      "actual_type": "bool",
+      "passed": true
+    },
+    {
+      "id": "target_repeatability_mocked_io",
+      "category": "repeatability",
+      "inputs": "test_bitwise_operators() x2",
+      "expected": "[None, None]",
+      "actual": "[None, None]",
+      "expected_type": "list",
+      "actual_type": "list",
+      "passed": true
+    },
+    {
+      "id": "hand_vs_traced_execution",
+      "category": "execution_trace",
+      "inputs": "sys.settrace(test_bitwise_operators)",
+      "expected": "True",
+      "actual": "True",
+      "expected_type": "bool",
+      "actual_type": "bool",
+      "passed": true
+    },
+    {
+      "id": "doctest_examples_strict_mocked_io",
+      "category": "documentation_example",
+      "inputs": "compile/exec doctest examples inside block_external_io()",
+      "expected": "5",
+      "actual": "5",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "anchor_and_5_3",
+      "category": "source_anchor",
+      "inputs": "5 & 3",
+      "expected": "1",
+      "actual": "1",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "anchor_and_5_3_oracle",
+      "category": "source_anchor_oracle",
+      "inputs": "5 & 3",
+      "expected": "1",
+      "actual": "1",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "anchor_or_5_3",
+      "category": "source_anchor",
+      "inputs": "5 | 3",
+      "expected": "7",
+      "actual": "7",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "anchor_or_5_3_oracle",
+      "category": "source_anchor_oracle",
+      "inputs": "5 | 3",
+      "expected": "7",
+      "actual": "7",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "anchor_not_5",
+      "category": "source_anchor",
+      "inputs": "~5",
+      "expected": "-6",
+      "actual": "-6",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "anchor_not_5_oracle",
+      "category": "source_anchor_oracle",
+      "inputs": "~5",
+      "expected": "-6",
+      "actual": "-6",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "source_xor_5_3",
+      "category": "source_assertion",
+      "inputs": "5 ^ 3",
+      "expected": "6",
+      "actual": "6",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "source_xor_5_3_oracle",
+      "category": "source_assertion_oracle",
+      "inputs": "5 ^ 3",
+      "expected": "6",
+      "actual": "6",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "source_rshift_5_1",
+      "category": "source_assertion",
+      "inputs": "5 >> 1",
+      "expected": "2",
+      "actual": "2",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "source_rshift_5_1_oracle",
+      "category": "source_assertion_oracle",
+      "inputs": "5 >> 1",
+      "expected": "2",
+      "actual": "2",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "source_rshift_5_2",
+      "category": "source_assertion",
+      "inputs": "5 >> 2",
+      "expected": "1",
+      "actual": "1",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "source_rshift_5_2_oracle",
+      "category": "source_assertion_oracle",
+      "inputs": "5 >> 2",
+      "expected": "1",
+      "actual": "1",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "source_lshift_5_1",
+      "category": "source_assertion",
+      "inputs": "5 << 1",
+      "expected": "10",
+      "actual": "10",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "source_lshift_5_1_oracle",
+      "category": "source_assertion_oracle",
+      "inputs": "5 << 1",
+      "expected": "10",
+      "actual": "10",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "source_lshift_5_2",
+      "category": "source_assertion",
+      "inputs": "5 << 2",
+      "expected": "20",
+      "actual": "20",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "source_lshift_5_2_oracle",
+      "category": "source_assertion_oracle",
+      "inputs": "5 << 2",
+      "expected": "20",
+      "actual": "20",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neighbor_and_6_3",
+      "category": "derived_neighbor",
+      "inputs": "6 & 3",
+      "expected": "2",
+      "actual": "2",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neighbor_and_6_3_oracle",
+      "category": "derived_neighbor_oracle",
+      "inputs": "6 & 3",
+      "expected": "2",
+      "actual": "2",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neighbor_or_6_3",
+      "category": "derived_neighbor",
+      "inputs": "6 | 3",
+      "expected": "7",
+      "actual": "7",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neighbor_or_6_3_oracle",
+      "category": "derived_neighbor_oracle",
+      "inputs": "6 | 3",
+      "expected": "7",
+      "actual": "7",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neighbor_not_6",
+      "category": "derived_neighbor",
+      "inputs": "~6",
+      "expected": "-7",
+      "actual": "-7",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neighbor_not_6_oracle",
+      "category": "derived_neighbor_oracle",
+      "inputs": "~6",
+      "expected": "-7",
+      "actual": "-7",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neighbor_xor_6_3",
+      "category": "derived_neighbor",
+      "inputs": "6 ^ 3",
+      "expected": "5",
+      "actual": "5",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neighbor_xor_6_3_oracle",
+      "category": "derived_neighbor_oracle",
+      "inputs": "6 ^ 3",
+      "expected": "5",
+      "actual": "5",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neighbor_rshift_6_1",
+      "category": "derived_neighbor",
+      "inputs": "6 >> 1",
+      "expected": "3",
+      "actual": "3",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neighbor_rshift_6_1_oracle",
+      "category": "derived_neighbor_oracle",
+      "inputs": "6 >> 1",
+      "expected": "3",
+      "actual": "3",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neighbor_rshift_6_2",
+      "category": "derived_neighbor",
+      "inputs": "6 >> 2",
+      "expected": "1",
+      "actual": "1",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neighbor_rshift_6_2_oracle",
+      "category": "derived_neighbor_oracle",
+      "inputs": "6 >> 2",
+      "expected": "1",
+      "actual": "1",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neighbor_lshift_6_1",
+      "category": "derived_neighbor",
+      "inputs": "6 << 1",
+      "expected": "12",
+      "actual": "12",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neighbor_lshift_6_1_oracle",
+      "category": "derived_neighbor_oracle",
+      "inputs": "6 << 1",
+      "expected": "12",
+      "actual": "12",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neighbor_lshift_6_2",
+      "category": "derived_neighbor",
+      "inputs": "6 << 2",
+      "expected": "24",
+      "actual": "24",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neighbor_lshift_6_2_oracle",
+      "category": "derived_neighbor_oracle",
+      "inputs": "6 << 2",
+      "expected": "24",
+      "actual": "24",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "adjacent_and_4_3",
+      "category": "boundary_adjacent",
+      "inputs": "4 & 3",
+      "expected": "0",
+      "actual": "0",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "adjacent_and_4_3_oracle",
+      "category": "boundary_adjacent_oracle",
+      "inputs": "4 & 3",
+      "expected": "0",
+      "actual": "0",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "adjacent_or_4_3",
+      "category": "boundary_adjacent",
+      "inputs": "4 | 3",
+      "expected": "7",
+      "actual": "7",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "adjacent_or_4_3_oracle",
+      "category": "boundary_adjacent_oracle",
+      "inputs": "4 | 3",
+      "expected": "7",
+      "actual": "7",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "adjacent_not_4",
+      "category": "boundary_adjacent",
+      "inputs": "~4",
+      "expected": "-5",
+      "actual": "-5",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "adjacent_not_4_oracle",
+      "category": "boundary_adjacent_oracle",
+      "inputs": "~4",
+      "expected": "-5",
+      "actual": "-5",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "adjacent_and_5_2",
+      "category": "boundary_adjacent",
+      "inputs": "5 & 2",
+      "expected": "0",
+      "actual": "0",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "adjacent_and_5_2_oracle",
+      "category": "boundary_adjacent_oracle",
+      "inputs": "5 & 2",
+      "expected": "0",
+      "actual": "0",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "zero_and_0_0",
+      "category": "boundary_zero",
+      "inputs": "0 & 0",
+      "expected": "0",
+      "actual": "0",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "zero_and_0_0_oracle",
+      "category": "boundary_zero_oracle",
+      "inputs": "0 & 0",
+      "expected": "0",
+      "actual": "0",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "zero_or_0_0",
+      "category": "boundary_zero",
+      "inputs": "0 | 0",
+      "expected": "0",
+      "actual": "0",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "zero_or_0_0_oracle",
+      "category": "boundary_zero_oracle",
+      "inputs": "0 | 0",
+      "expected": "0",
+      "actual": "0",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "zero_not_0",
+      "category": "boundary_zero",
+      "inputs": "~0",
+      "expected": "-1",
+      "actual": "-1",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "zero_not_0_oracle",
+      "category": "boundary_zero_oracle",
+      "inputs": "~0",
+      "expected": "-1",
+      "actual": "-1",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "zero_xor_0_0",
+      "category": "boundary_zero",
+      "inputs": "0 ^ 0",
+      "expected": "0",
+      "actual": "0",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "zero_xor_0_0_oracle",
+      "category": "boundary_zero_oracle",
+      "inputs": "0 ^ 0",
+      "expected": "0",
+      "actual": "0",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neg_and_neg6_3",
+      "category": "boundary_negative",
+      "inputs": "-6 & 3",
+      "expected": "2",
+      "actual": "2",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neg_and_neg6_3_oracle",
+      "category": "boundary_negative_oracle",
+      "inputs": "-6 & 3",
+      "expected": "2",
+      "actual": "2",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neg_or_neg6_3",
+      "category": "boundary_negative",
+      "inputs": "-6 | 3",
+      "expected": "-5",
+      "actual": "-5",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neg_or_neg6_3_oracle",
+      "category": "boundary_negative_oracle",
+      "inputs": "-6 | 3",
+      "expected": "-5",
+      "actual": "-5",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neg_not_neg6",
+      "category": "boundary_negative",
+      "inputs": "~-6",
+      "expected": "5",
+      "actual": "5",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neg_not_neg6_oracle",
+      "category": "boundary_negative_oracle",
+      "inputs": "~-6",
+      "expected": "5",
+      "actual": "5",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neg_xor_neg6_3",
+      "category": "boundary_negative",
+      "inputs": "-6 ^ 3",
+      "expected": "-7",
+      "actual": "-7",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neg_xor_neg6_3_oracle",
+      "category": "boundary_negative_oracle",
+      "inputs": "-6 ^ 3",
+      "expected": "-7",
+      "actual": "-7",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neg_rshift_neg6_1",
+      "category": "boundary_negative",
+      "inputs": "-6 >> 1",
+      "expected": "-3",
+      "actual": "-3",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neg_rshift_neg6_1_oracle",
+      "category": "boundary_negative_oracle",
+      "inputs": "-6 >> 1",
+      "expected": "-3",
+      "actual": "-3",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neg_lshift_neg6_1",
+      "category": "boundary_negative",
+      "inputs": "-6 << 1",
+      "expected": "-12",
+      "actual": "-12",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neg_lshift_neg6_1_oracle",
+      "category": "boundary_negative_oracle",
+      "inputs": "-6 << 1",
+      "expected": "-12",
+      "actual": "-12",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "doctest_worked_example_output",
+      "category": "documentation_example",
+      "inputs": "doctest.DocTestRunner(test_bitwise_operators.__doc__)",
+      "expected": "5",
+      "actual": "5",
+      "expected_type": "int",
+      "actual_type": "int",
+      "passed": true
+    }
+  ]
+}
