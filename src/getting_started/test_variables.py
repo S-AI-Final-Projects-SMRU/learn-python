@@ -1,6 +1,5 @@
 """Variables
 
-
 @see: https://docs.python.org/3/tutorial/introduction.html
 @see: https://www.w3schools.com/python/python_variables.asp
 @see: https://www.learnpython.org/en/Variables_and_Types

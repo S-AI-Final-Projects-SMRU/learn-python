@@ -1,6 +1,6 @@
 # Verification Report: R30-T007
 
-- **Timestamp (UTC):** 2026-12-09T06:19:23.032761+00:00
+- **Timestamp (UTC):** 2026-12-09T06:42:57.093049+00:00
 - **Overall Verdict:** PASS
 - **Target File:** `src/operators/test_bitwise.py`
 
@@ -8,9 +8,9 @@
 
 - **`python3` (runner):** `3.15.2` (`/opt/homebrew/opt/python@3.15/bin/python3.15`)
 - **`pytest`:** `pytest 9.2.0` (Python `3.14.7` at `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3`)
-- **Native Pytest Command:** `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m pytest -v --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpxz8edomv/junit.xml src/operators/test_bitwise.py`
+- **Native Pytest Command:** `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m pytest -v --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmplaueoyuz/junit.xml src/operators/test_bitwise.py`
 - **Native Pytest Result:** exit=0, tests=1 (failures=0, errors=0, skipped=0)
-- **Doctest Pytest Command:** `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m pytest -v --doctest-modules --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpib7u5hxn/junit.xml src/operators/test_bitwise.py`
+- **Doctest Pytest Command:** `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m pytest -v --doctest-modules --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpydyaip4u/junit.xml src/operators/test_bitwise.py`
 - **Doctest Pytest Result:** exit=0, tests=2 (failures=0, errors=0, skipped=0)
 - **Linters:** `flake8` installed=False, `pylint` installed=False (static `.flake8` max-line-length=100 check verified directly)
 

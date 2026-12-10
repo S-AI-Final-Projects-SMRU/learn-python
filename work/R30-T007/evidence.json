@@ -1,6 +1,6 @@
 {
   "task_id": "R30-T007",
-  "timestamp_utc": "2026-12-09T06:19:23.032761+00:00",
+  "timestamp_utc": "2026-12-09T06:42:57.093049+00:00",
   "overall_verdict": "PASS",
   "tool_versions": {
     "runner_python_version": "3.15.2",
@@ -15,7 +15,7 @@
     "pylint_installed": false,
     "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
     "git_branch": "R30-T007",
-    "git_head": "b35ee57"
+    "git_head": "b002472"
   },
   "baseline_contract": {
     "target_file": "src/operators/test_bitwise.py",
@@ -27,9 +27,9 @@
   },
   "native_pytest": {
     "mode": "direct",
-    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m pytest -v --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpxz8edomv/junit.xml src/operators/test_bitwise.py",
+    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m pytest -v --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmplaueoyuz/junit.xml src/operators/test_bitwise.py",
     "exit_code": 0,
-    "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3\ncachedir: .pytest_cache\nrootdir: /Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python\nplugins: asyncio-1.5.0, anyio-4.15.1\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 1 item\n\nsrc/operators/test_bitwise.py::test_bitwise_operators PASSED             [100%]\n\n- generated xml file: /var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpxz8edomv/junit.xml -\n============================== 1 passed in 0.00s ===============================\n",
+    "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3\ncachedir: .pytest_cache\nrootdir: /Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python\nplugins: asyncio-1.5.0, anyio-4.15.1\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 1 item\n\nsrc/operators/test_bitwise.py::test_bitwise_operators PASSED             [100%]\n\n- generated xml file: /var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmplaueoyuz/junit.xml -\n============================== 1 passed in 0.01s ===============================\n",
     "stderr": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n",
     "summary": {
       "tests": 1,
@@ -48,9 +48,9 @@
   },
   "doctest_pytest": {
     "mode": "direct",
-    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m pytest -v --doctest-modules --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpib7u5hxn/junit.xml src/operators/test_bitwise.py",
+    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m pytest -v --doctest-modules --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpydyaip4u/junit.xml src/operators/test_bitwise.py",
     "exit_code": 0,
-    "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3\ncachedir: .pytest_cache\nrootdir: /Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python\nplugins: asyncio-1.5.0, anyio-4.15.1\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 2 items\n\nsrc/operators/test_bitwise.py::test_bitwise.test_bitwise_operators PASSED [ 50%]\nsrc/operators/test_bitwise.py::test_bitwise_operators PASSED             [100%]\n\n- generated xml file: /var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpib7u5hxn/junit.xml -\n============================== 2 passed in 0.01s ===============================\n",
+    "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3\ncachedir: .pytest_cache\nrootdir: /Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python\nplugins: asyncio-1.5.0, anyio-4.15.1\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 2 items\n\nsrc/operators/test_bitwise.py::test_bitwise.test_bitwise_operators PASSED [ 50%]\nsrc/operators/test_bitwise.py::test_bitwise_operators PASSED             [100%]\n\n- generated xml file: /var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpydyaip4u/junit.xml -\n============================== 2 passed in 0.01s ===============================\n",
     "stderr": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n",
     "summary": {
       "tests": 2,

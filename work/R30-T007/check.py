@@ -237,16 +237,55 @@ def block_external_io():
         yield
 
 
+def _extract_env_interpreter(args):
+    """Return the interpreter token named after an env invocation."""
+    idx = 0
+    end_of_options = False
+    while idx < len(args):
+        token = args[idx]
+        if not end_of_options:
+            if token == "--":
+                end_of_options = True
+                idx += 1
+                continue
+            if token in {"-u", "-C", "-P", "--unset", "--chdir"}:
+                idx += 2
+                continue
+            if token == "-S" and idx + 1 < len(args):
+                idx += 1
+                split_arg = shlex.split(args[idx])
+                args = [*args[:idx], *split_arg, *args[idx + 1 :]]
+                continue
+            if token.startswith("-"):
+                idx += 1
+                continue
+        if "=" in token and not any(sep in token.split("=", 1)[0] for sep in ("/", "\\")):
+            idx += 1
+            continue
+        return token
+    return None
+
+
 def _read_shebang_interpreter(script_path):
-    """Extract Python interpreter path from a script shebang if available."""
+    """Extract Python interpreter path or name from a script shebang if available."""
     candidate = Path(script_path)
     if not candidate.is_file():
         return None
     lines = candidate.read_text(encoding="utf-8", errors="replace").splitlines()
     if not lines or not lines[0].startswith("#!"):
         return None
-    parts = shlex.split(lines[0][2:].strip())
-    return parts[0] if parts else None
+    shebang = lines[0][2:].strip()
+    if not shebang:
+        return None
+    try:
+        parts = shlex.split(shebang)
+    except ValueError:
+        parts = shebang.split()
+    if not parts:
+        return None
+    if Path(parts[0]).name == "env":
+        return _extract_env_interpreter(parts[1:])
+    return parts[0]
 
 
 def resolve_target_python():
@@ -256,8 +295,15 @@ def resolve_target_python():
         return sys.executable, pytest_bin, None
     if pytest_bin:
         shebang_python = _read_shebang_interpreter(pytest_bin)
-        if shebang_python and Path(shebang_python).exists():
-            return shebang_python, pytest_bin, shebang_python
+        if shebang_python:
+            has_sep = os.path.sep in shebang_python or (
+                bool(os.altsep) and os.altsep in shebang_python
+            )
+            resolved_python = (
+                shebang_python if has_sep else shutil.which(shebang_python)
+            )
+            if resolved_python and Path(resolved_python).is_file():
+                return resolved_python, pytest_bin, resolved_python
         return pytest_bin, pytest_bin, None
     raise RuntimeError("Neither `python3 -m pytest` nor `pytest` on PATH is available.")
 
@@ -854,13 +900,18 @@ def main():
                 True,
             )
         )
-    except AssertionError as exc:
+    except (AssertionError, SyntaxError) as exc:
         checks.append(
             make_check_record(
-                "ast_and_doc_contract", "static_ast", TARGET_RELPATH, True, str(exc), False
+                "ast_and_doc_contract",
+                "static_ast",
+                TARGET_RELPATH,
+                True,
+                f"{type(exc).__name__}: {exc}",
+                False,
             )
         )
-        failures.append(f"AST/doc contract failed: {exc}")
+        failures.append(f"AST/doc contract failed ({type(exc).__name__}): {exc}")
 
     try:
         target_module, newly_loaded = import_target_module_isolated(repo_root)
