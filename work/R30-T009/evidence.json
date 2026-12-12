@@ -1,0 +1,671 @@
+{
+  "task_id": "R30-T009",
+  "timestamp_utc": "2026-12-12T17:52:47.088994+00:00",
+  "verdict": "PASS",
+  "tool_versions": {
+    "python3_version": "3.15.2",
+    "python3_executable": "/opt/homebrew/opt/python@3.15/bin/python3.15",
+    "pytest_python_version": "3.14.7",
+    "pytest_python_executable": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+    "pytest_bin_on_path": "/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest",
+    "pytest_pkg_version": "9.2.0",
+    "py_pkg_version": null,
+    "pytest_execution_mode": "direct",
+    "pytest_version_output": "pytest 9.2.0",
+    "flake8_executable": null,
+    "pylint_executable": null
+  },
+  "baseline_contract": {
+    "target_file": "src/modules/sound_package/formats/aif.py",
+    "target_symbol": "aif_read() [line 4]",
+    "public_inputs": "Zero parameters `()` (`def aif_read():` at `aif.py#L4`). Single-call valid input domain is fixed at `args=(), kwargs={}`; passing positional or keyword arguments raises `TypeError`.",
+    "result": "Returns constant `str` `'Read from AIF file'` (`len == 18`, established at `aif.py#L6`).",
+    "mutation_behavior": "Pure / zero observable mutation (`aif.py#L4-L6`). Mutates no module globals, caller objects, default values, or external filesystem state.",
+    "external_dependencies": "None (`aif.py#L1-L6`). Zero imports; performs no file I/O, network I/O, stdio, clock, or randomness calls."
+  },
+  "precondition_source_lines": {
+    "arity_zero": {
+      "source_line": "src/modules/sound_package/formats/aif.py#L4",
+      "statement": "def aif_read():",
+      "precondition": "Fixed zero-argument domain (0 positional and 0 keyword parameters); passing >= 1 positional or keyword argument raises TypeError."
+    },
+    "mock_no_external_io": {
+      "source_line": "src/modules/sound_package/formats/aif.py#L5",
+      "statement": "\"\"\"AIF file reading function mock\"\"\"",
+      "precondition": "Pure in-memory mock implementation with zero file, network, stdio, clock, or randomness dependencies."
+    },
+    "constant_return": {
+      "source_line": "src/modules/sound_package/formats/aif.py#L6",
+      "statement": "return 'Read from AIF file'",
+      "precondition": "Every valid invocation returns immutable ASCII str 'Read from AIF file' (length 18) with zero observable mutation."
+    }
+  },
+  "native_pytest": {
+    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m pytest -v -p no:cacheprovider --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpho43i2yp/junit.xml src/modules/sound_package/formats/test_aif.py",
+    "command_argv": [
+      "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+      "-m",
+      "pytest",
+      "-v",
+      "-p",
+      "no:cacheprovider",
+      "--junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpho43i2yp/junit.xml",
+      "src/modules/sound_package/formats/test_aif.py"
+    ],
+    "cwd": "/Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python",
+    "returncode": 0,
+    "test_count": 5,
+    "nonzero_test_count": true,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "classname": "src.modules.sound_package.formats.test_aif",
+        "name": "test_aif_read_smallest_and_ordinary_fixtures",
+        "status": "passed",
+        "detail": null
+      },
+      {
+        "classname": "src.modules.sound_package.formats.test_aif",
+        "name": "test_aif_read_unsupported_argument_preconditions",
+        "status": "passed",
+        "detail": null
+      },
+      {
+        "classname": "src.modules.sound_package.formats.test_aif",
+        "name": "test_aif_read_pure_no_mutation_and_mocked_io",
+        "status": "passed",
+        "detail": null
+      },
+      {
+        "classname": "src.modules.sound_package.formats.test_aif",
+        "name": "test_aif_read_independent_oracle_and_bytecode",
+        "status": "passed",
+        "detail": null
+      },
+      {
+        "classname": "src.modules.sound_package.formats.test_aif",
+        "name": "test_aif_read_scaling_operation_counts",
+        "status": "passed",
+        "detail": null
+      }
+    ],
+    "passed_names": [
+      "test_aif_read_smallest_and_ordinary_fixtures",
+      "test_aif_read_unsupported_argument_preconditions",
+      "test_aif_read_pure_no_mutation_and_mocked_io",
+      "test_aif_read_independent_oracle_and_bytecode",
+      "test_aif_read_scaling_operation_counts"
+    ],
+    "passed": true,
+    "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3\nrootdir: /Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python\nplugins: asyncio-1.5.0, anyio-4.15.1\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 5 items\n\nsrc/modules/sound_package/formats/test_aif.py::test_aif_read_smallest_and_ordinary_fixtures PASSED [ 20%]\nsrc/modules/sound_package/formats/test_aif.py::test_aif_read_unsupported_argument_preconditions PASSED [ 40%]\nsrc/modules/sound_package/formats/test_aif.py::test_aif_read_pure_no_mutation_and_mocked_io PASSED [ 60%]\nsrc/modules/sound_package/formats/test_aif.py::test_aif_read_independent_oracle_and_bytecode PASSED [ 80%]\nsrc/modules/sound_package/formats/test_aif.py::test_aif_read_scaling_operation_counts PASSED [100%]\n\n- generated xml file: /var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpho43i2yp/junit.xml -\n============================== 5 passed in 0.01s ===============================\n",
+    "stderr": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n"
+  },
+  "stage_separation": {
+    "compile_only_ns": 53958,
+    "isolated_exec_module_ns": 189458,
+    "co_code_bytes": 18,
+    "aif_read_bytecode": [
+      {
+        "opname": "RESUME",
+        "argrepr": "",
+        "offset": 0
+      },
+      {
+        "opname": "LOAD_CONST",
+        "argrepr": "'Read from AIF file'",
+        "offset": 4
+      },
+      {
+        "opname": "RETURN_VALUE",
+        "argrepr": "",
+        "offset": 6
+      }
+    ],
+    "unexpected_repo_modules": []
+  },
+  "scaling": {
+    "seed": 30009,
+    "repetitions_per_size": 5,
+    "sizes": [
+      1000,
+      10000,
+      100000
+    ],
+    "all_outputs_correct": true,
+    "all_operation_counts_exact": true,
+    "wall_clock_threshold_used": false,
+    "per_size": [
+      {
+        "size_N": 1000,
+        "repetitions": 5,
+        "all_outputs_correct": true,
+        "operation_counts_exact": true,
+        "opcodes": {
+          "samples": [
+            2000,
+            2000,
+            2000,
+            2000,
+            2000
+          ],
+          "median": 2000,
+          "min": 2000,
+          "max": 2000,
+          "range_span": 0
+        },
+        "calls": {
+          "samples": [
+            1000,
+            1000,
+            1000,
+            1000,
+            1000
+          ],
+          "median": 1000,
+          "min": 1000,
+          "max": 1000,
+          "range_span": 0
+        },
+        "returns": {
+          "samples": [
+            1000,
+            1000,
+            1000,
+            1000,
+            1000
+          ],
+          "median": 1000,
+          "min": 1000,
+          "max": 1000,
+          "range_span": 0
+        },
+        "total_trace_events": {
+          "samples": [
+            5000,
+            5000,
+            5000,
+            5000,
+            5000
+          ],
+          "median": 5000,
+          "min": 5000,
+          "max": 5000,
+          "range_span": 0
+        },
+        "wall_time_ns": {
+          "samples": [
+            37792,
+            36500,
+            35583,
+            35334,
+            35209
+          ],
+          "median": 35583,
+          "min": 35209,
+          "max": 37792,
+          "range_span": 2583
+        },
+        "cpu_time_ns": {
+          "samples": [
+            37000,
+            37000,
+            34000,
+            35000,
+            35000
+          ],
+          "median": 35000,
+          "min": 34000,
+          "max": 37000,
+          "range_span": 3000
+        }
+      },
+      {
+        "size_N": 10000,
+        "repetitions": 5,
+        "all_outputs_correct": true,
+        "operation_counts_exact": true,
+        "opcodes": {
+          "samples": [
+            20000,
+            20000,
+            20000,
+            20000,
+            20000
+          ],
+          "median": 20000,
+          "min": 20000,
+          "max": 20000,
+          "range_span": 0
+        },
+        "calls": {
+          "samples": [
+            10000,
+            10000,
+            10000,
+            10000,
+            10000
+          ],
+          "median": 10000,
+          "min": 10000,
+          "max": 10000,
+          "range_span": 0
+        },
+        "returns": {
+          "samples": [
+            10000,
+            10000,
+            10000,
+            10000,
+            10000
+          ],
+          "median": 10000,
+          "min": 10000,
+          "max": 10000,
+          "range_span": 0
+        },
+        "total_trace_events": {
+          "samples": [
+            50000,
+            50000,
+            50000,
+            50000,
+            50000
+          ],
+          "median": 50000,
+          "min": 50000,
+          "max": 50000,
+          "range_span": 0
+        },
+        "wall_time_ns": {
+          "samples": [
+            387292,
+            393583,
+            401750,
+            388875,
+            385916
+          ],
+          "median": 388875,
+          "min": 385916,
+          "max": 401750,
+          "range_span": 15834
+        },
+        "cpu_time_ns": {
+          "samples": [
+            385000,
+            393000,
+            402000,
+            389000,
+            386000
+          ],
+          "median": 389000,
+          "min": 385000,
+          "max": 402000,
+          "range_span": 17000
+        }
+      },
+      {
+        "size_N": 100000,
+        "repetitions": 5,
+        "all_outputs_correct": true,
+        "operation_counts_exact": true,
+        "opcodes": {
+          "samples": [
+            200000,
+            200000,
+            200000,
+            200000,
+            200000
+          ],
+          "median": 200000,
+          "min": 200000,
+          "max": 200000,
+          "range_span": 0
+        },
+        "calls": {
+          "samples": [
+            100000,
+            100000,
+            100000,
+            100000,
+            100000
+          ],
+          "median": 100000,
+          "min": 100000,
+          "max": 100000,
+          "range_span": 0
+        },
+        "returns": {
+          "samples": [
+            100000,
+            100000,
+            100000,
+            100000,
+            100000
+          ],
+          "median": 100000,
+          "min": 100000,
+          "max": 100000,
+          "range_span": 0
+        },
+        "total_trace_events": {
+          "samples": [
+            500000,
+            500000,
+            500000,
+            500000,
+            500000
+          ],
+          "median": 500000,
+          "min": 500000,
+          "max": 500000,
+          "range_span": 0
+        },
+        "wall_time_ns": {
+          "samples": [
+            4264667,
+            5674084,
+            5597500,
+            5540000,
+            7205375
+          ],
+          "median": 5597500,
+          "min": 4264667,
+          "max": 7205375,
+          "range_span": 2940708
+        },
+        "cpu_time_ns": {
+          "samples": [
+            4256000,
+            5671000,
+            5593000,
+            5536000,
+            7190000
+          ],
+          "median": 5593000,
+          "min": 4256000,
+          "max": 7190000,
+          "range_span": 2934000
+        }
+      }
+    ]
+  },
+  "complexity_analysis": {
+    "input_size_variables": {
+      "k": "Number of call arguments passed to a single `aif_read(*args, **kwargs)` invocation; fixed at k = 0 by `aif.py#L4` (`def aif_read():`).",
+      "N": "Number of valid `aif_read()` invocations in a workload batch (measured across N in {1000, 10000, 100000})."
+    },
+    "worst_case_claims": {
+      "single_call_time": "O(1) worst-case time in k (domain fixed at k = 0; body executes constant bytecode `LOAD_CONST` + `RETURN_VALUE` at `aif.py#L6` with no loops, recursion, or I/O).",
+      "single_call_space": "O(1) worst-case auxiliary space (returns reference to pre-compiled constant str `'Read from AIF file'`).",
+      "batch_time": "Theta(N) worst-case time in batch count N; O(N) output list storage (O(1) auxiliary space inside `aif_read` itself)."
+    },
+    "empirical_observations_note": "Empirical observations cover 5 repetitions per size N in {1000, 10000, 100000} with process startup and compilation excluded and external I/O mocked. Operation counts (`calls == N`, `opcodes == 2 * N`, `returns == N`) show exact linear scaling with zero variance; wall-clock/CPU times are reported as median and range without any speed-based pass/fail threshold."
+  },
+  "checks": [
+    {
+      "id": "flake8_style_and_newline",
+      "category": "static_style",
+      "description": "Verify .flake8 max-line-length=100, no trailing spaces, single newline",
+      "inputs": "src/modules/sound_package/formats/aif.py, src/modules/sound_package/formats/test_aif.py",
+      "expected": {
+        "max_line_length": 100,
+        "files": {
+          "src/modules/sound_package/formats/aif.py": {
+            "offending_lines": [],
+            "trailing_whitespace_lines": [],
+            "ends_with_single_newline": true
+          },
+          "src/modules/sound_package/formats/test_aif.py": {
+            "offending_lines": [],
+            "trailing_whitespace_lines": [],
+            "ends_with_single_newline": true
+          }
+        }
+      },
+      "expected_repr": "{'max_line_length': 100, 'files': {'src/modules/sound_package/formats/aif.py': {'offending_lines': [], 'trailing_whitespace_lines': [], 'ends_with_single_newline': True}, 'src/modules/sound_package/formats/test_aif.py': {'offending_lines': [], 'trailing_whitespace_lines': [], 'ends_with_single_newline': True}}}",
+      "expected_type": "dict",
+      "actual": {
+        "max_line_length": 100,
+        "files": {
+          "src/modules/sound_package/formats/aif.py": {
+            "offending_lines": [],
+            "trailing_whitespace_lines": [],
+            "ends_with_single_newline": true
+          },
+          "src/modules/sound_package/formats/test_aif.py": {
+            "offending_lines": [],
+            "trailing_whitespace_lines": [],
+            "ends_with_single_newline": true
+          }
+        }
+      },
+      "actual_repr": "{'max_line_length': 100, 'files': {'src/modules/sound_package/formats/aif.py': {'offending_lines': [], 'trailing_whitespace_lines': [], 'ends_with_single_newline': True}, 'src/modules/sound_package/formats/test_aif.py': {'offending_lines': [], 'trailing_whitespace_lines': [], 'ends_with_single_newline': True}}}",
+      "actual_type": "dict",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "ast_source_line_preconditions",
+      "category": "static_ast",
+      "description": "Verify exact source lines aif.py#L4, #L5, #L6 establish preconditions",
+      "inputs": "src/modules/sound_package/formats/aif.py",
+      "expected": {
+        "verified": true,
+        "line_4_def": "def aif_read():",
+        "line_5_doc": "    \"\"\"AIF file reading function mock\"\"\"",
+        "line_6_ret": "    return 'Read from AIF file'",
+        "no_imports": true
+      },
+      "expected_repr": "{'verified': True, 'line_4_def': 'def aif_read():', 'line_5_doc': '    \"\"\"AIF file reading function mock\"\"\"', 'line_6_ret': \"    return 'Read from AIF file'\", 'no_imports': True}",
+      "expected_type": "dict",
+      "actual": {
+        "verified": true,
+        "line_4_def": "def aif_read():",
+        "line_5_doc": "    \"\"\"AIF file reading function mock\"\"\"",
+        "line_6_ret": "    return 'Read from AIF file'",
+        "no_imports": true
+      },
+      "actual_repr": "{'verified': True, 'line_4_def': 'def aif_read():', 'line_5_doc': '    \"\"\"AIF file reading function mock\"\"\"', 'line_6_ret': \"    return 'Read from AIF file'\", 'no_imports': True}",
+      "actual_type": "dict",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "native_focused_pytest",
+      "category": "native_pytest",
+      "description": "Run focused pytest tests on test_aif.py with nonzero test count",
+      "inputs": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m pytest -v -p no:cacheprovider --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpho43i2yp/junit.xml src/modules/sound_package/formats/test_aif.py",
+      "expected": {
+        "passed": true,
+        "nonzero_test_count": true,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "expected_repr": "{'passed': True, 'nonzero_test_count': True, 'failures': 0, 'errors': 0, 'skipped': 0}",
+      "expected_type": "dict",
+      "actual": {
+        "passed": true,
+        "nonzero_test_count": true,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "actual_repr": "{'passed': True, 'nonzero_test_count': True, 'failures': 0, 'errors': 0, 'skipped': 0}",
+      "actual_type": "dict",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "isolated_module_import_only_aif",
+      "category": "isolation",
+      "description": "Load only src/modules/sound_package/formats/aif.py with I/O mocked",
+      "inputs": "src/modules/sound_package/formats/aif.py",
+      "expected": [],
+      "expected_repr": "[]",
+      "expected_type": "list",
+      "actual": [],
+      "actual_repr": "[]",
+      "actual_type": "list",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "external_io_mock_guard_active",
+      "category": "mock_guard",
+      "description": "Confirm block_external_io() blocks unmocked builtins.open calls",
+      "inputs": "open('unmocked_probe.txt', 'r')",
+      "expected": true,
+      "expected_repr": "True",
+      "expected_type": "bool",
+      "actual": true,
+      "actual_repr": "True",
+      "actual_type": "bool",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "smallest_valid_input_fixture",
+      "category": "fixture_smallest",
+      "description": "Smallest valid input (aif.py#L4: args=(), kwargs={}) returns literal str",
+      "inputs": "aif_read(*(), **{}) [precondition: src/modules/sound_package/formats/aif.py#L4]",
+      "expected": "Read from AIF file",
+      "expected_repr": "'Read from AIF file'",
+      "expected_type": "str",
+      "actual": "Read from AIF file",
+      "actual_repr": "'Read from AIF file'",
+      "actual_type": "str",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "ordinary_valid_input_fixture",
+      "category": "fixture_ordinary",
+      "description": "Ordinary valid input (5 fresh unpacked zero-arg calls, aif.py#L4/#L6)",
+      "inputs": "5 x aif_read(*(), **dict()) [precondition: src/modules/sound_package/formats/aif.py#L4]",
+      "expected": [
+        "Read from AIF file",
+        "Read from AIF file",
+        "Read from AIF file",
+        "Read from AIF file",
+        "Read from AIF file"
+      ],
+      "expected_repr": "('Read from AIF file', 'Read from AIF file', 'Read from AIF file', 'Read from AIF file', 'Read from AIF file')",
+      "expected_type": "tuple",
+      "actual": [
+        "Read from AIF file",
+        "Read from AIF file",
+        "Read from AIF file",
+        "Read from AIF file",
+        "Read from AIF file"
+      ],
+      "actual_repr": "('Read from AIF file', 'Read from AIF file', 'Read from AIF file', 'Read from AIF file', 'Read from AIF file')",
+      "actual_type": "tuple",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "precondition_l4_reject_positional",
+      "category": "precondition_rejection",
+      "description": "Positional argument violates aif.py#L4 def aif_read():",
+      "inputs": "aif_read('sample.aif') [precondition: aif.py#L4]",
+      "expected": true,
+      "expected_repr": "True",
+      "expected_type": "bool",
+      "actual": true,
+      "actual_repr": "True",
+      "actual_type": "bool",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "precondition_l4_reject_keyword",
+      "category": "precondition_rejection",
+      "description": "Keyword argument violates aif.py#L4 def aif_read():",
+      "inputs": "aif_read(path='sample.aif') [precondition: aif.py#L4]",
+      "expected": true,
+      "expected_repr": "True",
+      "expected_type": "bool",
+      "actual": true,
+      "actual_repr": "True",
+      "actual_type": "bool",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "pure_no_mutation_preservation",
+      "category": "mutation_check",
+      "description": "Verify aif_read preserves interface and mutates no globals or args",
+      "inputs": "signature + aif.__dict__ + fresh kwargs",
+      "expected": {
+        "signature_params": [],
+        "kwargs_after": {},
+        "output": "Read from AIF file",
+        "globals_unchanged": true
+      },
+      "expected_repr": "{'signature_params': [], 'kwargs_after': {}, 'output': 'Read from AIF file', 'globals_unchanged': True}",
+      "expected_type": "dict",
+      "actual": {
+        "signature_params": [],
+        "kwargs_after": {},
+        "output": "Read from AIF file",
+        "globals_unchanged": true
+      },
+      "actual_repr": "{'signature_params': [], 'kwargs_after': {}, 'output': 'Read from AIF file', 'globals_unchanged': True}",
+      "actual_type": "dict",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "scaling_all_correctness_and_op_counts",
+      "category": "scaling_verification",
+      "description": "Verify all 3 sizes x 5 reps pass correctness and deterministic opcode counts",
+      "inputs": "sizes=[1000, 10000, 100000], reps=5, seed=30009",
+      "expected": {
+        "all_outputs_correct": true,
+        "all_operation_counts_exact": true,
+        "median_opcodes_by_size": [
+          2000,
+          20000,
+          200000
+        ]
+      },
+      "expected_repr": "{'all_outputs_correct': True, 'all_operation_counts_exact': True, 'median_opcodes_by_size': [2000, 20000, 200000]}",
+      "expected_type": "dict",
+      "actual": {
+        "all_outputs_correct": true,
+        "all_operation_counts_exact": true,
+        "median_opcodes_by_size": [
+          2000,
+          20000,
+          200000
+        ]
+      },
+      "actual_repr": "{'all_outputs_correct': True, 'all_operation_counts_exact': True, 'median_opcodes_by_size': [2000, 20000, 200000]}",
+      "actual_type": "dict",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "failure_propagation_negative_probe",
+      "category": "failure_propagation",
+      "description": "Confirm mismatch against wrong expected value fails check",
+      "inputs": "exact_match('Read from AIF file', 'Read from WAV file')",
+      "expected": false,
+      "expected_repr": "False",
+      "expected_type": "bool",
+      "actual": false,
+      "actual_repr": "False",
+      "actual_type": "bool",
+      "passed": true,
+      "error": null
+    }
+  ],
+  "summary": {
+    "total_checks": 12,
+    "passed_checks": 12,
+    "failed_checks": 0
+  }
+}
