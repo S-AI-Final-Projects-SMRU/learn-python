@@ -1,0 +1,535 @@
+{
+  "task_id": "R30-T008",
+  "timestamp_utc": "2026-12-12T07:03:20.181396+00:00",
+  "overall_verdict": "PASS",
+  "tool_versions": {
+    "runner_python_version": "3.15.2",
+    "runner_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3.15",
+    "target_python_executable": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+    "target_python_version": "3.14.7",
+    "pytest_bin": "/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest",
+    "pytest_pkg_version": "9.2.0",
+    "pytest_version_output": "pytest 9.2.0",
+    "py_pkg_version": null,
+    "flake8_installed": false,
+    "pylint_installed": false,
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "git_branch": "R30-T008",
+    "git_head": "058d05f"
+  },
+  "baseline_contract": {
+    "target_file": "src/data_types/test_dictionaries.py",
+    "target_symbol": "test_dictionary() [line 24]",
+    "public_inputs": "Zero-parameter test function `()`. Internally constructs `fruits_dictionary` (`{'cherry': 'red', 'apple': 'green', 'banana': 'yellow'}` at #L27-L31), `dictionary_via_constructor` (#L61), `dictionary_via_expression` (#L69), and `dictionary_for_string_keys` (#L76).",
+    "result": "Returns `None` after all assertions pass; raises `AssertionError` on mismatch, `KeyError` on missing-key subscript/delete (#L36-L38, #L57), or `TypeError` on unhashable keys (#L11-L15).",
+    "mutation_behavior": "Local-only mutations inside `test_dictionary()` frame: updates `'apple'` to `'red'` (#L45), adds `'pineapple': 'yellow'` (#L48), and deletes `'pineapple'` (#L57) restoring key order `['cherry', 'apple', 'banana']`. No module globals, caller-owned objects, or persistent external state are mutated.",
+    "external_dependencies": "None. Zero imports in baseline; uses only built-in `dict`, `isinstance`, `in`/`not in`, subscript `[]`/`del`, `list`, `sorted`, and `assert` statements; zero file, network, clock, randomness, or stdin/stdout I/O."
+  },
+  "branch_inventory": [
+    {
+      "branch_id": "total_membership_absent_key",
+      "kind": "total_absent_result",
+      "source_lines": "#L41-L42",
+      "source_snippet": "assert 'pineapple' not in fruits_dictionary",
+      "smallest_input": "key='' (and baseline key='pineapple') on fruits_dictionary",
+      "expected_outcome": "in -> False, not in -> True, .get(key) -> None (no exception)"
+    },
+    {
+      "branch_id": "total_empty_dict_contract",
+      "kind": "total_empty_case",
+      "source_lines": "#L18",
+      "source_snippet": "A pair of braces creates an empty dictionary: {}.",
+      "smallest_input": "empty_dict={}, key=''",
+      "expected_outcome": "len({}) == 0, list({}) == [], '' in {} is False, {}.get('') is None"
+    },
+    {
+      "branch_id": "missing_key_subscript_lookup",
+      "kind": "raise_key_error",
+      "source_lines": "#L36-L38",
+      "source_snippet": "assert fruits_dictionary['apple'] == 'green'",
+      "smallest_input": "key='' (and 'pineapple') on fruits_dictionary; key='' on {}",
+      "expected_outcome": "raises KeyError(key); caller dict unchanged; valid lookup succeeds after"
+    },
+    {
+      "branch_id": "missing_key_deletion",
+      "kind": "raise_key_error",
+      "source_lines": "#L57",
+      "source_snippet": "del fruits_dictionary['pineapple']",
+      "smallest_input": "del fruits_dictionary[''] and repeat del fruits_dictionary['pineapple']",
+      "expected_outcome": "raises KeyError(key); caller dict unchanged; valid ops succeed after"
+    },
+    {
+      "branch_id": "unhashable_list_key_rejection",
+      "kind": "reject_type_error",
+      "source_lines": "#L13-L15",
+      "source_snippet": "You can't use lists as keys",
+      "smallest_input": "bad_list=[] across [], in, .get, []=, del, and {k: 'x'}",
+      "expected_outcome": "raises TypeError(\"unhashable type: 'list'\"); dict & list unchanged"
+    },
+    {
+      "branch_id": "unhashable_mutable_tuple_key_rejection",
+      "kind": "reject_type_error",
+      "source_lines": "#L12-L13",
+      "source_snippet": "if a tuple contains any mutable object ... cannot be used as a key",
+      "smallest_input": "bad_tuple=([],) across [], in, .get, []=, del, and {k: 'x'}",
+      "expected_outcome": "raises TypeError(\"unhashable type: 'list'\"); dict & tuple unchanged"
+    }
+  ],
+  "ast_contract": {
+    "test_dictionary_lineno": 24,
+    "zero_arg_signature": true,
+    "anchors_present": true,
+    "line_42_absent_check": "assert 'pineapple' not in fruits_dictionary",
+    "line_57_delete_check": "del fruits_dictionary['pineapple']",
+    "defined_test_functions": [
+      "test_dictionary",
+      "test_dictionary_anchors_and_neighboring_inputs",
+      "test_dictionary_missing_key_lookup_and_delete_failures",
+      "test_dictionary_total_absent_and_empty_branches",
+      "test_dictionary_unhashable_key_rejection"
+    ]
+  },
+  "native_pytest": {
+    "mode": "direct",
+    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m pytest -v --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpfg_q3i45/junit.xml src/data_types/test_dictionaries.py",
+    "exit_code": 0,
+    "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3\ncachedir: .pytest_cache\nrootdir: /Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python\nplugins: asyncio-1.5.0, anyio-4.15.1\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 5 items\n\nsrc/data_types/test_dictionaries.py::test_dictionary PASSED              [ 20%]\nsrc/data_types/test_dictionaries.py::test_dictionary_anchors_and_neighboring_inputs PASSED [ 40%]\nsrc/data_types/test_dictionaries.py::test_dictionary_total_absent_and_empty_branches PASSED [ 60%]\nsrc/data_types/test_dictionaries.py::test_dictionary_missing_key_lookup_and_delete_failures PASSED [ 80%]\nsrc/data_types/test_dictionaries.py::test_dictionary_unhashable_key_rejection PASSED [100%]\n\n- generated xml file: /var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpfg_q3i45/junit.xml -\n============================== 5 passed in 0.01s ===============================\n",
+    "stderr": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n",
+    "summary": {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "classname": "src.data_types.test_dictionaries",
+          "name": "test_dictionary",
+          "status": "passed",
+          "detail": null
+        },
+        {
+          "classname": "src.data_types.test_dictionaries",
+          "name": "test_dictionary_anchors_and_neighboring_inputs",
+          "status": "passed",
+          "detail": null
+        },
+        {
+          "classname": "src.data_types.test_dictionaries",
+          "name": "test_dictionary_total_absent_and_empty_branches",
+          "status": "passed",
+          "detail": null
+        },
+        {
+          "classname": "src.data_types.test_dictionaries",
+          "name": "test_dictionary_missing_key_lookup_and_delete_failures",
+          "status": "passed",
+          "detail": null
+        },
+        {
+          "classname": "src.data_types.test_dictionaries",
+          "name": "test_dictionary_unhashable_key_rejection",
+          "status": "passed",
+          "detail": null
+        }
+      ]
+    }
+  },
+  "summary": {
+    "total": 39,
+    "passed": 39,
+    "failed": 0
+  },
+  "failures": [],
+  "checks": [
+    {
+      "id": "flake8_style_and_newline",
+      "category": "static_style",
+      "inputs": "src/data_types/test_dictionaries.py",
+      "expected": "{'max_line_length': 100, 'offending_lines': [], 'trailing_whitespace_lines': [], 'ends_with_single_newline': True}",
+      "expected_type": "dict",
+      "actual": "{'max_line_length': 100, 'offending_lines': [], 'trailing_whitespace_lines': [], 'ends_with_single_newline': True}",
+      "actual_type": "dict",
+      "passed": true
+    },
+    {
+      "id": "ast_interface_and_branches",
+      "category": "static_ast",
+      "inputs": "src/data_types/test_dictionaries.py",
+      "expected": "True",
+      "expected_type": "bool",
+      "actual": "True",
+      "actual_type": "bool",
+      "passed": true
+    },
+    {
+      "id": "native_focused_pytest",
+      "category": "pytest",
+      "inputs": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m pytest -v --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpfg_q3i45/junit.xml src/data_types/test_dictionaries.py",
+      "expected": "{'exit_code': 0, 'nonzero_tests': True, 'required_passed': True}",
+      "expected_type": "dict",
+      "actual": "{'exit_code': 0, 'tests': 5, 'failures': 0, 'errors': 0, 'passed_names': ['test_dictionary', 'test_dictionary_anchors_and_neighboring_inputs', 'test_dictionary_missing_key_lookup_and_delete_failures', 'test_dictionary_total_absent_and_empty_branches', 'test_dictionary_unhashable_key_rejection']}",
+      "actual_type": "dict",
+      "passed": true
+    },
+    {
+      "id": "io_mock_guard_active",
+      "category": "mock_guard",
+      "inputs": "open('unmocked_io_probe.txt') inside block_external_io()",
+      "expected": "True",
+      "expected_type": "bool",
+      "actual": "True",
+      "actual_type": "bool",
+      "passed": true
+    },
+    {
+      "id": "isolated_module_import",
+      "category": "isolation",
+      "inputs": "src.data_types.test_dictionaries",
+      "expected": "['src', 'src.data_types', 'src.data_types.test_dictionaries']",
+      "expected_type": "list",
+      "actual": "['src', 'src.data_types', 'src.data_types.test_dictionaries']",
+      "actual_type": "list",
+      "passed": true
+    },
+    {
+      "id": "anchor_isinstance_dict",
+      "category": "source_anchor",
+      "inputs": "isinstance(fruits_dictionary, dict)",
+      "expected": "True",
+      "expected_type": "bool",
+      "actual": "True",
+      "actual_type": "bool",
+      "passed": true
+    },
+    {
+      "id": "anchor_apple_green",
+      "category": "source_anchor",
+      "inputs": "fruits_dictionary['apple']",
+      "expected": "'green'",
+      "expected_type": "str",
+      "actual": "'green'",
+      "actual_type": "str",
+      "passed": true
+    },
+    {
+      "id": "anchor_apple_oracle",
+      "category": "source_anchor_oracle",
+      "inputs": "independent_dict_query(ANCHOR_FRUIT_PAIRS, 'apple')",
+      "expected": "'green'",
+      "expected_type": "str",
+      "actual": "'green'",
+      "actual_type": "str",
+      "passed": true
+    },
+    {
+      "id": "anchor_banana_yellow",
+      "category": "source_anchor",
+      "inputs": "fruits_dictionary['banana']",
+      "expected": "'yellow'",
+      "expected_type": "str",
+      "actual": "'yellow'",
+      "actual_type": "str",
+      "passed": true
+    },
+    {
+      "id": "anchor_banana_oracle",
+      "category": "source_anchor_oracle",
+      "inputs": "independent_dict_query(ANCHOR_FRUIT_PAIRS, 'banana')",
+      "expected": "'yellow'",
+      "expected_type": "str",
+      "actual": "'yellow'",
+      "actual_type": "str",
+      "passed": true
+    },
+    {
+      "id": "neighbor_cherry_red",
+      "category": "derived_neighbor",
+      "inputs": "fruits_dictionary['cherry']",
+      "expected": "'red'",
+      "expected_type": "str",
+      "actual": "'red'",
+      "actual_type": "str",
+      "passed": true
+    },
+    {
+      "id": "neighbor_cherry_oracle",
+      "category": "derived_neighbor_oracle",
+      "inputs": "independent_dict_query(ANCHOR_FRUIT_PAIRS, 'cherry')",
+      "expected": "'red'",
+      "expected_type": "str",
+      "actual": "'red'",
+      "actual_type": "str",
+      "passed": true
+    },
+    {
+      "id": "neighbor_stepped_date",
+      "category": "derived_neighbor",
+      "inputs": "dict(fruits_dictionary, date='brown')['date']",
+      "expected": "'brown'",
+      "expected_type": "str",
+      "actual": "'brown'",
+      "actual_type": "str",
+      "passed": true
+    },
+    {
+      "id": "neighbor_stepped_date_oracle",
+      "category": "derived_neighbor_oracle",
+      "inputs": "independent_dict_query(neighbor_pairs, 'date')",
+      "expected": "'brown'",
+      "expected_type": "str",
+      "actual": "'brown'",
+      "actual_type": "str",
+      "passed": true
+    },
+    {
+      "id": "neighbor_stepped_key_order",
+      "category": "derived_neighbor",
+      "inputs": "list(dict(fruits_dictionary, date='brown'))",
+      "expected": "['cherry', 'apple', 'banana', 'date']",
+      "expected_type": "list",
+      "actual": "['cherry', 'apple', 'banana', 'date']",
+      "actual_type": "list",
+      "passed": true
+    },
+    {
+      "id": "neighbor_immutable_tuple_key",
+      "category": "derived_neighbor",
+      "inputs": "{(1,): 'one'}[(1,)]",
+      "expected": "'one'",
+      "expected_type": "str",
+      "actual": "'one'",
+      "actual_type": "str",
+      "passed": true
+    },
+    {
+      "id": "absent_empty_str_in_fruits",
+      "category": "total_absent_result",
+      "inputs": "'' in fruits_dictionary",
+      "expected": "False",
+      "expected_type": "bool",
+      "actual": "False",
+      "actual_type": "bool",
+      "passed": true
+    },
+    {
+      "id": "absent_pineapple_not_in_fruits",
+      "category": "total_absent_result",
+      "inputs": "'pineapple' not in fruits_dictionary",
+      "expected": "True",
+      "expected_type": "bool",
+      "actual": "True",
+      "actual_type": "bool",
+      "passed": true
+    },
+    {
+      "id": "absent_empty_str_get_none",
+      "category": "total_absent_result",
+      "inputs": "fruits_dictionary.get('')",
+      "expected": "None",
+      "expected_type": "NoneType",
+      "actual": "None",
+      "actual_type": "NoneType",
+      "passed": true
+    },
+    {
+      "id": "absent_pineapple_get_fallback",
+      "category": "total_absent_result",
+      "inputs": "fruits_dictionary.get('pineapple', 'missing')",
+      "expected": "'missing'",
+      "expected_type": "str",
+      "actual": "'missing'",
+      "actual_type": "str",
+      "passed": true
+    },
+    {
+      "id": "empty_dict_len",
+      "category": "total_empty_case",
+      "inputs": "len({})",
+      "expected": "0",
+      "expected_type": "int",
+      "actual": "0",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "empty_dict_get_none",
+      "category": "total_empty_case",
+      "inputs": "{}.get('')",
+      "expected": "None",
+      "expected_type": "NoneType",
+      "actual": "None",
+      "actual_type": "NoneType",
+      "passed": true
+    },
+    {
+      "id": "fail_subscript_empty_key",
+      "category": "raise_key_error",
+      "inputs": "caller_dict[''] (#L36-L38)",
+      "expected": "'KeyError(\"\\'\\'\")'",
+      "expected_type": "str",
+      "actual": "\"KeyError: ''\"",
+      "actual_type": "str",
+      "passed": true
+    },
+    {
+      "id": "fail_subscript_pineapple_key",
+      "category": "raise_key_error",
+      "inputs": "caller_dict['pineapple'] (#L36-L38)",
+      "expected": "'KeyError(\"\\'pineapple\\'\")'",
+      "expected_type": "str",
+      "actual": "\"KeyError: 'pineapple'\"",
+      "actual_type": "str",
+      "passed": true
+    },
+    {
+      "id": "fail_delete_empty_key",
+      "category": "raise_key_error",
+      "inputs": "del caller_dict[''] (#L57)",
+      "expected": "'KeyError(\"\\'\\'\")'",
+      "expected_type": "str",
+      "actual": "\"KeyError: ''\"",
+      "actual_type": "str",
+      "passed": true
+    },
+    {
+      "id": "fail_delete_pineapple_key",
+      "category": "raise_key_error",
+      "inputs": "del caller_dict['pineapple'] (#L57)",
+      "expected": "'KeyError(\"\\'pineapple\\'\")'",
+      "expected_type": "str",
+      "actual": "\"KeyError: 'pineapple'\"",
+      "actual_type": "str",
+      "passed": true
+    },
+    {
+      "id": "caller_state_after_key_errors",
+      "category": "state_preservation",
+      "inputs": "[id preserved, exact items, exact key order]",
+      "expected": "[True, [('cherry', 'red'), ('apple', 'green'), ('banana', 'yellow')], ['cherry', 'apple', 'banana']]",
+      "expected_type": "list",
+      "actual": "[True, [('cherry', 'red'), ('apple', 'green'), ('banana', 'yellow')], ['cherry', 'apple', 'banana']]",
+      "actual_type": "list",
+      "passed": true
+    },
+    {
+      "id": "valid_lookup_after_key_errors",
+      "category": "post_failure_recovery",
+      "inputs": "caller_dict['apple'] after KeyError cases",
+      "expected": "'green'",
+      "expected_type": "str",
+      "actual": "'green'",
+      "actual_type": "str",
+      "passed": true
+    },
+    {
+      "id": "fail_unhashable_list_subscript",
+      "category": "reject_type_error",
+      "inputs": "caller_dict[[]] (#L13-L15)",
+      "expected": "\"TypeError('unhashable type')\"",
+      "expected_type": "str",
+      "actual": "\"TypeError: cannot use 'list' as a dict key (unhashable type: 'list')\"",
+      "actual_type": "str",
+      "passed": true
+    },
+    {
+      "id": "fail_unhashable_list_in",
+      "category": "reject_type_error",
+      "inputs": "[] in caller_dict (#L13-L15, #L41)",
+      "expected": "\"TypeError('unhashable type')\"",
+      "expected_type": "str",
+      "actual": "\"TypeError: cannot use 'list' as a dict key (unhashable type: 'list')\"",
+      "actual_type": "str",
+      "passed": true
+    },
+    {
+      "id": "fail_unhashable_tuple_subscript",
+      "category": "reject_type_error",
+      "inputs": "caller_dict[([],)] (#L12-L13)",
+      "expected": "\"TypeError('unhashable type')\"",
+      "expected_type": "str",
+      "actual": "\"TypeError: cannot use 'tuple' as a dict key (unhashable type: 'list')\"",
+      "actual_type": "str",
+      "passed": true
+    },
+    {
+      "id": "fail_unhashable_tuple_literal",
+      "category": "reject_type_error",
+      "inputs": "{([],): 'x'} (#L12-L13)",
+      "expected": "\"TypeError('unhashable type')\"",
+      "expected_type": "str",
+      "actual": "\"TypeError: cannot use 'tuple' as a dict key (unhashable type: 'list')\"",
+      "actual_type": "str",
+      "passed": true
+    },
+    {
+      "id": "caller_state_after_type_errors",
+      "category": "state_preservation",
+      "inputs": "[dict id preserved, items, bad_list intact, bad_tuple intact]",
+      "expected": "[True, [('cherry', 'red'), ('apple', 'green'), ('banana', 'yellow')], True, True]",
+      "expected_type": "list",
+      "actual": "[True, [('cherry', 'red'), ('apple', 'green'), ('banana', 'yellow')], True, True]",
+      "actual_type": "list",
+      "passed": true
+    },
+    {
+      "id": "valid_test_dictionary_after_failures",
+      "category": "post_failure_recovery",
+      "inputs": "test_dictionary() after all failure cases",
+      "expected": "None",
+      "expected_type": "NoneType",
+      "actual": "None",
+      "actual_type": "NoneType",
+      "passed": true
+    },
+    {
+      "id": "module_fn_test_dictionary",
+      "category": "module_tests_mocked_io",
+      "inputs": "test_dictionary() inside block_external_io()",
+      "expected": "None",
+      "expected_type": "NoneType",
+      "actual": "None",
+      "actual_type": "NoneType",
+      "passed": true
+    },
+    {
+      "id": "module_fn_test_dictionary_anchors_and_neighboring_inputs",
+      "category": "module_tests_mocked_io",
+      "inputs": "test_dictionary_anchors_and_neighboring_inputs() inside block_external_io()",
+      "expected": "None",
+      "expected_type": "NoneType",
+      "actual": "None",
+      "actual_type": "NoneType",
+      "passed": true
+    },
+    {
+      "id": "module_fn_test_dictionary_total_absent_and_empty_branches",
+      "category": "module_tests_mocked_io",
+      "inputs": "test_dictionary_total_absent_and_empty_branches() inside block_external_io()",
+      "expected": "None",
+      "expected_type": "NoneType",
+      "actual": "None",
+      "actual_type": "NoneType",
+      "passed": true
+    },
+    {
+      "id": "module_fn_test_dictionary_missing_key_lookup_and_delete_failures",
+      "category": "module_tests_mocked_io",
+      "inputs": "test_dictionary_missing_key_lookup_and_delete_failures() inside block_external_io()",
+      "expected": "None",
+      "expected_type": "NoneType",
+      "actual": "None",
+      "actual_type": "NoneType",
+      "passed": true
+    },
+    {
+      "id": "module_fn_test_dictionary_unhashable_key_rejection",
+      "category": "module_tests_mocked_io",
+      "inputs": "test_dictionary_unhashable_key_rejection() inside block_external_io()",
+      "expected": "None",
+      "expected_type": "NoneType",
+      "actual": "None",
+      "actual_type": "NoneType",
+      "passed": true
+    }
+  ]
+}
