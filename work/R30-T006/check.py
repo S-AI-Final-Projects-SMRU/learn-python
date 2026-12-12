@@ -43,38 +43,38 @@ SOURCE_ANCHOR_SNIPPETS = (
 BASELINE_CONTRACT = {
     "target_file": TARGET_TEST_RELPATH,
     "baseline_symbol": "test_function_scopes() [near line 43/52]",
-    "extracted_helper": (
-        "evaluate_scope_transitions(initial_enclosing_value='initial value inside test function', "
-        "local_value='local value', nonlocal_value='nonlocal value', global_value='global value')"
-    ),
+    "extracted_helper": "scope_state_snapshot(enclosing_value, returned_value=None)",
     "public_inputs": (
         "`test_function_scopes()` takes zero parameters `()`; `test_global_variable_access()` "
-        "takes zero parameters `()`. Extracted `evaluate_scope_transitions(...)` accepts four "
-        "optional scope-binding values defaulting to the baseline fixture literals."
+        "takes zero parameters `()`. Extracted `scope_state_snapshot(enclosing_value, "
+        "returned_value=None)` accepts `enclosing_value` and optional `returned_value` "
+        "defaulting to `None`."
     ),
     "result": (
         "`test_function_scopes()` returns `None` after asserting all four enclosing "
-        "`test_variable` stage values (raising `AssertionError` on mismatch). "
-        "`evaluate_scope_transitions(...)` returns an ordered 4-stage dict "
-        "(`initial`, `after_local`, `after_nonlocal`, `after_global`) recording `returned`, "
-        "`enclosing`, and `global` at each step."
+        "`test_variable` bindings and per-step snapshots (raising `AssertionError` on "
+        "mismatch). `scope_state_snapshot(...)` returns `{'returned': returned_value, "
+        "'enclosing': enclosing_value, 'global': globals()['test_variable']}`."
     ),
     "mutation_behavior": (
-        "Enclosing `test_variable` starts at `initial_enclosing_value`, is unchanged by "
-        "`do_local()`, becomes `nonlocal_value` after `do_nonlocal()`, and stays `nonlocal_value` "
-        "after `do_global()`. Module-global `test_variable` starts at `'initial global value'` "
-        "on import and is mutated to `global_value` (`'global value'`) by `do_global()`, which "
-        "`test_global_variable_access()` relies on."
+        "Enclosing `test_variable` starts at `'initial value inside test function'`, is "
+        "unchanged by `do_local()`, becomes `'nonlocal value'` after `do_nonlocal()`, and "
+        "stays `'nonlocal value'` after `do_global()`. Module-global `test_variable` starts "
+        "at `'initial global value'` on import and is mutated to `'global value'` by "
+        "`do_global()`, which `test_global_variable_access()` relies on. "
+        "`scope_state_snapshot` performs no mutation."
     ),
     "external_dependencies": (
         "None. Uses only Python's lexical scoping (`local`, `nonlocal`, `global`), `globals()`, "
         "and `assert`; zero file I/O, network access, stdin/stdout, clock, or randomness."
     ),
     "readability_improvement": (
-        "Extracted the four-stage scope-binding transition sequence (`do_local`, `do_nonlocal`, "
-        "`do_global`) and per-namespace state capture (`returned`, `enclosing`, `global`) into "
-        "`evaluate_scope_transitions`, clarifying how each scope operator updates or leaves "
-        "intact the inner, enclosing, and module-global bindings without changing behavior."
+        "Extracted `scope_state_snapshot(enclosing_value, returned_value=None)` while keeping "
+        "`test_variable`, `do_local`, `do_nonlocal`, `do_global`, and all four "
+        "`assert test_variable == ...` anchors directly visible in `test_function_scopes`. "
+        "Makes the previously discarded inner return values and invisible module-global "
+        "mutation explicit at every step without obscuring how `local`, `nonlocal`, and "
+        "`global` bind variables."
     ),
 }
 
@@ -474,9 +474,8 @@ def run_scoped_pytest(invocation, repo_root):
     required_names = {
         "test_function_scopes",
         "test_global_variable_access",
-        "test_function_scopes_baseline_contract",
-        "test_function_scopes_anchor_and_neighboring_inputs",
-        "test_function_scopes_repeated_and_isolated_runs",
+        "test_scope_state_snapshot_anchor_and_neighbor",
+        "test_function_scopes_repeatable_and_preserves_interface",
     }
     required_tests_passed = required_names.issubset(passed_names)
     passed = (
@@ -609,7 +608,7 @@ def check_flake8_style(repo_root):
 
 
 def check_ast_refactor_contract(repo_root):
-    """Verify anchor assertions, zero-arg test_function_scopes, and extracted helper AST."""
+    """Verify nested closures, anchor asserts, zero-arg interface, and snapshot helper AST."""
     target_source = (repo_root / TARGET_TEST_RELPATH).read_text(encoding="utf-8")
     tree = ast.parse(target_source)
     funcs = {
@@ -619,7 +618,7 @@ def check_ast_refactor_contract(repo_root):
     }
 
     scopes_fn = funcs.get("test_function_scopes")
-    helper_fn = funcs.get("evaluate_scope_transitions")
+    helper_fn = funcs.get("scope_state_snapshot")
     global_fn = funcs.get("test_global_variable_access")
     if not (scopes_fn and helper_fn and global_fn):
         return {"verified": False, "reason": "required function definitions missing"}
@@ -630,23 +629,33 @@ def check_ast_refactor_contract(repo_root):
         and scopes_fn.args.vararg is None
         and scopes_fn.args.kwarg is None
     )
+    scopes_nested_names = sorted(
+        node.name for node in scopes_fn.body if isinstance(node, ast.FunctionDef)
+    )
     helper_arg_names = [arg.arg for arg in helper_fn.args.args]
-    helper_nested_names = sorted(
-        node.name for node in helper_fn.body if isinstance(node, ast.FunctionDef)
+    helper_default_is_none = (
+        len(helper_fn.args.defaults) == 1
+        and isinstance(helper_fn.args.defaults[0], ast.Constant)
+        and helper_fn.args.defaults[0].value is None
     )
     calls_extracted_helper = any(
         isinstance(node, ast.Call)
         and isinstance(node.func, ast.Name)
-        and node.func.id == "evaluate_scope_transitions"
+        and node.func.id == "scope_state_snapshot"
         for node in ast.walk(scopes_fn)
     )
     verbatim_anchors_present = all(
         snippet in target_source for snippet in SOURCE_ANCHOR_SNIPPETS
     )
-    assert_sources = [
-        ast.unparse(node) for node in ast.walk(scopes_fn) if isinstance(node, ast.Assert)
+    enclosing_assert_sources = [
+        ast.unparse(node)
+        for node in ast.walk(scopes_fn)
+        if isinstance(node, ast.Assert)
+        and isinstance(node.test, ast.Compare)
+        and isinstance(node.test.left, ast.Name)
+        and node.test.left.id == "test_variable"
     ]
-    expected_asserts = [
+    expected_enclosing_asserts = [
         "assert test_variable == 'initial value inside test function'",
         "assert test_variable == 'initial value inside test function'",
         "assert test_variable == 'nonlocal value'",
@@ -654,24 +663,21 @@ def check_ast_refactor_contract(repo_root):
     ]
     verified = (
         scopes_zero_args
+        and scopes_nested_names == ["do_global", "do_local", "do_nonlocal"]
         and calls_extracted_helper
         and verbatim_anchors_present
-        and assert_sources == expected_asserts
-        and helper_arg_names == [
-            "initial_enclosing_value",
-            "local_value",
-            "nonlocal_value",
-            "global_value",
-        ]
-        and helper_nested_names == ["capture_step", "do_global", "do_local", "do_nonlocal"]
+        and enclosing_assert_sources == expected_enclosing_asserts
+        and helper_arg_names == ["enclosing_value", "returned_value"]
+        and helper_default_is_none
     )
     return {
         "verified": verified,
         "scopes_zero_args": scopes_zero_args,
+        "scopes_nested_names": scopes_nested_names,
         "calls_extracted_helper": calls_extracted_helper,
         "verbatim_anchors_present": verbatim_anchors_present,
-        "assert_count": len(assert_sources),
-        "helper_nested_names": helper_nested_names,
+        "enclosing_assert_count": len(enclosing_assert_sources),
+        "helper_arg_names": helper_arg_names,
     }
 
 
@@ -719,15 +725,16 @@ def run_explicit_checks(repo_root):
         evaluate_case(
             "ast_refactor_contract",
             "static_ast",
-            "Verify zero-arg test_function_scopes, anchors, and extracted helper AST",
+            "Verify zero-arg test_function_scopes, nested closures, anchors, and snapshot AST",
             TARGET_TEST_RELPATH,
             {
                 "verified": True,
                 "scopes_zero_args": True,
+                "scopes_nested_names": ["do_global", "do_local", "do_nonlocal"],
                 "calls_extracted_helper": True,
                 "verbatim_anchors_present": True,
-                "assert_count": 4,
-                "helper_nested_names": ["capture_step", "do_global", "do_local", "do_nonlocal"],
+                "enclosing_assert_count": 4,
+                "helper_arg_names": ["enclosing_value", "returned_value"],
             },
             lambda: check_ast_refactor_contract(repo_root),
         ),
@@ -764,6 +771,20 @@ def run_explicit_checks(repo_root):
             )
         )
 
+        def _capture_stages_with_module_snapshot(g0, e0, l1, n1, g1):
+            saved = mod.test_variable
+            mod.test_variable = g0
+            try:
+                stages = {"initial": mod.scope_state_snapshot(e0)}
+                stages["after_local"] = mod.scope_state_snapshot(e0, l1)
+                stages["after_nonlocal"] = mod.scope_state_snapshot(n1, n1)
+                mod.test_variable = g1
+                stages["after_global"] = mod.scope_state_snapshot(n1, g1)
+                final_global = mod.test_variable
+            finally:
+                mod.test_variable = saved
+            return stages, final_global
+
         def _check_before_after_agreement():
             saved = mod.test_variable
             mod.test_variable = "initial global value"
@@ -773,21 +794,24 @@ def run_explicit_checks(repo_root):
                 public_ret = mod.test_function_scopes()
                 post_public_global = mod.test_variable
                 global_access_ret = mod.test_global_variable_access()
-
-                mod.test_variable = "initial global value"
-                refactored_stages = mod.evaluate_scope_transitions()
-                post_helper_global = mod.test_variable
             finally:
                 mod.test_variable = saved
 
+            snapshot_stages, post_snapshot_global = _capture_stages_with_module_snapshot(
+                "initial global value",
+                "initial value inside test function",
+                "local value",
+                "nonlocal value",
+                "global value",
+            )
             return {
                 "signature": sig,
                 "initial_global": initial_global,
                 "public_return": public_ret,
                 "post_public_global": post_public_global,
                 "global_access_return": global_access_ret,
-                "post_helper_global": post_helper_global,
-                "refactored_stages": refactored_stages,
+                "post_snapshot_global": post_snapshot_global,
+                "snapshot_stages": snapshot_stages,
             }
 
         anchor_expected_stages = RUNNER_REVIEWED_CASES[0][3]
@@ -795,16 +819,16 @@ def run_explicit_checks(repo_root):
             evaluate_case(
                 "before_after_baseline_agreement",
                 "before_after_agreement",
-                "Verify refactored test_function_scopes and helper match baseline fixture contract",
-                "test_function_scopes() + evaluate_scope_transitions() from 'initial global value'",
+                "Verify test_function_scopes and snapshot helper match baseline contract",
+                "test_function_scopes() + scope_state_snapshot() from 'initial global value'",
                 {
                     "signature": "()",
                     "initial_global": "initial global value",
                     "public_return": None,
                     "post_public_global": "global value",
                     "global_access_return": None,
-                    "post_helper_global": "global value",
-                    "refactored_stages": anchor_expected_stages,
+                    "post_snapshot_global": "global value",
+                    "snapshot_stages": anchor_expected_stages,
                 },
                 _check_before_after_agreement,
             )
@@ -821,17 +845,15 @@ def run_explicit_checks(repo_root):
                 g1=global_val,
             ):
                 oracle_stages = runner_independent_scope_oracle(g0, e0, l1, n1, g1)
-                mod_oracle = mod.independent_scope_model(g0, e0, l1, n1, g1)
-                saved = mod.test_variable
-                mod.test_variable = g0
-                try:
-                    actual_stages = mod.evaluate_scope_transitions(e0, l1, n1, g1)
-                    final_global = mod.test_variable
-                finally:
-                    mod.test_variable = saved
+                actual_stages, final_global = _capture_stages_with_module_snapshot(
+                    g0,
+                    e0,
+                    l1,
+                    n1,
+                    g1,
+                )
                 return {
                     "runner_oracle": oracle_stages,
-                    "module_oracle": mod_oracle,
                     "actual_stages": actual_stages,
                     "final_global": final_global,
                 }
@@ -840,7 +862,7 @@ def run_explicit_checks(repo_root):
                 evaluate_case(
                     case_id,
                     category,
-                    "Cross-check runner oracle, module oracle, and evaluate_scope_transitions",
+                    "Cross-check runner independent oracle against scope_state_snapshot",
                     (
                         f"initial_global={initial_global!r}, "
                         f"initial_enclosing={initial_enclosing!r}, "
@@ -848,7 +870,6 @@ def run_explicit_checks(repo_root):
                     ),
                     {
                         "runner_oracle": expected_stages,
-                        "module_oracle": expected_stages,
                         "actual_stages": expected_stages,
                         "final_global": global_val,
                     },
@@ -863,9 +884,8 @@ def run_explicit_checks(repo_root):
                 returns = [
                     mod.test_function_scopes(),
                     mod.test_global_variable_access(),
-                    mod.test_function_scopes_baseline_contract(),
-                    mod.test_function_scopes_anchor_and_neighboring_inputs(),
-                    mod.test_function_scopes_repeated_and_isolated_runs(),
+                    mod.test_scope_state_snapshot_anchor_and_neighbor(),
+                    mod.test_function_scopes_repeatable_and_preserves_interface(),
                 ]
                 final_global = mod.test_variable
             finally:
@@ -877,8 +897,8 @@ def run_explicit_checks(repo_root):
                 "module_self_tests_under_mocked_io",
                 "module_tests_mocked_io",
                 "Execute all module test_* functions in-process with external I/O blocked",
-                "5 test functions in src/functions/test_function_scopes.py",
-                {"returns": [None, None, None, None, None], "final_global": "global value"},
+                "4 test functions in src/functions/test_function_scopes.py",
+                {"returns": [None, None, None, None], "final_global": "global value"},
                 _run_module_self_tests,
             )
         )
