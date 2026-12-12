@@ -1,0 +1,43 @@
+Mutation Proof for R30-T004 (generated 2026-12-07T09:49:42.533458+00:00)
+Target module: src/getting_started/test_variables.py
+Runner: work/R30-T004/check.py
+
+==============================================================================
+Mutant 1: Corrupt evaluate_variable_bindings output (integer_variable = integer_value + 1)
+Temp copy: /var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmp1duwa85v/repo/src/getting_started/test_variables.py
+Replacement: integer_variable = integer_value -> integer_variable = integer_value + 1
+Exit code: 1
+--- STDOUT ---
+[R30-T004] python3=3.15.2 | pytest 9.2.0
+[R30-T004] Command: /Library/Frameworks/Python.framework/Versions/3.14/bin/pytest -v -p no:cacheprovider --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpammrpzql/junit.xml src/getting_started/test_variables.py
+[R30-T004] Pytest: returncode=1, tests=4, failures=4, errors=0, skipped=0
+  [PASS] static_style | flake8_line_length -> expected={'max_allowed_limit': 100, 'offending_lines': []} (dict), actual={'max_allowed_limit': 100, 'offending_lines': []} (dict)
+  [PASS] static_ast | ast_anchor_contract -> expected={'verified': True} (dict), actual={'verified': True} (dict)
+  [FAIL] setup | module_load_and_execution -> expected='clean single-module load and contract execution' (str), actual=<exception> (AssertionError)
+         error: AssertionError: 
+[R30-T004] Property cases passed: 0/0
+[R30-T004] Evidence saved to /private/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmp1duwa85v/repo/work/R30-T004/evidence.json and /private/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmp1duwa85v/repo/work/R30-T004/report.md
+--- STDERR ---
+[R30-T004] VERIFICATION FAILED
+
+==============================================================================
+Mutant 2: Break test_variables source anchor (assert integer_variable == 6)
+Temp copy: /var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmp1duwa85v/repo/src/getting_started/test_variables.py
+Replacement: assert integer_variable == 5 -> assert integer_variable == 6
+Exit code: 1
+--- STDOUT ---
+[R30-T004] python3=3.15.2 | pytest 9.2.0
+[R30-T004] Command: /Library/Frameworks/Python.framework/Versions/3.14/bin/pytest -v -p no:cacheprovider --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmp349o0lnm/junit.xml src/getting_started/test_variables.py
+[R30-T004] Pytest: returncode=1, tests=4, failures=2, errors=0, skipped=0
+  [PASS] static_style | flake8_line_length -> expected={'max_allowed_limit': 100, 'offending_lines': []} (dict), actual={'max_allowed_limit': 100, 'offending_lines': []} (dict)
+  [FAIL] static_ast | ast_anchor_contract -> expected={'verified': True} (dict), actual={'verified': False, 'detail': "Statement 3 mismatch: expected 'assert integer_variable == 5', got 'assert integer_variable == 6'"} (dict)
+         error: Expected {'verified': True} (dict), got {'verified': False, 'detail': "Statement 3 mismatch: expected 'assert integer_variable == 5', got 'assert integer_variable == 6'"} (dict)
+  [FAIL] setup | module_load_and_execution -> expected='clean single-module load and contract execution' (str), actual=<exception> (AssertionError)
+         error: AssertionError: 
+[R30-T004] Property cases passed: 0/0
+[R30-T004] Evidence saved to /private/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmp1duwa85v/repo/work/R30-T004/evidence.json and /private/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmp1duwa85v/repo/work/R30-T004/report.md
+--- STDERR ---
+[R30-T004] VERIFICATION FAILED
+
+==============================================================================
+Temporary directory cleaned up: True
