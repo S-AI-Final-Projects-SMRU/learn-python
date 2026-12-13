@@ -1,0 +1,634 @@
+{
+  "task_id": "R30-T010",
+  "timestamp_utc": "2026-12-13T12:42:22.600482+00:00",
+  "overall_verdict": "PASS",
+  "tool_versions": {
+    "runner_python_version": "3.15.2",
+    "runner_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3.15",
+    "target_python_executable": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+    "target_python_version": "3.14.7",
+    "pytest_bin": "/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest",
+    "pytest_pkg_version": "9.2.0",
+    "pytest_version_output": "pytest 9.2.0",
+    "py_pkg_version": null,
+    "flake8_installed": false,
+    "pylint_installed": false,
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "git_branch": "R30-T010",
+    "git_head": "1bbbb58"
+  },
+  "baseline_contract": {
+    "target_file": "src/control_flow/test_while.py",
+    "target_symbol": "test_while_statement() [line 17]",
+    "public_inputs": "Zero-parameter test function `()`. Internally initializes `number = 2` (#L21), `power = 5` (#L22), and `result = 1` (#L24), then computes `2 ** 5` via `while power > 0:` (#L26-L28).",
+    "result": "Returns `None` after asserting `assert result == 32` (#L31); raises `AssertionError` when `result != 32`.",
+    "mutation_behavior": "Local-only frame rebinding: `result` iterates 1 -> 2 -> 4 -> 8 -> 16 -> 32 and `power` decrements 5 -> 4 -> 3 -> 2 -> 1 -> 0 while `number` stays 2. Zero module globals, caller-owned objects, or external state are mutated; repeated runs produce identical results.",
+    "external_dependencies": "None. Zero imports in baseline; uses only built-in `int` arithmetic (`*=`, `-=`), `while` comparison (`>`), and `assert` statements; zero file, network, clock, randomness, or stdio I/O."
+  },
+  "ast_contract": {
+    "test_while_statement_lineno": 17,
+    "zero_arg_signature": true,
+    "anchor_present": true,
+    "coupled_to_while_power": true,
+    "no_test_only_branch": true,
+    "defined_test_functions": [
+      "test_while_statement",
+      "test_while_statement_anchors_and_neighboring_inputs",
+      "test_while_statement_protected_conditions_regression",
+      "test_while_statement_repeatability_and_fresh_inputs"
+    ]
+  },
+  "native_pytest": {
+    "mode": "direct",
+    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m pytest -v --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpbhlxoi6r/junit.xml src/control_flow/test_while.py",
+    "exit_code": 0,
+    "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3\ncachedir: .pytest_cache\nrootdir: /Users/vivekdalmia/S-AI-Final-Projects-SMRU/learn-python\nplugins: asyncio-1.5.0, anyio-4.15.1\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 4 items\n\nsrc/control_flow/test_while.py::test_while_statement PASSED              [ 25%]\nsrc/control_flow/test_while.py::test_while_statement_anchors_and_neighboring_inputs PASSED [ 50%]\nsrc/control_flow/test_while.py::test_while_statement_protected_conditions_regression PASSED [ 75%]\nsrc/control_flow/test_while.py::test_while_statement_repeatability_and_fresh_inputs PASSED [100%]\n\n- generated xml file: /var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpbhlxoi6r/junit.xml -\n============================== 4 passed in 0.01s ===============================\n",
+    "stderr": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n",
+    "summary": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "classname": "src.control_flow.test_while",
+          "name": "test_while_statement",
+          "status": "passed",
+          "detail": null
+        },
+        {
+          "classname": "src.control_flow.test_while",
+          "name": "test_while_statement_anchors_and_neighboring_inputs",
+          "status": "passed",
+          "detail": null
+        },
+        {
+          "classname": "src.control_flow.test_while",
+          "name": "test_while_statement_protected_conditions_regression",
+          "status": "passed",
+          "detail": null
+        },
+        {
+          "classname": "src.control_flow.test_while",
+          "name": "test_while_statement_repeatability_and_fresh_inputs",
+          "status": "passed",
+          "detail": null
+        }
+      ]
+    }
+  },
+  "mutants": [
+    {
+      "id": "mutant_boundary_ge_zero",
+      "category": "boundary_comparison",
+      "description": "Change `while remaining_power > 0:` to `>= 0` (extra iteration at 0)",
+      "reduced_input": [
+        2,
+        0
+      ],
+      "expected_output": 1,
+      "original_output": 1,
+      "mutant_output": 2,
+      "named_assertion": "regression_zero_exponent_boundary_base2",
+      "original_passed_named_assertion": true,
+      "mutant_failed_named_assertion": true,
+      "mutant_assertion_message": "regression_zero_exponent_boundary_base2 while_power(2, 0): expected 1 (int), got 2 (int)",
+      "original_anchor_test_passed": true,
+      "mutant_anchor_test_passed": false,
+      "mutant_pytest_exit_code": 1,
+      "mutant_failed_tests": [
+        "test_while_statement",
+        "test_while_statement_anchors_and_neighboring_inputs",
+        "test_while_statement_protected_conditions_regression",
+        "test_while_statement_repeatability_and_fresh_inputs"
+      ],
+      "semantic_reason": "Inclusive `>= 0` runs one extra loop iteration when remaining_power == 0, multiplying result by base once too often (2^0 becomes 2 instead of 1).",
+      "detected": true
+    },
+    {
+      "id": "mutant_boundary_gt_one",
+      "category": "boundary_comparison",
+      "description": "Change `while remaining_power > 0:` to `> 1` (stops before power == 1)",
+      "reduced_input": [
+        2,
+        1
+      ],
+      "expected_output": 2,
+      "original_output": 2,
+      "mutant_output": 1,
+      "named_assertion": "regression_unit_exponent_boundary_base2",
+      "original_passed_named_assertion": true,
+      "mutant_failed_named_assertion": true,
+      "mutant_assertion_message": "regression_unit_exponent_boundary_base2 while_power(2, 1): expected 2 (int), got 1 (int)",
+      "original_anchor_test_passed": true,
+      "mutant_anchor_test_passed": false,
+      "mutant_pytest_exit_code": 1,
+      "mutant_failed_tests": [
+        "test_while_statement",
+        "test_while_statement_anchors_and_neighboring_inputs",
+        "test_while_statement_protected_conditions_regression",
+        "test_while_statement_repeatability_and_fresh_inputs"
+      ],
+      "semantic_reason": "Stopping at `> 1` skips the final multiplication at remaining_power == 1, returning 1 instead of 2 for 2^1.",
+      "detected": true
+    },
+    {
+      "id": "mutant_accum_hardcoded_base_2",
+      "category": "accumulation_hardcoded_base",
+      "description": "Change `result *= number` to `result *= 2` (evades original `2^5 == 32` anchor!)",
+      "reduced_input": [
+        3,
+        1
+      ],
+      "expected_output": 3,
+      "original_output": 3,
+      "mutant_output": 2,
+      "named_assertion": "regression_non_two_base_accumulation_reduced",
+      "original_passed_named_assertion": true,
+      "mutant_failed_named_assertion": true,
+      "mutant_assertion_message": "regression_non_two_base_accumulation_reduced while_power(3, 1): expected 3 (int), got 2 (int)",
+      "original_anchor_test_passed": true,
+      "mutant_anchor_test_passed": true,
+      "mutant_pytest_exit_code": 1,
+      "mutant_failed_tests": [
+        "test_while_statement_anchors_and_neighboring_inputs",
+        "test_while_statement_protected_conditions_regression",
+        "test_while_statement_repeatability_and_fresh_inputs"
+      ],
+      "semantic_reason": "Hardcoding factor `2` still satisfies the original `2^5 == 32` anchor in `test_while_statement`, but produces 2 instead of 3 on reduced non-2 base `(3, 1)`.",
+      "detected": true
+    },
+    {
+      "id": "mutant_step_minus_two",
+      "category": "accumulation_step_size",
+      "description": "Change `remaining_power -= 1` to `-= 2` (skips iterations for power >= 2)",
+      "reduced_input": [
+        2,
+        2
+      ],
+      "expected_output": 4,
+      "original_output": 4,
+      "mutant_output": 2,
+      "named_assertion": "regression_unit_step_decrement_even",
+      "original_passed_named_assertion": true,
+      "mutant_failed_named_assertion": true,
+      "mutant_assertion_message": "regression_unit_step_decrement_even while_power(2, 2): expected 4 (int), got 2 (int)",
+      "original_anchor_test_passed": true,
+      "mutant_anchor_test_passed": false,
+      "mutant_pytest_exit_code": 1,
+      "mutant_failed_tests": [
+        "test_while_statement",
+        "test_while_statement_anchors_and_neighboring_inputs",
+        "test_while_statement_protected_conditions_regression",
+        "test_while_statement_repeatability_and_fresh_inputs"
+      ],
+      "semantic_reason": "Decrementing by 2 passes power <= 1 but halves the iteration count for power == 2, returning 2^1 = 2 instead of 2^2 = 4.",
+      "detected": true
+    },
+    {
+      "id": "mutant_return_number",
+      "category": "return_condition",
+      "description": "Change `return result` to `return number` (returns base instead of product)",
+      "reduced_input": [
+        2,
+        0
+      ],
+      "expected_output": 1,
+      "original_output": 1,
+      "mutant_output": 2,
+      "named_assertion": "regression_zero_exponent_boundary_base2",
+      "original_passed_named_assertion": true,
+      "mutant_failed_named_assertion": true,
+      "mutant_assertion_message": "regression_zero_exponent_boundary_base2 while_power(2, 0): expected 1 (int), got 2 (int)",
+      "original_anchor_test_passed": true,
+      "mutant_anchor_test_passed": false,
+      "mutant_pytest_exit_code": 1,
+      "mutant_failed_tests": [
+        "test_while_statement",
+        "test_while_statement_anchors_and_neighboring_inputs",
+        "test_while_statement_protected_conditions_regression",
+        "test_while_statement_repeatability_and_fresh_inputs"
+      ],
+      "semantic_reason": "Returning `number` matches 2^1 == 2 by coincidence, but returns 2 instead of 1 at boundary input `(2, 0)`.",
+      "detected": true
+    }
+  ],
+  "summary": {
+    "total": 41,
+    "passed": 41,
+    "failed": 0
+  },
+  "failures": [],
+  "checks": [
+    {
+      "id": "flake8_style_and_newline",
+      "category": "static_style",
+      "inputs": "src/control_flow/test_while.py",
+      "expected": "{'max_line_length': 100, 'offending_lines': [], 'trailing_whitespace_lines': [], 'ends_with_single_newline': True}",
+      "expected_type": "dict",
+      "actual": "{'max_line_length': 100, 'offending_lines': [], 'trailing_whitespace_lines': [], 'ends_with_single_newline': True}",
+      "actual_type": "dict",
+      "passed": true
+    },
+    {
+      "id": "ast_interface_anchor_and_purity",
+      "category": "static_ast",
+      "inputs": "src/control_flow/test_while.py",
+      "expected": "True",
+      "expected_type": "bool",
+      "actual": "True",
+      "actual_type": "bool",
+      "passed": true
+    },
+    {
+      "id": "native_focused_pytest",
+      "category": "pytest",
+      "inputs": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m pytest -v --junitxml=/var/folders/x1/qvlrzrk91vd_yj_hqtj2r86m0000gn/T/tmpbhlxoi6r/junit.xml src/control_flow/test_while.py",
+      "expected": "{'exit_code': 0, 'nonzero_tests': True, 'required_passed': True}",
+      "expected_type": "dict",
+      "actual": "{'exit_code': 0, 'tests': 4, 'failures': 0, 'errors': 0, 'passed_names': ['test_while_statement', 'test_while_statement_anchors_and_neighboring_inputs', 'test_while_statement_protected_conditions_regression', 'test_while_statement_repeatability_and_fresh_inputs']}",
+      "actual_type": "dict",
+      "passed": true
+    },
+    {
+      "id": "io_mock_guard_active",
+      "category": "mock_guard",
+      "inputs": "open('unmocked_io_probe.txt') inside block_external_io()",
+      "expected": "True",
+      "expected_type": "bool",
+      "actual": "True",
+      "actual_type": "bool",
+      "passed": true
+    },
+    {
+      "id": "isolated_module_import",
+      "category": "isolation",
+      "inputs": "src.control_flow.test_while",
+      "expected": "['src', 'src.control_flow', 'src.control_flow.test_while']",
+      "expected_type": "list",
+      "actual": "['src', 'src.control_flow', 'src.control_flow.test_while']",
+      "actual_type": "list",
+      "passed": true
+    },
+    {
+      "id": "anchor_2_5",
+      "category": "source_anchor",
+      "inputs": "while_power(2, 5)",
+      "expected": "32",
+      "expected_type": "int",
+      "actual": "32",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "anchor_2_5_oracle",
+      "category": "source_anchor_oracle",
+      "inputs": "independent_power_oracle(2, 5) & (2 ** 5)",
+      "expected": "[32, 32]",
+      "expected_type": "list",
+      "actual": "[32, 32]",
+      "actual_type": "list",
+      "passed": true
+    },
+    {
+      "id": "neighbor_2_6_power_plus_1",
+      "category": "derived_neighbor",
+      "inputs": "while_power(2, 6)",
+      "expected": "64",
+      "expected_type": "int",
+      "actual": "64",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neighbor_2_6_power_plus_1_oracle",
+      "category": "derived_neighbor_oracle",
+      "inputs": "independent_power_oracle(2, 6) & (2 ** 6)",
+      "expected": "[64, 64]",
+      "expected_type": "list",
+      "actual": "[64, 64]",
+      "actual_type": "list",
+      "passed": true
+    },
+    {
+      "id": "neighbor_2_4_power_minus_1",
+      "category": "derived_neighbor",
+      "inputs": "while_power(2, 4)",
+      "expected": "16",
+      "expected_type": "int",
+      "actual": "16",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neighbor_2_4_power_minus_1_oracle",
+      "category": "derived_neighbor_oracle",
+      "inputs": "independent_power_oracle(2, 4) & (2 ** 4)",
+      "expected": "[16, 16]",
+      "expected_type": "list",
+      "actual": "[16, 16]",
+      "actual_type": "list",
+      "passed": true
+    },
+    {
+      "id": "neighbor_3_5_base_plus_1",
+      "category": "derived_neighbor",
+      "inputs": "while_power(3, 5)",
+      "expected": "243",
+      "expected_type": "int",
+      "actual": "243",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neighbor_3_5_base_plus_1_oracle",
+      "category": "derived_neighbor_oracle",
+      "inputs": "independent_power_oracle(3, 5) & (3 ** 5)",
+      "expected": "[243, 243]",
+      "expected_type": "list",
+      "actual": "[243, 243]",
+      "actual_type": "list",
+      "passed": true
+    },
+    {
+      "id": "neighbor_1_5_base_minus_1",
+      "category": "derived_neighbor",
+      "inputs": "while_power(1, 5)",
+      "expected": "1",
+      "expected_type": "int",
+      "actual": "1",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "neighbor_1_5_base_minus_1_oracle",
+      "category": "derived_neighbor_oracle",
+      "inputs": "independent_power_oracle(1, 5) & (1 ** 5)",
+      "expected": "[1, 1]",
+      "expected_type": "list",
+      "actual": "[1, 1]",
+      "actual_type": "list",
+      "passed": true
+    },
+    {
+      "id": "regression_zero_exponent_boundary_base2",
+      "category": "protected_regression",
+      "inputs": "while_power(2, 0)",
+      "expected": "1",
+      "expected_type": "int",
+      "actual": "1",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "regression_zero_exponent_boundary_base0",
+      "category": "protected_regression",
+      "inputs": "while_power(0, 0)",
+      "expected": "1",
+      "expected_type": "int",
+      "actual": "1",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "regression_unit_exponent_boundary_base2",
+      "category": "protected_regression",
+      "inputs": "while_power(2, 1)",
+      "expected": "2",
+      "expected_type": "int",
+      "actual": "2",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "regression_non_two_base_accumulation_reduced",
+      "category": "protected_regression",
+      "inputs": "while_power(3, 1)",
+      "expected": "3",
+      "expected_type": "int",
+      "actual": "3",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "regression_unit_exponent_boundary_base0",
+      "category": "protected_regression",
+      "inputs": "while_power(0, 1)",
+      "expected": "0",
+      "expected_type": "int",
+      "actual": "0",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "regression_unit_step_decrement_even",
+      "category": "protected_regression",
+      "inputs": "while_power(2, 2)",
+      "expected": "4",
+      "expected_type": "int",
+      "actual": "4",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "regression_unit_step_decrement_signed",
+      "category": "protected_regression",
+      "inputs": "while_power(-2, 3)",
+      "expected": "-8",
+      "expected_type": "int",
+      "actual": "-8",
+      "actual_type": "int",
+      "passed": true
+    },
+    {
+      "id": "regression_float_base",
+      "category": "protected_regression",
+      "inputs": "while_power(2.5, 2)",
+      "expected": "6.25",
+      "expected_type": "float",
+      "actual": "6.25",
+      "actual_type": "float",
+      "passed": true
+    },
+    {
+      "id": "reject_negative_power",
+      "category": "domain_rejection",
+      "inputs": "while_power(2, -1)",
+      "expected": "'ValueError'",
+      "expected_type": "str",
+      "actual": "'ValueError: power must be non-negative, got -1'",
+      "actual_type": "str",
+      "passed": true
+    },
+    {
+      "id": "reject_bool_base",
+      "category": "domain_rejection",
+      "inputs": "while_power(True, 2)",
+      "expected": "'TypeError'",
+      "expected_type": "str",
+      "actual": "'TypeError: number must be an int or float (not bool), got bool'",
+      "actual_type": "str",
+      "passed": true
+    },
+    {
+      "id": "reject_bool_power",
+      "category": "domain_rejection",
+      "inputs": "while_power(2, True)",
+      "expected": "'TypeError'",
+      "expected_type": "str",
+      "actual": "'TypeError: power must be an exact int (not bool), got bool'",
+      "actual_type": "str",
+      "passed": true
+    },
+    {
+      "id": "reject_float_power",
+      "category": "domain_rejection",
+      "inputs": "while_power(2, 1.5)",
+      "expected": "'TypeError'",
+      "expected_type": "str",
+      "actual": "'TypeError: power must be an exact int (not bool), got float'",
+      "actual_type": "str",
+      "passed": true
+    },
+    {
+      "id": "repeat_test_while_statement_calls",
+      "category": "repeatability",
+      "inputs": "test_while_statement() x 2",
+      "expected": "[None, None]",
+      "expected_type": "list",
+      "actual": "[None, None]",
+      "actual_type": "list",
+      "passed": true
+    },
+    {
+      "id": "fresh_equivalent_distinct_inputs",
+      "category": "fresh_equivalence",
+      "inputs": "while_power(float('2.5'), 2) vs while_power(float('5.0') / 2.0, 2)",
+      "expected": "[True, 6.25, 6.25]",
+      "expected_type": "list",
+      "actual": "[True, 6.25, 6.25]",
+      "actual_type": "list",
+      "passed": true
+    },
+    {
+      "id": "module_globals_unchanged",
+      "category": "mutation_isolation",
+      "inputs": "sorted(module.__dict__.keys()) after repeated runs",
+      "expected": "('__builtins__', '__doc__', '__file__', '__loader__', '__name__', '__package__', '__spec__', '_assert_while_power_case', '_is_exact_value_and_type', '_validate_power_inputs', 'independent_power_oracle', 'test_while_statement', 'test_while_statement_anchors_and_neighboring_inputs', 'test_while_statement_protected_conditions_regression', 'test_while_statement_repeatability_and_fresh_inputs', 'while_power')",
+      "expected_type": "tuple",
+      "actual": "('__builtins__', '__doc__', '__file__', '__loader__', '__name__', '__package__', '__spec__', '_assert_while_power_case', '_is_exact_value_and_type', '_validate_power_inputs', 'independent_power_oracle', 'test_while_statement', 'test_while_statement_anchors_and_neighboring_inputs', 'test_while_statement_protected_conditions_regression', 'test_while_statement_repeatability_and_fresh_inputs', 'while_power')",
+      "actual_type": "tuple",
+      "passed": true
+    },
+    {
+      "id": "module_fn_test_while_statement",
+      "category": "module_tests_mocked_io",
+      "inputs": "test_while_statement() inside block_external_io()",
+      "expected": "None",
+      "expected_type": "NoneType",
+      "actual": "None",
+      "actual_type": "NoneType",
+      "passed": true
+    },
+    {
+      "id": "module_fn_test_while_statement_anchors_and_neighboring_inputs",
+      "category": "module_tests_mocked_io",
+      "inputs": "test_while_statement_anchors_and_neighboring_inputs() inside block_external_io()",
+      "expected": "None",
+      "expected_type": "NoneType",
+      "actual": "None",
+      "actual_type": "NoneType",
+      "passed": true
+    },
+    {
+      "id": "module_fn_test_while_statement_protected_conditions_regression",
+      "category": "module_tests_mocked_io",
+      "inputs": "test_while_statement_protected_conditions_regression() inside block_external_io()",
+      "expected": "None",
+      "expected_type": "NoneType",
+      "actual": "None",
+      "actual_type": "NoneType",
+      "passed": true
+    },
+    {
+      "id": "module_fn_test_while_statement_repeatability_and_fresh_inputs",
+      "category": "module_tests_mocked_io",
+      "inputs": "test_while_statement_repeatability_and_fresh_inputs() inside block_external_io()",
+      "expected": "None",
+      "expected_type": "NoneType",
+      "actual": "None",
+      "actual_type": "NoneType",
+      "passed": true
+    },
+    {
+      "id": "mutation_mutant_boundary_ge_zero",
+      "category": "mutation_detection",
+      "inputs": "mutant_boundary_ge_zero input=(2, 0) assert=regression_zero_exponent_boundary_base2",
+      "expected": "{'original_passed': True, 'mutant_passed': False, 'mutant_output': 2, 'pytest_nonzero': True, 'regression_test_failed': True}",
+      "expected_type": "dict",
+      "actual": "{'original_passed': True, 'mutant_passed': False, 'mutant_output': 2, 'pytest_nonzero': True, 'regression_test_failed': True}",
+      "actual_type": "dict",
+      "passed": true
+    },
+    {
+      "id": "mutation_mutant_boundary_gt_one",
+      "category": "mutation_detection",
+      "inputs": "mutant_boundary_gt_one input=(2, 1) assert=regression_unit_exponent_boundary_base2",
+      "expected": "{'original_passed': True, 'mutant_passed': False, 'mutant_output': 1, 'pytest_nonzero': True, 'regression_test_failed': True}",
+      "expected_type": "dict",
+      "actual": "{'original_passed': True, 'mutant_passed': False, 'mutant_output': 1, 'pytest_nonzero': True, 'regression_test_failed': True}",
+      "actual_type": "dict",
+      "passed": true
+    },
+    {
+      "id": "mutation_mutant_accum_hardcoded_base_2",
+      "category": "mutation_detection",
+      "inputs": "mutant_accum_hardcoded_base_2 input=(3, 1) assert=regression_non_two_base_accumulation_reduced",
+      "expected": "{'original_passed': True, 'mutant_passed': False, 'mutant_output': 2, 'pytest_nonzero': True, 'regression_test_failed': True}",
+      "expected_type": "dict",
+      "actual": "{'original_passed': True, 'mutant_passed': False, 'mutant_output': 2, 'pytest_nonzero': True, 'regression_test_failed': True}",
+      "actual_type": "dict",
+      "passed": true
+    },
+    {
+      "id": "mutation_mutant_step_minus_two",
+      "category": "mutation_detection",
+      "inputs": "mutant_step_minus_two input=(2, 2) assert=regression_unit_step_decrement_even",
+      "expected": "{'original_passed': True, 'mutant_passed': False, 'mutant_output': 2, 'pytest_nonzero': True, 'regression_test_failed': True}",
+      "expected_type": "dict",
+      "actual": "{'original_passed': True, 'mutant_passed': False, 'mutant_output': 2, 'pytest_nonzero': True, 'regression_test_failed': True}",
+      "actual_type": "dict",
+      "passed": true
+    },
+    {
+      "id": "mutation_mutant_return_number",
+      "category": "mutation_detection",
+      "inputs": "mutant_return_number input=(2, 0) assert=regression_zero_exponent_boundary_base2",
+      "expected": "{'original_passed': True, 'mutant_passed': False, 'mutant_output': 2, 'pytest_nonzero': True, 'regression_test_failed': True}",
+      "expected_type": "dict",
+      "actual": "{'original_passed': True, 'mutant_passed': False, 'mutant_output': 2, 'pytest_nonzero': True, 'regression_test_failed': True}",
+      "actual_type": "dict",
+      "passed": true
+    },
+    {
+      "id": "runner_failure_propagation_nonzero_exit",
+      "category": "failure_propagation",
+      "inputs": "python3 work/R30-T010/check.py --verify-only on mutated temp repo",
+      "expected": "True",
+      "expected_type": "bool",
+      "actual": "True",
+      "actual_type": "bool",
+      "passed": true
+    },
+    {
+      "id": "temp_mutant_dir_cleaned_up",
+      "category": "cleanup",
+      "inputs": "TemporaryDirectory exited",
+      "expected": "True",
+      "expected_type": "bool",
+      "actual": "True",
+      "actual_type": "bool",
+      "passed": true
+    }
+  ]
+}
