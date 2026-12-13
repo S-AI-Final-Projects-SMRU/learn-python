@@ -40,6 +40,15 @@ what you're doing.
 test_variable = 'initial global value'
 
 
+def scope_state_snapshot(enclosing_value, returned_value=None):
+    """Capture returned, enclosing, and module-global `test_variable` for one scope step."""
+    return {
+        'returned': returned_value,
+        'enclosing': enclosing_value,
+        'global': globals()['test_variable'],
+    }
+
+
 def test_function_scopes():
     """Scopes and Namespaces Example"""
 
@@ -71,23 +80,40 @@ def test_function_scopes():
 
     # On this level currently we have access to local for test_function_scopes() function variable.
     assert test_variable == 'initial value inside test function'
+    initial_state = scope_state_snapshot(test_variable)
+    assert initial_state['returned'] is None
 
     # Do local assignment.
     # It doesn't change global variable and variable from test_function_scopes() scope.
-    do_local()
+    local_return = do_local()
     assert test_variable == 'initial value inside test function'
+    assert scope_state_snapshot(test_variable, local_return) == {
+        'returned': 'local value',
+        'enclosing': 'initial value inside test function',
+        'global': initial_state['global'],
+    }
 
     # Do non local assignment.
     # It doesn't change global variable but it does change variable
     # from test_function_scopes() function scope.
-    do_nonlocal()
+    nonlocal_return = do_nonlocal()
     assert test_variable == 'nonlocal value'
+    assert scope_state_snapshot(test_variable, nonlocal_return) == {
+        'returned': 'nonlocal value',
+        'enclosing': 'nonlocal value',
+        'global': initial_state['global'],
+    }
 
     # Do global assignment.
     # This one changes global variable but doesn't change variable from
     # test_function_scopes() function scope.
-    do_global()
+    global_return = do_global()
     assert test_variable == 'nonlocal value'
+    assert scope_state_snapshot(test_variable, global_return) == {
+        'returned': 'global value',
+        'enclosing': 'nonlocal value',
+        'global': 'global value',
+    }
 
 
 def test_global_variable_access():
@@ -105,3 +131,52 @@ def test_global_variable_access():
     # it was changed by "someone" and you need to know about the CONTEXT of who had changed that.
     # So once again access global and non local scope only if you know what you're doing otherwise
     # it might be considered as bad practice.
+
+
+def test_scope_state_snapshot_anchor_and_neighbor():
+    """Verify scope_state_snapshot on anchor, derived neighbor, and empty-string boundary."""
+    saved_global = globals()['test_variable']
+    try:
+        globals()['test_variable'] = 'initial global value'
+        assert scope_state_snapshot('initial value inside test function') == {
+            'returned': None,
+            'enclosing': 'initial value inside test function',
+            'global': 'initial global value',
+        }
+
+        # Neighboring input derived by stepping each scope value by ' v2'.
+        globals()['test_variable'] = 'initial global value v2'
+        assert scope_state_snapshot('initial value inside test function v2', 'local value v2') == {
+            'returned': 'local value v2',
+            'enclosing': 'initial value inside test function v2',
+            'global': 'initial global value v2',
+        }
+        assert scope_state_snapshot('nonlocal value v2', 'nonlocal value v2') == {
+            'returned': 'nonlocal value v2',
+            'enclosing': 'nonlocal value v2',
+            'global': 'initial global value v2',
+        }
+
+        # Boundary: empty string '' must not be conflated with None.
+        globals()['test_variable'] = ''
+        assert scope_state_snapshot('', '') == {
+            'returned': '',
+            'enclosing': '',
+            'global': '',
+        }
+    finally:
+        globals()['test_variable'] = saved_global
+
+
+def test_function_scopes_repeatable_and_preserves_interface():
+    """Verify repeated runs of test_function_scopes preserve signature, return, and global."""
+    assert test_function_scopes.__defaults__ is None
+    saved_global = globals()['test_variable']
+    try:
+        for _ in range(2):
+            globals()['test_variable'] = 'initial global value'
+            assert test_function_scopes() is None
+            assert globals()['test_variable'] == 'global value'
+            assert test_global_variable_access() is None
+    finally:
+        globals()['test_variable'] = saved_global
